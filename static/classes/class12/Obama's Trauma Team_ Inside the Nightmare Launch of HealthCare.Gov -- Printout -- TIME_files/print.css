@@ -1,0 +1,47 @@
+/* Copyright 2006 Time.com */
+
+/* Begin Content Main styles */
+.contentMain {padding:10px;}
+/* End Content Main styles */
+
+/* Begin Consumer Marketing styles */
+#topBanner {padding:5px 0px 10px 0px; margin:0 2px; margin-left:auto; margin-right:auto; width:728px;}
+/* Begin Consumer Marketing styles */
+
+/* Begin Tout styles */
+.tout1 {float:left; clear:both; padding:13px 0px 25px 0px; border:1px solid #E5E5E5; border-width:1px 0;}
+.tout1 .thumbnail {float:left; margin:0 23px 16px 0;}
+.tout1 .thumbnail img {border-style:none;}
+.tout1 h1 {font:bold 28px arial,sans-serif; color:#000; margin:0; padding:0; line-height:32px;}
+.tout1 p {clear:both; padding-bottom:9px; font:normal 15px georgia,arial,sans-serif; line-height:24px !important;}
+.tout1 a {font:normal 15px georgia,arial,sans-serif; color:#003366; text-decoration:underline;}
+.tout1 .find {clear:both; font:normal 15px georgia,arial,sans-serif;}
+.tout1 .find span {font-weight:bold;}
+/* Begin Tout styles */
+
+/* Begin Common styles */
+ul {list-style-type:none; margin:0; padding:0;}
+a img {border-style:none;}
+.credits {text-align:right; font:normal 9px arial,sans-serif; color:#666; padding:2px 5px 0 0; _padding:0 5px 0 0}
+.byline {font:bold 11px georgia,arial,sans-serif; color:#000; padding-top:5px;}
+.byline span {text-transform:uppercase;}
+.byline a {font:bold 11px georgia,arial,sans-serif;}
+.button {margin:0; padding:0;}
+.button li {display:inline;}
+.button a {font:bold 11px arial,sans-serif; color:#000; text-decoration:none;}
+.button .lt {float:left; background:url('http://img.timeinc.net/time/i/btn_lt.gif') no-repeat; width:5px; height:23px; padding:5px 0;}
+.button .ct {float:left; background:url('http://img.timeinc.net/time/i/btn_ct.gif') repeat-x; font:bold 11px arial,sans-serif; height:23px; padding:5px;}
+.button .rt {float:left; background:url('http://img.timeinc.net/time/i/btn_rt.gif') no-repeat; width:5px; height:23px; padding:5px;}
+.button .icon {float:left; background:url('http://img.timeinc.net/time/i/btn_ct.gif'); height:22px; padding:2px 0px 0 2px; margin:0;}
+.button .icon img {margin-top:2px;}
+#date2 {font:bold 11px georgia,arial,sans-serif; color:#000; padding:5px 0 1px 0;}
+/* End Common styles */
+
+/* Begin Footer styles */
+#footer {width:100%; float:left; _float:none; margin-top:15px;}
+.copyright {width:100%; font:normal 11px arial,sans-serif; color:#000; text-align:center;}	
+#links {width:100%; padding:6px 0; margin:0; clear:both; text-align:center;}
+#links dd {display:inline; font:normal 11px arial,sans-serif; color:#000; margin:0;}
+#links a {font:normal 11px arial,sans-serif; padding:0px 8px; color:#003366; text-decoration:none;}
+#links a:hover {text-decoration:underline;}
+/* End Footer styles */

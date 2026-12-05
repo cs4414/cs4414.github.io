@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>cs4414: Operating Systems - multi-threading</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/index.html">cs4414: Operating Systems </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/pages/ps1.html">PS1</a></li>
+                                <li><a href="/pages/ps2.html">PS2</a></li>
+                                <li><a href="/pages/ps3.html">PS3</a></li>
+                                <li><a href="/pages/final-projects.html">Project</a></li>
+                                <li><a href="/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      	<section id="sidebar">
+          <p>
+	    <a href="//www.virginia.edu"><b>University&nbsp;of&nbsp;Virginia</b></a>
+	    Fall&nbsp;2013<br>
+	    <a href="//www.cs.virginia.edu/evans/">David&nbsp;Evans</a>
+	  </p>
+	  <p>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/spring2014.html"><b>Spring 2014 Course</b></a></h3>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/syllabus.html">Syllabus</a> &middot; <a href="https://piazza.com/virginia/fall2013/cs4414">Forum</a></h3>
+<h3><a href="./pages/course-wrapup.html">Fall 2013 Wrapup</a></h3>
+	  <div class="separator"></div>
+	  <h3>Problem Sets</h3>
+<ul>
+<li>	  <a href="./pages/ps1.html">1:&nbsp;zhttpo&nbsp;web&nbsp;server</a>
+	<li>  <a href="./pages/ps2.html">2:&nbsp;gash&nbsp;shell</a>
+<li>	  <a href="./pages/ps3.html">3:&nbsp;Zhtta&nbsp;web&nbsp;server</a>  
+<li>	  <a href="./pages/project.html">4: Project</a> &middot; <a href="./pages/final-projects.html">Results</a>
+</ul>
+<ul>
+<li> <a href="./pages/challenges.html">Challenges</a>
+</ul>
+
+	  <div class="separator"></div>
+	  <h3><A href="./pages/schedule.html">Classes</a></h3>
+<ul>
+<li> <a href="./class-1-what-is-an-operating-system.html">1: OS</a>
+<li> <a href="./class-2-getting-started-with-rust.html">2: Rust</a>
+<li> <a href="./class-3-zero-to-a-billion-in-486-years.html">3: First Billion</a>
+<li> <a href="./class4.html">4: Processes</a> 
+<li> <a href="./class5.html">5: Shells</a>
+<li> <a href="./class-7-what-the-pointers-in-rust.html">7: Memory Management</a>
+<li> <a href="./class-8-git-yer-pointers-here.html">8: Rust Pointers</a> 
+<li> <a href="./class-9-multi-tasking-map.html">9: Multi-Tasking</a>
+<li> <a href="./class-10-scheduling.html">10: Scheduling</a>
+<li> <a href="./class-11-smarter-scheduling.html">11: Smarter Scheduling</a> 
+<li> <a href="./class-12-synchronization.html">12: Synchronization</a>
+<li> <a href="./class-13-reflections-on-rusting-rust.html">13: Trust</a>
+<li> <a href="./class-14-web-server-scheduling.html">14: Server Scheduling</a> 
+<li> <a href="./class-15-benchmarking.html">15: Benchmarking</a> 
+<li> <a href="./class-16-applefanning.html">16: Access Control</a>
+<li> <a href="./class-17-trick-or-treat-protocols.html">17: Trick-or-Treat</a>
+<li> <a href="./class-18-sim-card-exploitation.html">18: Nohl on SIM Cards</a>
+<li> <a href="./class-19-making-a-process.html">19: Making a Process</a>
+<li> <a href="./class-20-crossing-into-kernel-space.html">20: System Calls</a>
+<li> <a href="./class-21-virtual-memory.html">21: Virtual Memory</a>
+<li> <a href="./class-22-putting-a-fork-in-fork.html">22: Fork in Depth</a>
+<li> <a href="./class-23-authentication-pitfalls.html">23: Zhou on SSO</a>
+<li> <a href="./class-24-storage.html">24: Storage Systems</a>
+<li> <a href="./class-25-tom-pinckney.html">25: Scaling eBay</a>
+<li> <a href="./class-26-invent-the-future.html">26: Invent the Future</a>
+<li> <a href="./class-27-project-presentations.html">27: Project Demos</a>
+</ul>
+	  <div class="separator"></div>
+<ul>
+<li>
+<a href="./pages/using-materials.html">Using These Materials</a>
+</ul>
+
+	</section>
+</section>
+
+<section id="mainbody">
+
+                
+        <div class="article">
+                <h1><a href="/class-9-multi-tasking-map.html">Class 9: Multi-Tasking Map</a></h1>
+                <div class="well small"><footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-09-26T00:00:00">
+    Thu 26 September 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/tag/map.html">map</a>
+	<a href="/tag/mapreduce.html">MapReduce</a>
+	<a href="/tag/rust.html">Rust</a>
+	<a href="/tag/smart-pointers.html">smart pointers</a>
+	<a href="/tag/multi-threading.html">multi-threading</a>
+	<a href="/tag/processes.html">processes</a>
+	<a href="/tag/threads.html">threads</a>
+	<a href="/tag/tasks.html">tasks</a>
+</footer><!-- /.post-info --></div>
+                 
+                   <div class="content"><p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/26589098" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+<p><strong><a href="/static/classes/class9/class9.pdf">PDF version of notes for printing</a></strong>
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p><strong><a href="//www.cs.virginia.edu/evans/cs4414-fall2013/pages/ps2.html">PS2
+is due Monday, September 30</a>.</strong>  The submission form for PS2 will be
+posted soon.  As part of submitting PS2, you will schedule a short (10
+minute) demo/review with one of the course staff.  All team members are
+expected to participate in the demo, except in exceptional
+circumstances.  At the demo, you should be prepared to show off your
+shell and will be asked to try some specific things in your shell and
+explain things about what happens, as well as answering questions about
+your design and implementation.</p>
+<p>Submit your "guess" and justification to the how fast is my new MacBook
+poll in the <a href="https://piazza.com/virginia/fall2013/cs4414">Piazza forum</a> <b>before 11:59pm Monday</b>.</p>
+<div class="endaction"></div>
+
+<h1>Sequential Map</h1>
+<div class="highlight"><pre><span class="n">struct</span> <span class="n">Node</span> <span class="p">{</span>
+    <span class="n">head</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">tail</span> <span class="p">:</span> <span class="n">Option</span><span class="sr">&lt;~Node&gt;</span>
+<span class="p">}</span>
+
+<span class="n">type</span> <span class="n">List</span> <span class="o">=</span> <span class="n">Option</span><span class="sr">&lt;~Node&gt;</span> <span class="p">;</span>
+
+<span class="n">trait</span> <span class="n">Map</span> <span class="p">{</span>
+    <span class="n">fn</span> <span class="n">mapr</span><span class="p">(</span><span class="o">&amp;</span><span class="n">self</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">fn</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">impl</span> <span class="n">Map</span> <span class="k">for</span> <span class="n">List</span> <span class="p">{</span>
+    <span class="n">fn</span> <span class="n">mapr</span><span class="p">(</span><span class="o">&amp;</span><span class="n">self</span><span class="p">,</span> <span class="n">f:</span> <span class="o">&amp;</span><span class="n">fn</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span> <span class="p">{</span>
+         <span class="n">match</span><span class="p">(</span><span class="o">*</span><span class="n">self</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">None</span> <span class="o">=&gt;</span> <span class="n">None</span><span class="p">,</span>
+            <span class="n">Some</span><span class="p">(</span><span class="nb">ref</span> <span class="n">node</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="n">Some</span><span class="p">(</span><span class="o">~</span><span class="n">Node</span><span class="p">{</span> <span class="n">head:</span> <span class="n">f</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">head</span><span class="p">),</span> <span class="n">tail:</span> <span class="n">node</span><span class="o">.</span><span class="n">tail</span><span class="o">.</span><span class="n">mapr</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="p">})</span> <span class="p">},</span>
+        <span class="p">}</span> 
+    <span class="p">}</span> 
+<span class="p">}</span>
+</pre></div>
+
+
+<p>You should understand everything in this code.  If you don't feel
+comfortable with functions that take other functions as inputs or return
+new functions as results and recursive data structions and procedures on
+them, you should read John McCarthy's <a href="//www-formal.stanford.edu/jmc/recursive.html"><em>Recursive Functions of Symbolic
+Expressions and their Computation by Machine</em> (Part
+I)</a> (<em>Communications
+of the ACM</em>, April 1960).  If you prefer a more "colorful" presentation,
+I would recommend reading <a href="//www.computingbook.org/Problems.pdf">Chapter
+4</a> and <a href="//www.computingbook.org/Data.pdf">Chatper
+5</a> from a <a href="//www.amazon.com/Introduction-Computing-Explorations-Language-Machines/dp/1463687478/ref=cm_cmu_pg__header">highly-rated but
+lowly-ranked and rarely-used introductory computing
+textbook</a>.
+You should be able to translate the program examples from the Scheme
+language used there into Rust.</p>
+<p>Another interesting writing from John McCarthy is <a href="//www-formal.stanford.edu/jmc/progress/index.html"><em>Progress and its
+Sustainability</em></a>.
+Although, you might want to consider his predictive ability in light of
+this one also: <a href="//www-formal.stanford.edu/jmc/harmful.html"><em>Networks Considered Harmful for Electronic
+Mail</em></a> (December 1989).</p>
+<blockquote>
+<p><em>The reason why telefax will supplant email unless email is separated
+from special networks is that telefax works by using the existing
+telephone network directly. To become a telefax user, it is only
+necessary to buy a telefax machine for a price between $1,000 and
+$5,000 (depending on features) and to publicize one's fax number on
+stationery, on business cards and in telephone directories. Once this
+is done anyone in the world can communicate with you. No complicated
+network addresses and no politics to determine who is eligible to be
+on what network. Telefax is already much more widely used than email,
+and a Japanese industry estimate is that 5 percent of homes will have
+telefax by 1995 and 50 percent by 2010. This is with a $200 target
+price.  ...  More generally, suppose the same need can be met either
+by buying a product or subscribing to a service. If the costs are at
+all close, the people who sell the product win out over those selling
+the service. Why this is so I leave to psychologists, and experts in
+marketing, but I suppose it has to do with the fact that selling
+services requires continual selling to keep the customers, and this
+keeps the prices high.  I hope my pessimism about institutions is
+unwarranted, but I remember a quotation from John von Neumann to some
+effect like expecting institutions to behave rationally is like
+expecting heat to flow from a cold place to a hot place.</em></p>
+</blockquote>
+<p>Were institutions more rational than John McCarthy predicted, or is there some other reason why his prediction was so wrong?</p>
+<div class="gap">
+
+</div>
+
+<h1>Processes, Threads, and Tasks</h1>
+<p>What is difference between a process and thread?</p>
+<div class="gap">
+
+</div>
+
+<p>Is a Rust task more like a process or a thread?</p>
+<div class="gap">
+
+</div>
+
+<p>How can Rust tasks provide process-like memory isolation but without the expense of a traditional process?</p>
+<div class="gap">
+
+</div>
+
+<h2>Spawning Tasks</h2>
+<p>The <code>spawn</code> function takes in an owned function (which cannot capture
+any mutable, shared objects) and runs that function in a new thread:</p>
+<div class="highlight"><pre>    <span class="n">fn</span> <span class="n">spawn</span><span class="p">(</span><span class="n">f:</span> <span class="o">~</span><span class="n">fn</span><span class="p">())</span>
+</pre></div>
+
+
+<p>These two constructs are equivalent (the second is preferred for
+readability, but the first is better for understanding what you are doing):</p>
+<div class="highlight"><pre><span class="n">spawn</span><span class="p">(</span> <span class="o">|</span> <span class="o">|</span> <span class="p">{</span>  
+    <span class="n">println</span><span class="p">(</span><span class="s">&quot;Get back to work!&quot;</span><span class="p">);</span> 
+<span class="p">});</span>
+
+<span class="k">do</span> <span class="n">spawn</span> <span class="p">{</span>  
+    <span class="n">println</span><span class="p">(</span><span class="s">&quot;Get back to work!”)&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<p>Channels provide a way for spawned tasked to communicate back to their
+parent:</p>
+<div class="highlight"><pre>   <span class="n">let</span> <span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">chan</span><span class="p">)</span> <span class="p">:</span> <span class="p">(</span><span class="n">Port</span><span class="sr">&lt;int&gt;</span><span class="p">,</span> <span class="n">Chan</span><span class="sr">&lt;int&gt;</span><span class="p">)</span> <span class="o">=</span> <span class="n">stream</span><span class="p">();</span>
+   <span class="n">let</span> <span class="n">val</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">head</span><span class="p">;</span>
+   <span class="k">do</span> <span class="n">spawn</span> <span class="p">{</span>
+      <span class="n">chan</span><span class="o">.</span><span class="nb">send</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">val</span><span class="p">));</span>
+   <span class="p">}</span>
+   <span class="n">let</span> <span class="n">newval</span> <span class="o">=</span> <span class="n">port</span><span class="o">.</span><span class="nb">recv</span><span class="p">();</span>
+</pre></div>
+
+
+<p>The <code>port.recv()</code> call with block until a sent value (from
+<code>chan.send(f.val)</code>) arrives.</p>
+<h2>Multi-Tasked Mapping</h2>
+<p><a href="/static/classes/class9/listspawn.rs">listspawn.rs code</a></p>
+<div class="highlight"><pre><span class="n">struct</span> <span class="n">Node</span> <span class="p">{</span> <span class="n">head</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">tail</span> <span class="p">:</span> <span class="n">Option</span><span class="sr">&lt;~Node&gt;</span> <span class="p">}</span>
+<span class="n">type</span> <span class="n">List</span> <span class="o">=</span> <span class="n">Option</span><span class="sr">&lt;~Node&gt;</span> <span class="p">;</span>
+
+<span class="n">trait</span> <span class="n">Map</span> <span class="p">{</span>
+    <span class="n">fn</span> <span class="n">mapr</span><span class="p">(</span><span class="o">&amp;</span><span class="n">self</span><span class="p">,</span> <span class="n">extern</span> <span class="n">fn</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">impl</span> <span class="n">Map</span> <span class="k">for</span> <span class="n">List</span> <span class="p">{</span>
+    <span class="n">fn</span> <span class="n">mapr</span><span class="p">(</span><span class="o">&amp;</span><span class="n">self</span><span class="p">,</span> <span class="n">f:</span> <span class="n">extern</span> <span class="n">fn</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span> <span class="p">{</span> 
+         <span class="n">match</span><span class="p">(</span><span class="o">*</span><span class="n">self</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">None</span> <span class="o">=&gt;</span> <span class="n">None</span><span class="p">,</span>
+            <span class="n">Some</span><span class="p">(</span><span class="nb">ref</span> <span class="n">node</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span> 
+                <span class="n">let</span> <span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">chan</span><span class="p">)</span> <span class="p">:</span> <span class="p">(</span><span class="n">Port</span><span class="sr">&lt;int&gt;</span><span class="p">,</span> <span class="n">Chan</span><span class="sr">&lt;int&gt;</span><span class="p">)</span> <span class="o">=</span> <span class="n">stream</span><span class="p">();</span>
+                <span class="n">let</span> <span class="n">val</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">head</span><span class="p">;</span>
+                <span class="k">do</span> <span class="n">spawn</span> <span class="p">{</span>
+                    <span class="n">let</span> <span class="n">res</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">val</span><span class="p">);</span>
+                    <span class="n">chan</span><span class="o">.</span><span class="nb">send</span><span class="p">(</span><span class="n">res</span><span class="p">);</span>
+                <span class="p">}</span>
+                <span class="n">let</span> <span class="n">newtail</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">tail</span><span class="o">.</span><span class="n">mapr</span><span class="p">(</span><span class="n">f</span><span class="p">);</span> <span class="sr">//</span> <span class="n">needs</span> <span class="n">to</span> <span class="n">move</span> <span class="n">here</span><span class="o">!</span>
+                <span class="n">let</span> <span class="n">newval</span> <span class="o">=</span> <span class="n">port</span><span class="o">.</span><span class="nb">recv</span><span class="p">();</span>
+                <span class="n">Some</span><span class="p">(</span><span class="o">~</span><span class="n">Node</span><span class="p">{</span> <span class="n">head:</span> <span class="n">newval</span><span class="p">,</span> <span class="n">tail:</span> <span class="n">newtail</span> <span class="p">})</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">collatz_steps</span><span class="p">(</span><span class="n">n:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span> <span class="p">{</span>
+        <span class="mi">0</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="mi">1</span> <span class="o">+</span> <span class="n">collatz_steps</span><span class="p">(</span><span class="k">if</span> <span class="n">n</span> <span class="nv">%</span> <span class="nv">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="p">{</span> <span class="n">n</span> <span class="o">/</span> <span class="mi">2</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="mi">3</span><span class="o">*</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">})</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">find_collatz</span><span class="p">(</span><span class="n">k:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="p">{</span>
+    <span class="sr">//</span> <span class="n">Returns</span> <span class="n">the</span> <span class="n">minimum</span> <span class="n">value</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">with</span> <span class="n">Collatz</span> <span class="n">stopping</span> <span class="nb">time</span> <span class="o">&gt;=</span> <span class="n">k</span><span class="o">.</span>
+    <span class="n">let</span> <span class="n">mut</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">while</span> <span class="n">collatz_steps</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">k</span> <span class="p">{</span> <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">n</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<h1>Modern Processors</h1>
+<p>For a much more entertaining answer to the question of why the best laptop I could buy at Cavalier Computers yesterday only has four cores, read 
+James Mickens' <a href="https://www.usenix.org/system/files/1309_14-17_mickens.pdf"><em>The Slow Winter</em></a> (a hilarilous short essay, but with lots of big technical ideas in it)</p>
+<blockquote>
+<p><em>Today, if a person uses a desktop or laptop, she is justifiably
+angry if she discovers that her machine is doing a non-trivial
+amount of work. If her hard disk is active for more than a second
+per hour, or if her CPU utilization goes above 4%, she either
+has a computer virus, or she made the disastrous decision to
+run a Java program. Either way, it's not your fault: you brought
+the fire down from Olympus, and the mortals do with it what
+they will. But now, all the easy giants were dead, and John was
+left to fight the ghosts that Schr&ouml;inger had left behind. "John,"
+you say as you pour some eggnog, "did I ever tell you how I
+implemented an out-of-order pipeline with David Hasselhoff
+and Hulk Hogan's moustache colorist?"  You are suddenly aware
+that you left your poncho in the other room.</em></p>
+</blockquote></div>
+                                        </div>
+        <hr />
+        
+                                <section id="content" class="body">
+                <h1>Pages</h1>
+
+                                        <li><a href="/pages/challenges.html">Challenges</a></li>
+                                        <li><a href="/pages/course-wrapup.html">Course Wrapup</a></li>
+                                        <li><a href="/pages/final-projects.html">Final Projects</a></li>
+                                        <li><a href="/pages/final-survey.html">Final Survey</a></li>
+                                        <li><a href="/pages/github.html">Getting Started with Github</a></li>
+                                        <li><a href="/pages/irc.html">IRC</a></li>
+                                        <li><a href="/pages/problem-set-3-zhtta-server-benchmarking.html">Problem Set 3 - Zhtta Server - Benchmarking</a></li>
+                                        <li><a href="/pages/project.html">Project</a></li>
+                                        <li><a href="/pages/project-ideas.html">Project Ideas</a></li>
+                                        <li><a href="/pages/ps1.html">Problem Set 1 - zhttpto Web Server</a></li>
+                                        <li><a href="/pages/ps1-comments-comments.html">Comments on PS1 Comments</a></li>
+                                        <li><a href="/pages/ps1-reference.html">Problem Set 1 Reference Solution</a></li>
+                                        <li><a href="/pages/ps2.html">Problem Set 2 - The Good Auld Shell</a></li>
+                                        <li><a href="/pages/ps3.html">Problem Set 3 - Zhtta Server</a></li>
+                                        <li><a href="/pages/removed.html">Page Removed</a></li>
+                                        <li><a href="/pages/schedule.html">Schedule</a></li>
+                                        <li><a href="/pages/spring2014.html">Enrolling for Spring 2014</a></li>
+                                        <li><a href="/pages/syllabus.html">Syllabus</a></li>
+                                        <li><a href="/pages/using-materials.html">Using Materials</a></li>
+                                        <li><a href="/pages/using-rust-for-an-undergraduate-os-course.html">Using Rust for an Undergraduate OS Course</a></li>
+                                        <li><a href="/pages/virtualbox.html">VirtualBox</a></li>
+                                        <li><a href="/pages/working-on-github-in-cs4414.html">Working on Github in cs4414</a></li>
+                                </section>
+              <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Final Survey</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css" type="text/css" />
+    <link rel="icon" type="image/ico" href="//www.cs.virginia.edu/evans/favicon.ico"/>
+
+<script type="text/javascript" src="https://www.google.com/jsapi"></script>
+
+    <script type="text/javascript">
+
+      // Load the Visualization API and the piechart package.
+      google.load('visualization', '1.0', {'packages':['corechart']});
+
+      // Set a callback to run when the Google Visualization API is loaded.
+      google.setOnLoadCallback(drawChart);
+
+      // Callback that creates and populates a data table,
+      // instantiates the pie chart, passes in the data and
+      // draws it.
+      function drawChart() {
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Language');
+        data.addColumn('number', 'Count');
+        data.addRows([
+          ['A mix of C and Rust', 9],
+          ['Rust (similarly to how it was done this semester)', 7],
+          ['C', 8],
+          ['Java', 1],
+          ['Python', 1],
+        ]);
+
+        // Set chart options
+        var options = {'title':'What Language Should be Used to Teach This Class',
+                       'width':700,
+                       'height':350,
+                       'slices': [{color: '#bd0026'}, {color: '#f03b20'}, {color: '#fd8d3c'}, {color: '#fecc5c'}, {color: '#ffffb2'}]};
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_lang_chart'));
+        chart.draw(data, options);
+
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Language');
+        data.addColumn('number', 'Count');
+        data.addRows([
+          ['Could not have survived the class without it', 5],
+          ['Used it regularly ', 11],
+          ['Used it once or twice during the semester', 10],
+          ['Did not use it at all', 4],
+        ]);
+
+        // Set chart options
+        var options = {'title':'How Much Did You Use the #rust IRC?',
+                       'width':700,
+                       'height':350,
+                       'slices': [{color: '#2171b5'}, {color: '#6baed6'}, {color: '#bdd7e7'}, {color: '#eff3ff'}]};
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_irc_chart'));
+        chart.draw(data, options);
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Language');
+        data.addColumn('number', 'Count');
+        data.addRows([
+          ['2 (two substantial assignments, then more time for the project)', 2],
+          ['3 problem sets, like this year', 16],
+          ['4 problem sets (add a problem set on file systems, but still have time for an open project)', 11],
+          ['4, but smaller problem sets with less time to work on them', 2],
+          ['5 problem sets (no time for an open project)', 1]
+        ]);
+
+        // Set chart options
+        var options = {'title':'How Many Problem Sets',
+                       'width':700,
+                       'height':350,
+                        'slices': [{color: '#f2f0f7'}, {color: '#cbc9e2'}, {color: '#9e9ac8'}, {color: '#756bb1'}, {color: '#54278f'}]};
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_ps_chart'));
+        chart.draw(data, options);
+
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Language');
+        data.addColumn('number', 'Count');
+        data.addRows([
+          ['Less than this year', 3],
+          ['About the same as this year', 19],
+          ['More than this year', 9]
+        ]);
+
+        // Set chart options
+        var options = {'title':'How Much Starting Code',
+                       'width':700,
+                       'height':350,
+                       'slices': [{color: '#cbc9e2'}, {color: '#9e9ac8'}, {color: '#6a51a3'}]};
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_start_chart'));
+        chart.draw(data, options);
+
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Language');
+        data.addColumn('number', 'Count');
+        data.addRows([
+          ['Mostly lectures (like this year)', 15],
+          ['Mix of 75% lectures, 25% group activities', 11], 
+          ['Mix of 25% lectures, 75% group activities', 1],
+          ['There shouldn\'t be any class time, just provide good materials and help for students to learn on their own', 2]
+        ]);
+
+        // Set chart options
+        var options = {'title':'Using Class Time',
+                       'width':700,
+                       'height':350,
+                       'slices': [{color: '#2171b5'}, {color: '#6baed6'}, {color: '#bdd7e7'}, {color: '#eff3ff'}]};
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_classtime_chart'));
+        chart.draw(data, options);
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Quizzes');
+        data.addColumn('number', 'Count');
+        data.addRows([
+          ['No', 17],
+          ['Yes, have a quiz at the beginning of each class', 3],
+          ['Yes, have a quiz students do at home after class', 5]
+        ]);
+
+        // Set chart options
+        var options = {'title':'Regular Quizzes',
+                       'width':700,
+                       'height':350,
+                       'slices': [{color: '#cbc9e2'}, {color: '#9e9ac8'}, {color: '#6a51a3'}]};
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_quizzes_chart'));
+        chart.draw(data, options);
+
+
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Quizzes');
+        data.addColumn('number', 'Count');
+        data.addRows([
+          ['Yes', 11],
+          ['No', 14]
+        ]);
+
+        // Set chart options
+        var options = {'title':'Use Rust',
+                       'width':700,
+                       'height':350,
+                       'slices': [{color: '#a1d76a'}, {color: '#e9a3c9'}]};
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_userust_chart'));
+        chart.draw(data, options);
+
+
+        // Create the data table.
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Future');
+        data.addColumn('number', 'Count');
+        data.addRows([
+         ['Strongly Agree', 6],
+         ['Agree', 7],
+         ['Neutral', 10],
+         ['Disagree', 7],
+         ['Strongly Disagree', 3]
+        ]);
+
+        // Set chart options
+        var options = {'title':'Future Offerings of Course Should Use Rust',
+                       'width':700,
+                       'height':350,
+                       'slices': [{color: '#1a9641'}, {color: '#a6d96a'}, {color: '#ffffbf'}, {color: '#fdae61'}, {color: '#d7191c'}]
+      };
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.PieChart(document.getElementById('div_future_chart'));
+        chart.draw(data, options);
+
+
+      }
+    </script>
+
+
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/index.html">cs4414: Operating Systems </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/pages/ps1.html">PS1</a></li>
+                                <li><a href="/pages/ps2.html">PS2</a></li>
+                                <li><a href="/pages/ps3.html">PS3</a></li>
+                                <li><a href="/pages/final-projects.html">Project</a></li>
+                                <li><a href="/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content" class="body">
+        <h1 class="entry-title">Final Survey</h1>
+                <p>Here are responses to the <a href="https://docs.google.com/forms/d/1lg7ymARAc_upbvbIXFdLEFGEW1YS7xTkJFABy7btHsg/viewform">final survey</a>, with my comments.</p>
+<p><strong>What language do you think should be used to teach this class?</strong></p>
+<p><div class="indented"> </p>
+<div id="div_lang_chart"></div>
+
+<p><strong>Note:</strong> No one selected 'No particular language - allow students to use any
+language they want and don't provide any starting code or reference
+solutions'.</p>
+<p><strong>Other:</strong></p>
+<p>either C, Rust, or D</p>
+<p>no language, but teach rust and allow bonus on projects for using rust</p>
+<p>Python or C</p>
+<p>x86 and C</p>
+<p><div class="response"> </p>
+<p>There is a mixed view on Rust, with lots of extremes (some people love
+it, others really hate it - see more below).  I'm going to try Rust at
+least one semester, since I think many of the complaints are due to lack
+of documentation (which will be greatly improved next semester) and
+immaturity of the language (which is rapidly improving, but obviously
+has a very long way to go to be fully mature).  I discuss this more in
+my <a href="/pages/course-wrapup.html">course wrapup notes</a> and several of the
+comments below.</p>
+<p></div>
+   </div></p>
+<h2></h2>
+<p><strong>Now that you have used it for a semester, how do you like Rust?</strong></p>
+<p><div class="indented"> </p>
+<p>It was a different way to learn a programming language, and I think it
+was useful to learn how to learn this way.  But I do not think I will
+choose to program in Rust until it becomes a more widely used language.</p>
+<p>I like it conceptually, and its strength for parallelization, but I am
+still unsatisfied with its syntax, documentation, and error reporting,
+and I still find its handling of strings and pointers unintuitive.</p>
+<p>I was much accepting of Rust after the release of Rust 0.8. I feel that
+the documentation for 0.8 was more complete than for previous
+versions. Rust as a language has its virtues. I'm especially fond of the
+option type.  Whether Rust should replace C as the language for
+Operating systems is a question I don't think I can answer.  Rust is
+certainly safer and it, or a language like it, may become the de facto
+systems language of the future, but I feel that until its fully
+developed (version 1.x) the language is difficult to use over a
+semester.</p>
+<p>I really like the language. It's very efficient and functional, it
+definitely surprised me.</p>
+<p>It's slowly growing on me, but I don't expect it to ever be my language
+of choice. I now prefer it to C, but wouldn't take a job where I had to
+use it every day.</p>
+<p>I like it! Rust has influences of functional elements from Haskell,
+strong type safety from Java, and pointers from C/C++. I don't think I
+would be able to so easily implement Map Reduce in any other language.</p>
+<p>I enjoy working with rust. I can appreciate the engineering that has
+gone in to prevent the programmer from doing stupid things in a
+minimally painful way.</p>
+<p>I have enjoyed using rust.  It makes thread management safe and easy
+which opens up new possibilities for splitting programs into concurrent
+threads.  Some of its aspects are non-intuitive which leads to something
+of a learning curve but I have enjoyed it.</p>
+<p>I didn't like it at first, as I still don't like working with
+undocumented, in development work. However, in retrospect, it was good
+practice for my expected future as a developer As for Rust itself, I'm
+enamored with it's goals and projected usefulness. I will definitely be
+continuing to follow its development. I love the idea of <a href="not
+trivial%20though">simpler</a> concurrency, and the combination of functional and OO
+that is so powerful. However, due to its current state, trying to pick
+up the language and OS ideas simultaneously was especially difficult.</p>
+<p>I think that the language itself has some very interesting concepts like
+smart pointers for easy GC and the task model for concurrency.  I feel
+that the expressiveness and safety of the language have come at the cost
+of usability.  I constantly feel the frustration of knowing exactly what
+I want to do, but being unable to express this in rust code whether due
+to confusion about ownership, clones, spawns etc.</p>
+<p>Once it matures it has the potential to be a great language. For now,
+it's a bit awkward and underdocumented.</p>
+<p>I really enjoyed using Rust and I think I will use it again in the
+future.</p>
+<p>I think in concept, Rust is great because it handles a lot of safety and
+concurrence issues that would drive even the most expert coders crazy.
+However, I never really got a strong understanding of Rust, and I often
+struggled with the simplest things like dealing with pointers and new
+threads.  I felt like I was spending more time figuring out Rust issues
+than actually learning about "operating systems".  Overall I think it was good, the language is just not for me. </p>
+<p>I think that Rust is a powerful and useful language, and I like many
+aspects of it (such as the memory protections it offers), but I don't
+think it is the best language to use to teach operating systems.  I'm
+glad I got familiar with the language, though, and I hope it becomes
+popular down the road.  </p>
+<p>Until it's more stable in terms of release cycle, I probably won't be
+using it in personal projects.  </p>
+<p>I do not think that Rust is inherently bad, and I think it does good
+things (there are valid improvements it makes over C), but I am still
+absolutely against using Rust in this course (see 'more comments' below).</p>
+<p>I like Rust and think it is a useful language but it was quite difficult
+to learn at first because of the limited documentation.  It required a
+lot of time but was worthwhile in the end.</p>
+<p>I must say, I understand rust more than when I started, and I did come
+to enjoy many of its features such as pattern matching. But the problems
+that I encountered in using rust were numerous.  </p>
+<p>I think it may turn into a great language, but in its current state
+using it for anything even slightly complicated is a nightmare.  The
+idea of a compiler enforcing safety is appealing at first, but the
+requirements the compiler enforces restrict the programmers options too
+much compared to a C++ or Java.  Despite the restrictions, it is still
+possible to get many bugs even after the code compiles, and while
+working on our project the code still crashed many times while running
+(and we had no "unsafe" blocks).</p>
+<p>It has it's ups and downs. documentation could use work, its a bit
+inconsistent and frustrating. Some methods that are documented don't
+work. Other methods that aren't documented do work.  I do like the
+safety of the language and the way somethings are implemented. </p>
+<p>I understand how it helps, I like some of the functionality of it, but I
+really would never want to program more than a simple program in Rust. I
+can never see myself preferring Rust over another language, as it just
+doesn't seem ready yet by any means. However, it made me think
+differently, and I think that's a great goal of the course, and of the
+language, that was achieved.  </p>
+<p>I can see the advantages of Rust, but the main problems were the lack of
+documentation and the ever-changing versions. It could be a very useful
+language to use in the future once these are fixed. It's ability to do
+lower level programming does not outweigh the negatives, in my opinion.</p>
+<p>I wouldn't say it was my favorite language but I would put it in top
+five right now.  </p>
+<p>Rust is actually really awesome! Although learning it
+is a pain I think as CS students we should be willing and able to learn
+new technologies. IN addition, it's cool to come in on basically the
+ground level of a language like this before it becomes popular and
+wide-spread. </p>
+<p>I appreciate many aspects of the Rust language such as pattern matching
+and I really like what they did to remove the concept of null with the
+Option type. I think it is a very powerful language in that if you use
+it correctly, it can "guarantee" that certain types of bugs and
+vulnerabilities are eliminated. I am very excited to see how the
+language progresses when it is officially released and think that the
+way it handles processes and tasks conceptually makes it a great
+candidate for a language in an OS class.</p>
+<p>Rust is an fascinating language.  I like it because it challenges me to
+think about my code in a different way but I dislike how poor the
+documentation is.  On multiple occasions I've had to drop by the IRC to
+get some esoteric line of code I was missing in order to get the core
+libraries to work (clone() for instance was a huge problem).  It's not
+that I dislike talking to other people, experts even, but it's simply
+frustrating to spend 30-45 minutes trying to set one object equal to
+another.  Now, that criticism aside, I think it has some admirable goals.  After
+four semesters of Embedded Systems I have had quite a run around the
+block with C.  Rust solves a lot of the problems I've had with C over
+time and for that I am absolutely thankful.  I think in about a year
+this is going to be an amazing language.  Until then, it's just a
+liiiittle hard to understand.  </p>
+<p>I enjoy it; it's familiar but uniquely its own. I found it fun to write
+in and I think it has a lot of potential.  </p>
+<p>I had a good impression of it since earlier on and still do. The
+language mixes imperative and functional programming features together
+well and learns well from its precedence. Even though I'm not a best
+judge to what I just said, I use the guideline that if the language
+makes me think somewhat differently, then it's not too bad.  </p>
+<p>This is too arcane. (I like the word arcane) </p>
+<p>I do not enjoy coding in this language, and I definitely do not suggest
+teaching this to lower CS level students.
+</div></p>
+<h2></h2>
+<p><strong>What is your biggest complaint about Rust as a programming language?</strong></p>
+<div class="indented">
+
+<p>There is no documentation on it to help with development and completing the assignments-- I didn't like having to go to the chat room to find help.</p>
+<p>Poorly documented, so that commands that are unintuitive are impossible to use.</p>
+<p>Documentation/consistency across versions.</p>
+<p>Documentation, of course.</p>
+<p>There's so much overhead in getting nontrivial code to work. Pointers, lifetimes, and still-extant bugs really limit my expressiveness in the language. Also, the syntax is not pretty.</p>
+<p>Instability between versions. Code broke when upgrading.</p>
+<p>Better support at the beginning of the course would have been nice; explanations of major differences between versions, resolution of the std::io vs std::rt::io confusion, links to accurate docs, explanation of how to find a specific version of the source code in github. These were all stumbling blocks during the first few problem sets.</p>
+<p>Lack of up-to-date example code.  The official documentation provides up-to-date methods and fields but very little instruction in proper usage.  This made some tasks such as reading from and writing to a file more difficult than they would have been in another language.</p>
+<p>As I said above, its current developmental state makes it difficult to work with while trying to understand core OS concepts. Also, the complier is mostly unhelpful in its error messages, unless you know the underlying lingo.</p>
+<p>No good string library.  Lack of documentation about some of the design decisions made for the language.  I feel that programming in rust is a much different paradigm than anything I've been exposed to previously.  I wish that there was some sort of primer I had at the beginning that better described the intentions of the language designer and more of the common concurrency patterns in rust.</p>
+<p>All the complaints one would have about a language that isn't finished. 
+Lack of documentation
+Not enough code examples (tutorial didn't have many legal code snippets)
+Slow speed</p>
+<p>I'm not convinced that Rust helped me learn about operating systems. Also the documentation is really sparse, and it was frustrating at times trying to find a solution.</p>
+<p>I think it's probably the lack of documentation.  There have been so many times when I wanted to do something simple and I assumed that it would be easy to implement, but there was no documentation for it and I had to struggle to find the answer.</p>
+<p>The fact that it wasn't fully built out yet, and Rust calls sometimes had to be supplemented by calls to libc.</p>
+<p>Documentation was not good enough to be used in a class where the topics are all new.</p>
+<p>The syntax can be very confusing (more so than learning other new languages) - which isn't to say that that is the reason I did not like USING Rust for this course.</p>
+<p>It's so new that there is not a lot of great documentation right now.</p>
+<p>My biggest complaint is the stringency behind lifetimes without a very clear explanation as to how and when to use them for those who are new to the concept of lifetimes. There needs to be better resources and explanations as to when and how lifetimes should be used. I also have the same complaint about the concept of moving variables. This feature has very little explanation or resources available to learn about it. Overall, I would say that my biggest complaint about rust is a lack of a list of features that are unique to rust alongside of an explanation of best practices for each feature. More often than not I felt that the code I was writing was an inefficient mess written simply as an awkward way to get around a compiler error that I was encountering. As helpful as the IRC was, it is difficult to get an idea of the best way to do things using the features available in rust.</p>
+<p>Rust falls into a horrible place where it is restrictive enough to be annoying and severely limit programming options, but the compiler isn't advanced enough to detect complicated problems.  The result is a language which prevents you from being able to make some simple mistakes, but at the cost of spending more time getting code to compile.  Overall I don't think the extra effort in getting things to compile has saved me any time debugging, since the compilation restrictions don't prevent the bugs that are actually hard to find and fix.
+Documentation</p>
+<p>The lack of documentation, tutorials, and support without asking the developers directly in IRC. I know we had the ability to chart our course in Rust and write the documentation ourselves...but I feel like the lack of guides and documentation really hindered a lot of the learning for the assignments.</p>
+<p>As a programming language, my biggest complaint is the lack of documentation. In terms of code, my biggest problem was the unexplained use of the colon to define variables and different items.</p>
+<p>I felt like I spent too much time learning semantics or grammar, but that comes with the language at this point in its development.</p>
+<p>Lack of examples, I actually think the documentation is OK. There just weren't many examples to build off of.</p>
+<p>My biggest complaint is that some of the ways that the language is structured make for really terrible syntax and sometimes unreadable code. I mentioned before that I like pattern matching and the option type, however I think the syntax for the match on these types could be cleaner.</p>
+<p>See the first question.  It's still a little hard to read and use.  Some code beautification / documentation is in order.</p>
+<p>The module system seems kinda funky and I was never comfortable with how to structure imports (use statements) and mod inclusions.</p>
+<p>Without a good understanding of move semantic and lifetime behavior, I feel that I bump into some errors too often and do not know how to fix them.</p>
+<p>Just a learning curve</p>
+<p>Too many safety features, and not enough documents!</p>
+</div>
+
+<h2></h2>
+<p><strong>What is your favorite feature of Rust as a programming language?</strong></p>
+<div class="indented">
+
+<p>Ease of task spawning. Also the match {Some,None} syntax was nice</p>
+<p>Strict typing and the Option type (I couldn't pick on)</p>
+<p>Functionality.</p>
+<p>I like the thought of Rust more than the language itself. That said, I think it taught me to think about programming a little differently - with safety as a concern - which I value as much as anything else I learned in the class.</p>
+<p>The community. Asking questions on the IRC was such a pleasant experience!</p>
+<p>Tasks and streams are great. The approach to genericity with traits is cool too, though I haven't looked too far into it.</p>
+<p>The struct and trait system is easy to use and very powerful.</p>
+<p>Easy(ish) concurrency. Functional principles (especially closures!).</p>
+<p>I think the smart pointers are the most interesting.</p>
+<p>The compiler, though extremely slow, had semi-useful feedback. If the clarification is increased further, it would be in the running for most useful compiler I've seen.</p>
+<p>I really like the pattern matching syntax</p>
+<p>I like the safety of the language a lot, but I'd say my favorite part is actually the IRC channel.  The developers on the channel are so helpful and quick to respond, and even though the documentation could use some work, those people make it much more manageable.</p>
+<p>Safe memory!</p>
+<p>C bindings were excellent and has a great math library</p>
+<p>Functional languages (or using the functional components of languages) is new to me, and therefore interesting.</p>
+<p>I like how it is safe and much less likely to crash compared to a language like C or C++.</p>
+<p>Result objects, Option objects, and pattern matching are my favorite features of rust by far.</p>
+<p>Spawning new tasks and passing data into them with ports and chans is much easier in Rust than in other languages I've seen.  Tasks are one feature I think the Rust devs got almost exactly right.</p>
+<p>I was pretty impressed with the do statements and closures. It took me a while to figure it out, as I hadn't seen it before, but I like it now.</p>
+<p>For some reason, the method of spawning new processes made more sense to me in Rust than in other languages. This could have been because the method calls to spawn processes had better syntax and used more descriptive language.</p>
+<p>How it forces you to code well because it really hates anything remotely unsafe.</p>
+<p>Its security. Not having to worry about buffer overflows, null pointers and the like is really cool. It's kind of a no-brainer to build a language like this.</p>
+<p>I think my three favorite features are pattern matching, the option type, and how easy it is to spawn threads safely.</p>
+<p>Concurrency is SO EASY.  Oh my goodness.  I had never really understood how to do it in C but in Rust it's a snap.  Getting concurrency in my raytracer was much easier than I thought it would be.</p>
+<p>The ease of pattern matching, Option&lt;&gt;, and the functional style present in some of the syntax (ie. do)</p>
+<p>Type inference (which many new programming languages seem to have nowadays) and strong type system. The latter makes me want to explore Haskell. Also, this is not a feature, but I feel that adding a semicolon to change an expression to a statement is novel and elegant.</p>
+<p>Better pointer than C</p>
+<p>It looks a lot like C.</p>
+</div>
+
+<h2></h2>
+<p><strong>How much did you use the #rust IRC?</strong></p>
+<div class="indented">
+
+<div id="div_irc_chart"></div>
+
+</div>
+
+<h2></h2>
+<p><strong>Do you expect to use Rust after this class?</strong></p>
+<div class="indented">
+
+<div id="div_userust_chart"></div>
+
+<p><strong>Other:</strong></p>
+<p>Possibly, I may wait until the release of Rust 1.0 so that I can develop without worrying about deprectated features breaking my code.</p>
+<p>I hope to use it eventually, but probably won't be using it immediately</p>
+<p>If i must</p>
+<p>In the near future, probably not. But I want to play around with it in the future once it's more developed.</p>
+<p>maybe</p>
+<p>maybe after documentation gets straigtened out</p>
+</div>
+
+<h1>Problem Sets</h1>
+<p><strong>How many structured problem sets should this course have?</strong></p>
+<p><div class="indented">
+   <div id="div_ps_chart"></div></p>
+<div class="response">
+
+<p>Despite these results, I'm inclined to add a fourth problem set for next
+semester, that will get at some of the lower-level aspects of
+implementing an operating system.  I believe it will be possible to do
+this while still leaving sufficient time for interesting open-ended
+project by slightly compressing the time for the first three problem
+sets.  (There is also more effective time in the Spring semester,
+because the scheduling is much more conducive to final projects with
+Spring Break in the middle of the semester compared to the late
+Thanksgiving holiday in the fall.)</p>
+</div>
+
+<h2></h2>
+<p><strong>How much starting code and direction should the problem sets include?</strong></p>
+<p><div class="indented">
+   <div id="div_start_chart"></div></p>
+</div>
+
+<h2></h2>
+<p><strong>What would be a good topic for a problem set?</strong></p>
+<div class="indented">
+
+<p>I think a problem set to do with process synchronization would be interesting.
+mock scheduling?</p>
+<p><a href="//blog.theincredibleholk.org/blog/2013/11/18/booting-to-rust/">//blog.theincredibleholk.org/blog/2013/11/18/booting-to-rust/</a></p>
+<p>I think that building a very simple operating system ourselves would be interesting.</p>
+<p>Anything that requires students to get their hands dirty with the
+low-level aspects of making a process-- virtual memory and forking.</p>
+<p><div class="response">
+   I think these are great ideas, and hope we'll be able to get something involving a mini-OS kernel assignment ready for the Spring.</p>
+<p></div>
+   </div></p>
+<h1>Classes</h1>
+<p><strong>How do you think class time should be used?</strong></p>
+<p><div class="indented">
+   <div id="div_classtime_chart"></div></p>
+<div class="response">
+
+<p>There's been a tremendous amount of hype about how bad lectures are, to
+the point where our Dean includes a question on the official course
+evaluation form that disparages "traditional lectures".  The responses
+here seem to confirm my belief that traditional lectures are still the
+best use of most class time (although I do have some sympathy for the no
+class time answer, and believe this should be an option for most
+students in most classes).  The reason traditional lectures have a bad
+reputation is that it takes a ton of effort to make a good lecture, and
+faculty are encouraged to not speed enough time preparing lectures to do
+a semi-decent job, so most lectures are really bad.</p>
+<p></div>
+   </div></p>
+<h2></h2>
+<p><strong>Should we have regular (graded) quizzes?</strong></p>
+<div class="indented">
+
+<p><div id="div_quizzes_chart"></div></p>
+<p><strong>Other:</strong></p>
+<p>I wouldnt say quizzes everyday-maybe every other week or every month.</p>
+<p>I'm on the fence about this; I think it would help students learn the material but I have a feeling that they would detest the quizzes</p>
+<p>It depends on whether the quizzes are on OS topics or Rust topics. OS, yes. Rust, probably not.</p>
+<p>Weekly at home quizzes on the recent subject matter.</p>
+</div>
+
+<h2></h2>
+<p><strong>What was the least interesting lecture this year?</strong></p>
+<div class="indented">
+
+<p>The first few classes</p>
+<p>Getting to the First Billion Android Installs</p>
+<p>Class 5 on shells</p>
+<p>Pointers in Rust</p>
+<p>19: Making a Process</p>
+<p>Making a Process</p>
+<p>I really struggled to absorb the Rust process material.</p>
+<p>The classes in which you paged through rust source code to find calls into the kernel. They were difficult to follow and not illuminating. A bottom up approach to leaning about OS kernels would have been preferable.</p>
+<p>If I had to choose one it would be Class 22: Putting a Fork in a Fork, only because I enjoyed the lectures more that were broadly focused on computing as a whole.</p>
+<p>The multiple class periods on processes were not very interesting because the topic was so hard to follow and keep everything in my head over 2 weeks.</p>
+<p>Putting a Fork in Fork</p>
+<p>"Putting a Fork in It" was just too much looking at code.</p>
+<p>Fork In Depth</p>
+<p>Virtual memory, Rust pointers were really confusing for me...and fork</p>
+<p>The lectures that walk through codes tend to go too quick for me to follow.</p>
+<p>Halloween handshake
+Trick-or-Treat Protocols
+29 October: Trick-or-Treat Protocols
+Class 17: Protocols
+I thought they were all quite interesting, my least favorite was probably the guest lecture about Authentication Protocols.</p>
+<p>24 October: Access Control</p>
+<p>benchmarking
+I wasn't too enthralled with Benchmarking.  I think it could be skipped in order to fit everything else in.
+Benchmarking
+Benchmarking
+Benchmarking lecture</p>
+<p>Past, present, and future of operating systems.  The December 3 lecture.</p>
+<div class="response">
+
+<p>Seems very clear that the lectures where I tried to get in depth in the
+Linux kernel code didn't work very well, and I sensed this was the case
+also.  I had hoped that it would be illuminating to see the actual Linux
+code and get into some of the complexities in a modern OS, but there was
+definitely too much gory detail to wade through here to get at the more
+important concepts.</p>
+<p>I think it is still important to look at low-level code like
+this, but I think will work a lot better in a more bottom-up approach as
+some of you suggested.  (I'm hoping that it will be possible to do this
+next semester using the <a href="https://github.com/wbthomason/ironkernel">Iron
+Kernel</a> code as an example of
+a simple OS.)</p>
+<p>Some of the others that were mentioned as least interesting here, were
+mentioned by others as most interesting, so I guess different people
+find different things interesting.</p>
+<p></div>
+   </div></p>
+<h2></h2>
+<p><strong>What was the most interesting lecture this year?</strong></p>
+<p><div class="indented">
+Hard to say, they were all, at least, interesting.</p>
+<p>The history-oriented lectures like <a href="/class-3-zero-to-a-billion-in-486-years.html">"Getting to the First Billion Android Installs"</a> were interesting.  </p>
+<p><a href="/class-7-what-the-pointers-in-rust.html">Class 7: Pointers in Rust/Memory Management</a></p>
+<p><a href="/class-8-git-yer-pointers-here.html">Pointers in Rust</a></p>
+<p><a href="/class-9-multi-tasking-map.html">Multi-tasking was the most interesting.</a></p>
+<p><a href="/class-10-scheduling.html">Scheduling</a> (x3)</p>
+<p><a href="/class-10-scheduling.html">Scheduling</a>/<a href="/class-11-smarter-scheduling.html">Smarter Scheduling</a> </p>
+<p><a href="/class-11-smarter-scheduling.html">Smarter Scheduling</a> (x4)</p>
+<p><div class="response">
+   Great to see these mentioned, as they do cover some of the more important academic topics of the course.  I'm a bit surprised though, since I thought these were among the worst classes (other than getting me to get a new MacBook Pro and the results about it which I found quite interesting).
+   </div></p>
+<p>I think the series on schedulers and super/hypervisors was particularly
+interesting.  They're so fundamental to OS'es and yet I knew nothing
+about them prior to this course.</p>
+<p><a href="/class-12-synchronization.html">dead-lock lecture</a></p>
+<p><a href="/class-13-reflections-on-rusting-rust.html">10 October: Mutual Exclusion, Trust</a></p>
+<p><a href="/class-13-reflections-on-rusting-rust.html">Class 13 on Semaphores</a></p>
+<p>I really enjoyed the lecture about <a href="/class-14-web-server-scheduling.html">server scheduling</a>.  </p>
+<p>I really liked the <a href="/class-17-trick-or-treat-protocols.html">Halloween trick-or-treat lecture</a>, it made more sense when taught that way.</p>
+<p>I liked <a href="/class-24-storage.html">filesystems</a> and <a href="/class-17-trick-or-treat-protocols.html">trick-or-treat protocols</a>.  </p>
+<p><a href="/class-18-sim-card-exploitation.html">Karsten's guest lecture</a>, and <a href="/class-3-zero-to-a-billion-in-486-years.html">Getting to the First Billion
+Android Installs</a> (I love history stuff) </p>
+<p><a href="/class-19-making-a-process.html">Making a process</a> </p>
+<p>14 November: <a href="/class-22-putting-a-fork-in-fork.html">Fork in Depth</a></p>
+<p><div class="response">
+   Given all the negative comments on these above, good to see some people found them interesting at least!
+   </div></p>
+<p><a href="/class-18-sim-card-exploitation.html">SIM Card</a>, <a href="/class-10-scheduling.html">scheduling</a>, <a href="/class-17-trick-or-treat-protocols.html">authentication protocals</a></p>
+<p><a href="/class-25-tom-pinckney.html">Tom Pickney talking about the ebay infrastructure</a>.  I may be biased
+because I'm very interested in distributed systems.  </p>
+<p>I enjoyed the guest lecturers by <a href="/class-25-tom-pinckney.html">Tom Pinckney</a> and <a href="/class-18-sim-card-exploitation.html">Karsten Nohl</a> a lot. Of yours, I can't say there's a single lecture that stood out on its own,
+but in general your lectures were well done. Informative slideshows to
+complement intelligent discussion.</p>
+<p>My two favorites were <a href="/class-3-zero-to-a-billion-in-486-years.html">Class 3: Zero to a Billion in 4.86 Years</a> and the
+last lecture entitled <a href="/class-26-invent-the-future.html">Past, Present, and Future of Operating Systems</a>. Specifically, the last lecture was my favorite as I found it to
+be very motivating.</p>
+<p>I was a big fan of <a href="/class-26-invent-the-future.html">Past, Present, and Future of Operating Systems</a></p>
+<p><div class="response">
+   This one (as well as <a href="/class-3-zero-to-a-billion-in-486-years.html">Zero to a Billion in 4.86 Years</a>) was my favorite also!   (Other than the guest lectures, which I thought were both great.)
+   </div>
+</div></p>
+<h2></h2>
+<p><strong>What should I do differently to make classes more worthwhile or effective?</strong></p>
+<div class="indented">
+
+<p>Print out notes for every class</p>
+<p>You should make it a bit more interactive and hand out a sheet with
+notes everyday so students will pay more attention and have a better
+understanding of the overall lecture.</p>
+<p>I just think you should keep focusing on what you think is important
+lecture material, even if that is not what is conventionally taught in
+an OS class.</p>
+<p>Perhaps make the class a little more hands-on? Ask us to look up certain
+things, make us talk to our neighbors, etc.</p>
+<p>More examples during class. Slides can be great, but demonstrations
+really help me to understand.</p>
+<p>More in-class group activities would be useful.  I say this simply
+because it's hard to stay attentive for 1.25 hours.  The class where we
+did "think/pair/share" on the philosophers at dinner problem was great.
+More of that might be good for ensuring the class stays focused.</p>
+<p>I think having more demonstrations of how things work instead of just
+talking about them would help a lot.  After an hour of just sitting and
+listening its very hard to continue paying attention.</p>
+<p>I think that part of taking an operating systems course is being forced
+to learn.  I understand and appreciate your motivation to impart some of
+your ideas about computing and its history and to provide some context
+to the things we use.  I know that you mention that facts about
+operating systems we can look up on wikipedia.  I feel that part of
+taking a course like this is the motivation to learn these facts to earn
+a grade.  I do not find virtual memory particularly interesting and I
+doubt I would read about it in my free time(in fact I have not), but I
+do recognize that it is an important concept to understand and I wish
+that the course had forced me to devote more study time on some of these
+concepts.</p>
+<div class="response">
+
+This is an interesting comment, and I think I understand it.  On the
+other hand, I view it as a personal failure if I don't succeed in
+getting students to want to learn something that I think is important
+without resorting to relying on grading requirements. 
+
+</div>
+
+<p>Switch from Rust to C. Nearly everything else was great!</p>
+<p>Spend more time on the architecture and design philosophy of rust. Give
+us the high level picture that makes it easier to direct our
+investigation of the source code and docs. This is the kind of thing
+which is suited to a lecture format but very difficult to glean from
+source code.</p>
+<p>I kind of wish there was more technical information</p>
+<p>If Rust is going to continue to be used, there absolutely needs to be
+either more lectures that cover the nuances of the language (pointers,
+references, owned objects, lifetimes, variable moving, etc.) or there
+needs to be reliable resources that explain these in depth and cover
+best practices for different situations.  Additionally, I think that the
+project needs to be more strict in what is allowed with regards to how
+it relates to OS.</p>
+<div class="response">
+
+<p>I'm hoping we'll definitely have much better documentation for Rust in
+future semesters, and it was sorely lacking this semester.  I don't
+really understand the last sentence about being more strict about the
+projects &mdash; are you worried that the lack of strictness meant other
+students got to do things you think they shouldn't have, or that the
+lack of strictness meant you did something less worthwhile than you
+would have done if I put more constraints on the project?</p>
+</div>
+
+<p>If you choose to use Rust again, there should be a few more lectures
+that teach people the Rust syntax.</p>
+<p>If using a new language like rust, more ramp up time on the language to
+bring everyone up to speed, in lieu of minimal documentation.</p>
+<p>If you continue to teach with Rust, it would have been nice to talk more
+about the intricacies of Rust and language-specific syntax and
+examples. I felt that the bulk of Rust learning happened while coding
+the assignments, if at all, and I still probably don't know enough about
+it to call myself a "strong" rust programmer.</p>
+<p>Lecture recordings would be a good idea, and I think more lectures
+should address challenges/problems that will come up with the problem
+sets, and how to solve them.</p>
+<p>I liked it</p>
+<p>Start with more little projects to get more knowledge of the language
+before jumping into gash or zhtta</p>
+<p>Weekly quizzes (graded or not, I just like quizzes as summaries of
+material).</p>
+<p>More, shorter assignments. I would have liked more (forced)
+reinforcement of concepts after learning them the first time.</p>
+<p>Periodic quizzes and more required reading would supplement the material
+well.  I know every student operates differently, but I like to have
+checkpoints to gauge my progress.</p>
+<p>Maybe go slower when explaining/analyzing source code, or focus on less
+parts of it; sometimes it was just a bit too difficult to follow.</p>
+<p>More code examples like the Mac OS fan example.</p>
+<p>more in-class live coding</p>
+<p>I think that while it's useful to expose students to source codes, the
+pace of the code walkthroughs done in class has been too quick. Perhaps
+it would be useful to go through what the codes do in a high-level view
+before showing them.</p>
+<div class="response">
+
+<p>I think this is a good suggestion, but I'm not sure lecture is a very
+good medium for doing code walkthroughs, since what you really want is a
+way for people to explore code in depth following their own paths and at
+their own pace.</p>
+</div>
+
+</div>
+
+<h2></h2>
+<p><strong>What was the worst thing about this course?</strong></p>
+<div class="indented">
+
+I felt that there wasn't enough explanations and examples on how rust
+worked/the semantics of rust.  
+
+Rust was hard
+
+Trying to pick up a new language while trying to learn OS
+concepts. (Though not really a horrible thing, it just made it extra
+difficult.)
+
+This was a total failure as an OS course. I still know next to nothing
+about file systems. I still have only an abstract idea of how one would
+go about designing a new OS.
+
+I guess struggling with Rust got frustrating at times, but that's what
+programming is supposed to be like when learning a new language.
+
+The Rust documentation - some things that work aren't in the
+documentation, some things that are in the documentation don't work.
+Examples are few and far between, and often so simple that they aren't
+useful anyway.
+
+Learned less about low level OS concepts than I would've hoped.
+
+Rust (see 'other comments' below)
+
+The lack of explanation of Rust syntax early on.
+
+I think Piazza and your website for the course are great, but I wish
+they integrated better with the other tools students have to use for
+course management. Having them split from Collab, and also having poor
+notification on Piazza (it would be days before I would check it because
+I would just forget about it) made it tough to find information at the
+time I needed it. For instance, that's why I'm filling out this form
+later than the deadline (Sorry!) because I just remembered to check it
+and realized that the form was available. I think emailing the class,
+even though students get overloaded with emails as it is, is the best
+way to disseminate information. However, the website and Piazza are
+great supplements for this information.
+
+   <div class="response">
+
+   I thought students were supposed to get automated email notifications
+   from Piazza?  My understanding is that you can control whether you
+   get immediate email notifications, daily notifications, or no
+   notifications when announcements are posted in Piazza (and I
+   confirmed this with my test student account).  So, if you weren't
+   getting email notifications from Piazza, it means either your email
+   was getting blocked or your account was configured to not send out
+   notifications.
+
+   </div>
+
+<p>Nothing I disagreed with. I felt that problem sets were long and
+challenging, but even though that's less desirable in the moment,
+retrospectively they were rewarding and informative.</p>
+<p>Ramp up time with Rust should've been a little longer</p>
+<p>The worst part was having to learn Rust because it was extremely time
+consuming.  I felt like this course was extremely demanding but I did
+get a lot from it.</p>
+<p>The difficulty of the topics covered, and the lack of direct
+relationship between what our assignments were about and what the topics
+we were learning were about. Perhaps it would be helpful to do short and
+numerous problem sets that correspond to each lecture?</p>
+<p>Lack of lectures on Rust semantics and particulars.</p>
+<p>Updating from 0.7 to 0.8 and getting your code working</p>
+<p>The initial Rust learning curve was steep.  I eventually came to like
+the language and intend to continue using it but getting there was not
+always pleasant.</p>
+<p>At times it felt like the course wasn't planned very well</p>
+<p>The learning curve of Rust but I think that will ease with time</p>
+<p>Rust going to 0.8 in the middle of it</p>
+<p>Rust makes everything difficult</p>
+<p>I thought that the lack of clear expectations made it difficult to find
+focus and direction at points in the semester.</p>
+<p>Coding the projects in Rust took longer than I believe an equivalent
+assignment would have taken in C, but that's just a theory.</p>
+<p>Problem sets did not always allow us to practice what was learned in the course</p>
+</div>
+
+<h2></h2>
+<p><strong>Is there anything I did this year that you found offensive?</strong></p>
+<div class="indented">
+
+<p>(15 simple No/Nope answers not shown)</p>
+<p>Haha, not really. I like my professors to be on the more eccentric side.</p>
+<p>The end of the class approached, and on the last day, you made the very
+generous gesture of giving us all shirts. I am appreciative of the
+shirt. But I think the content of the shirt highlights what, rationally
+or not, I found offensive about this entire semester. The shirt said
+"rust-class.org", instead of something like "uva-os-class.org" This
+course didn't just use or highlight Rust, it was centred on it. Your
+justification for using Rust was that Rust is safe and easy. However,
+most other classes use C, because it isn't safe and easy. In this way,
+you learn how to implement these features yourself, and truly understand
+how they work, rather than just offloading it to a new language. Instead
+of learning how to work around a problem, we learned how to use a system
+to solve the problem. This puts me at the distinct disadvantage with my
+current knowledge of being locked to a single language. Whether it is
+through my own negligence or the lack of information in the class, I
+feel as all I know is some theoretical knowledge about OS and some
+practical knowledge about rust functions, not intimate and practical
+knowledge about OS.  I hope I have this wrong, but it appears that you might have been more
+interested in our knowledge about Rust than our knowledge about OS. At
+the very least, quite a bit time was dedicated to Rust, so I have to
+question what OS topics were shortened or omitted in this course to make
+enough room on the syllabus.  Note that I'm highlighting what I found wrong with the course, and there
+were definitely great parts. I enjoyed the lectures and guest
+lecturers. I apologize that my responses here are probably not the most
+coherent or rational, and I recognized that you have talked about some
+of them in class. However, I'm under the impression that you'd like
+honest feedback, so here it is.</p>
+<div class="response">
+
+<p>This is an important comment and I thank you for making it.  </p>
+<p>I was worried in getting the <a href="rust-class.org">rust-class.org</a> domain name that
+it would make the wrong statement about this being primarily a class on
+Rust.  Unfortunately, os-class.org and similar names were not available and this was the shortest reasonable domain name I could find, and the use of Rust is the most distinguishing thing about this class
+(for now).  On the other hand, I don't view teaching Rust as a main goal
+of the class, and very little time in lectures was actually spend on
+Rust specifics, and most of the time that was spent on Rust was focusing
+on topics that I think are intellectually valuable and important (e.g.,
+how to manage memory safely, how to provide concurrency abstraction) and
+are not really specific to Rust although looking at how Rust does it was
+a way to make it concrete.  </p>
+<p>The decision of whether to focus on actually building an OS or more on
+systems-level programming is the biggest question in designing an
+"Operating Systems" course.  This doesn't really depend on the language
+much (people have done build-an-OS courses in C, Java, and ML, and done
+systems-level programming courses in C).  I think there is a lot of
+value in both types of courses, but for most computing students, a more
+general "how to build scalable and robust systems" course is more valuable
+than a "how to build and operating system" course.  I discuss this more in my
+<a href="/pages/course-wrapup.html">course wrapup notes</a>.</p>
+<p>The UVa cs4414 course has been primarily a systems programming course in
+recent years.  For example, the Spring 2013 course had assignments on:</p>
+<ol>
+<li>C tutorial</li>
+<li>Shell
+3/4. User-Level Threads</li>
+<li>Programming with Pthreads and semaphores</li>
+<li>File System Reconstruction</li>
+</ol>
+<p>(and no open-ended project).</p>
+<p>So, I think the decision to use Rust is orthogonal to the decision
+whether to focus on building-an-OS or systems-level programming more
+broadly.  I don't think we covered less systems-level programming
+concepts than was done in the C-based course, but using Rust did allow
+use to cover many more interesting topics (in my view), as well as gain
+exposure to modern language and systems design issues.</p>
+</div>
+
+<p>I find Rust to be very offensive (just kidding)</p>
+<p>No way. You are one of the coolest lecturers/professors I've had, and I
+really enjoyed your flexibility, openness, honesty, and pedagogical
+beliefs.</p>
+<p>Heavens no.</p>
+<p>I find the Red Sox winning the World Series to be far more important
+than the USA qualifying for the World Cup.</p>
+<div class="response">
+
+<p>Hehe (I hope I'm correctly assuming you are joking, and are well aware
+that there is nothing in <a href="//www.mirrorfootball.co.uk/opinion/blogs/mirror-football-blog/Liverpool-legend-Bill-Shankly-Football-more-important-than-life-and-death-plus-his-other-great-quotes-article570339.html">more important than the World Cup</a>).  Personally, I find it a bit offensive for the Red Sox to claim to
+be "World" champions for winning a competition that less than 0.1% of
+the world is invited to compete in!  I also like the Red Sox a lot
+better back when I lived in Boston and they always found creative ways
+to lose.  That was a lot more fun than once they started expecting to
+win every year.</p>
+</div>
+
+<p>No, but I think I might have ruptured something laughing when I read
+your comment about edible printing in conjunction with 3D-printing
+underwear.</p>
+</div>
+
+<h2></h2>
+<p><strong>What was the best thing about this course?</strong></p>
+<p><div class="indented">
+Truly, it was your teaching style and pedagogical beliefs. I appreciate
+the level of trust you put into students and their abilities. With
+student self-governance so key to UVa, I find it surprising that it's
+taken four years for me to have a professor put forward student
+self-governance as much as you do. The freedom and flexibility that you
+are able to run your class with, and still have students succeed, learn,
+and create, makes for a very nice, fun, exciting, and challenging
+educational environment. Thank you for that. I wish more professors
+embraced the ideals that you embrace.</p>
+<p>On a more serious note, the fact that you're very interested in getting
+us to want to learn on our own. It's not simple material, and can
+sometimes be on the boring side, but you care seriously about us
+learning. Thank you for that."</p>
+<p>It has helped me improve as a programmer substantially and has helped me
+gained more confidence in my ability to create something. It's due to
+the combination of 1) the course policy (not defining an upper bound on
+what a problem set or project can do, and letting me have freedom to
+explore), and 2) the helpful Rust community. If just for the latter,
+then I think using Rust is a right choice (at the very least, it's
+beneficial to me in particular).</p>
+<p>I learned a lot from your enthusiastic lectures and "real-world"
+homework assignments.  I actually started playing around with Zhtta and
+tried to get it running on an AWS EC2 instance for fun; no luck getting
+Rust installed yet, though.  Might have to try a different Linux
+distro...</p>
+<p>This was a very cool course! It would
+be even better as a 4501, though. It was more of a "learn about large
+scale open source development" course.</p>
+<p>I loved the project-- getting to decide on our own problem and then work
+with a team to accomplish it.</p>
+<p>Definitely your attitude towards what you feel is valuable lecture
+material and how you are able to teach concepts by relating them to real
+life examples.</p>
+<p>Making a web server was a very interesting challenge.</p>
+<p>The project was great.  Best guest speakers from any course I've ever
+taken.</p>
+<p>Finally learned about how processes and memory are handled - basically,
+how operating systems work.</p>
+<p>The best thing was feeling accomplished when we were able to get a
+complex Rust function working (like the web server).</p>
+<p>Being able to have opened ended final projects, really let us shine on
+projects we wanted to see in the world.</p>
+<p>The project was a lot of fun and I liked how you gave us a lot of
+freedom to do what interested us.</p>
+<p>Being able to observe a language in development and interact directly
+with the developers of the language.</p>
+<p>Finding out that I like Rust</p>
+<p>The Good Auld Shell problem set</p>
+<p>The freedom to work on projects with your own solutions in mind, without
+adhering to a strict set of grading criteria</p>
+<p>Rust, it was really cool to learn about this language</p>
+<p>I felt like I gained a lot from the problem sets and from working in
+Rust</p>
+<p>Lectures were interesting and relevant, and the problem sets applied
+concepts from lecture to useful applications.</p>
+<p>I appreciated the freedom given to us to push the bounds on assignments
+and create something new.</p>
+<p>Much of the lecture material was brand new to me.</p>
+<p>Structure of the course placed emphasis on learning material and
+pursuing topics of interest</p>
+<p>The guest lectures and unique test grading.</p>
+<p>Exposure to a new language</p>
+<p>NO FINALS</p>
+<p>In class demo were interesting</p>
+<p>Surprise T-shirts at the end. That was awesome. Thanks!</p>
+</div>
+
+<h2></h2>
+<p><strong>What is the most valuable thing you learned from this course?</strong></p>
+<div class="indented">
+
+<p>Team projects can actually be fun</p>
+<p>That Operating Systems are even more complicated than I thought...
+Seriously though, going into how the kernel organizes memory and does
+scheduling was a complete eye-opener.  </p>
+<p>Between this class and my job at Arqball last summer I have become
+comfortable learning new systems from just docs and source code. I now
+feel like I can clone any github repo and start figuring out how things
+work, which is a great feeling.</p>
+<p>Procrastination is bad.  I needed to get a much earlier start on the
+Problem Sets.</p>
+<p>I value the knowledge I learned about core OS functionality such as
+scheduling and resource handling.</p>
+<p>I learned more about how the operating system works at a low level,
+which is important to understand why computers behave the way they do
+and helps in making programs to manipulate them.</p>
+<p>How scheduling and memory management work in operating systems.</p>
+<p>I really liked learning how a process gets kicked off in an operating
+system. That sort of low-level knowledge was very interesting.</p>
+<p>Scheduling techniques were really interesting and valuable</p>
+<p>I think the most valuable thing I learned from this course was just the
+overall concept of an operating system and how it affects software.  I
+have always been more interested in programming higher level programs,
+not an operating system, so it was interesting to learn how an OS is
+programmed and how it affects processes.  Also, this course was a great
+learning experience in that we learned a new language and were able to
+effectively apply this knowledge on problem sets and our project.</p>
+<p>The range of computing fields below the application layer is very
+confusing and arcane, but it is doable as long as you try for a long
+time. It is interesting to take this class in the pre-World Cup year!</p>
+<p>I think the most valuable thing that I learned was how to work with a
+rapidly changing codebase and library with little to no documentation
+which is not unprecedented in industry. It expanded what I think of as
+possible resources when trying to solve problems in a dynamic
+environment.</p>
+<p>Being able to learn a new language and work for myself instead of
+depending on documentation</p>
+<p>Scheduling, concurrency, deadlocking, processes, all of that sort of
+thing.  After graduation I'm headed out to Seattle to work for Amazon
+Web Services.  Working at scale is so very reliant upon understanding
+concurrency.  =)</p>
+<p>Everything about processes and threads, and techniques to prevent
+conflicts using them</p>
+<p>What a process really is</p>
+<p>Goals of processes, utilizing system resources, and parallel
+programming.</p>
+<p>The most valuable thing I learned in this course wasn't operating
+systems at all, but rather the idea that success in the real world of
+computer science is measured by experience and accomplishments rather
+than test scores and a feeling of entitlement.</p>
+<p>Modern scheduling strategies</p>
+<p>Forking and Map Reduce. Finally know what these are!</p>
+<p>Read source code and use IRC.</p>
+</div>
+
+<h2></h2>
+<p><strong>Any other comments you have?</strong></p>
+<div class="indented">
+
+<p>Problem sets and lectures should go together more closely; more hands-on
+work in lectures that can be applied to problem sets</p>
+<p>It was fun being a guinea pig for this class. I wish I had gotten a Rust
+sticker though...</p>
+<p>I find your teaching methods novel and agreeable. Other CS classes I have had so far usually only have a fixed, predetermined sets of things to do. Although the concepts they go over may be interesting, I find the assignments to be frequently lacking. I'm not strong enough to push myself and need someone to push me past my limit. In this respect, I find your class has offered an advantage no other CS class (except for CS2150 to some extent) at UVa has.</p>
+<p>I just want to say that you were one of the best lecturers I have had at
+the university and I really appreciate that you lectured what you felt
+was important. Your lectures were interesting and even motivating, which
+is something no other professor has been able to accomplish as
+well. Thanks for the great semester!</p>
+<p>If Rust is featured again next semester, maybe the final project or even
+the first problem set should be cleaning up some part of the Rust
+documentation.  This would get people more familiar with the
+documentation and also improve it for anyone else who wants to start
+using Rust.</p>
+<p>Really enjoyed the class overall.  Learned a lot of interesting things
+that I wouldn't likely find in other courses.  "This was one of my
+favorite courses this semester, and I do find that I have filled in some
+of the 'gaps' in my understanding of how computers work (as seen in that
+class topic image you made).</p>
+<p>However, I feel that using Rust impacted the course - and more
+importantly, the students' ability to learn Operating Systems -
+significantly, in a bad way.</p>
+<ol>
+<li>
+<p>Employers use more C and I would guess that putting C on our resume
+or being able to answer C interviewing questions should help us more in
+getting a job than Rust will (at this point in time, at least)</p>
+</li>
+<li>
+<p>Rust has incomplete/incorrect documentation (as would be expected in
+a pre 1.0 language) This goes far beyond not being able to Google the
+right code to copy paste into our problem sets!  At this point in our
+undergraduate careers, my understanding is that we are expected to go
+beyond simply turning in working code, and instead should be following
+the true spirit of the assignments - really learning, on a deep level,
+what is going on.  When I Google for Rust help, there are far less
+resources - I can likely get my code working at some point, but usually
+I didn't understand it.  When I Google, say, how to make a process in C,
+the important thing is not that I find working code to copy, but explanations.  This is where I feel that core learning should come from - diving down into these deep levels ourselves and learning on the fly.
+I can find information on discussions, tradeoffs, from multiple sources.
+When it comes to Rust, I spend a long time getting it to work, and very
+little understanding the details.
+Repeatedly, me and my partners would be stuck, not on an operating
+systems concept, but on a simple, unrelated, syntatic or similar error
+on a trivial function.  I know, I know, a programmer is complaining that
+he has to fight with syntax, and that he hates working with stupid
+mistakes instead of being able to work on the big picture - but in this
+class, we found that the learning curve for Rust and the overhead for
+getting it working was VASTLY disproportionate to how we wanted to spend
+our time in the class, even compared to learning other languages.  In
+2150, it was absolutely grueling learning C++ for the first time on the
+fly, while using it on significant assignments, but I felt that I was
+learning more of the concepts of the course along with it than with Rust
+here.  When we did have trouble with the language, it was with the
+concepts it brought along - pointers and references, low level memory
+access, etc - not a lack of an API or syntax.  A bad API is huge - we
+can't even trust that basic functions will perform as expected.
+Our complaints at 3 AM during all nighters was NOT that we had to spend
+so much time, NOR that our code would not output correctly, or not
+compile.  Our complaint was that overcoming a problem afters hours of
+effort was not cracking a core OS concept, but, say, Rust syntax that we
+didn't understand, or a function that was incorrectly documented.</p>
+</li>
+<li>
+<p>Rust is changing too fast. With the little documentation there is, it is challenging to move
+between versions that are not backwards compatible.  In this early stage
+of Rust, I think it was a bad idea to not only change which version of
+Rust we were using during class, but also using in a language that is so
+unstable in the first place.</p>
+</li>
+</ol>
+<p>Rebuttals against some possible reasons for Rust:</p>
+<ol>
+<li>
+<p>Don't we have IRC with the devs themselves?  IRC is wonderful and the Rust devs have given a lot of their time to
+help us, which I appreciate, but it is no substitute for a current and
+correct API.  Do recommend IRC for other technologies that we use,
+though - it is excellent as a supplemental (but not reliable) tool, not
+a substitute for out hard working TAs (we would usually end up at a TA's
+office hours anyway after IRC was insufficient).</p>
+</li>
+<li>
+<p>Rust is fundamentally better for C for managing operating systems and
+similar projects, it was designed for modern use. Yes, but all the ways for explaining how those concepts work are still done in C.
+Compare Google results for 'how do C processes work' to Rust processes.</p>
+</li>
+<li>
+<p>In the real world you are thrown in with technologies you don't
+understand, and poor documentation, yet you still need to tough it out
+and get things done.  Yes!  Throughout my internships and classes, constantly being thrown in
+to new technologies, servers, and environments that are alien to me, I
+agree 100%.  However, the vast majority of those will have working APIs
+for the base language (even if not the framework itself).  Too much time
+of this class was spent on syntax (specific to Rust, not some inherent
+skill in programming that we had yet to learn) instead of learning about
+operating systems</p>
+</li>
+<li>
+<p>We can't make the course too easy. By all means, increase the requirements on the programming problem sets,
+and require us to go deeper in the system, just with C.  Assign us MORE
+work, that takes MORE time, on a DEEPER level, in a fundamentally HARDER
+way, just with C so we are learning operating systems instead of syntax.  In other words, I would rather explore the Grand Canyon in the daytime
+than a pothole in the dark.</p>
+</li>
+<li>
+<p>You just want an easy A.  But you are already giving me an A, right? ...I hope?  Maybe?</p>
+</li>
+<li>
+<p>You just hate Rust.  No!  Rust does seem better than C for modern systems, and it may very
+well grow into a great replacement language!  But this is not the time
+to teach with a pre 1.0 language when so much more literature and
+learning on the topic has been done with C.  Maybe a 1 credit Rust
+course would be a good idea, like the Haskell one?</p>
+</li>
+</ol>
+<p>Anyway....  This was still one of my favorite classes this semester, and
+I might even want to TA for next semester!</p>
+<div class="response">
+
+<p>Thanks much for the very thoughtful comments.  I think you make some
+good points (although, not enough to yet convince me to give up on
+teaching this couse using Rust!).  </p>
+<p>On the value of learning C for potential employers, I view this a bit
+differently.  First, I don't think our courses should be designed around
+the immediate skills you might need for your first job.  Different
+students want different first jobs, and if your goal in attending the
+University is to gain qualifications you need to get a high-paying CS
+job there are much easier and cheaper ways to do this (e.g., spend a few
+weeks learning Ruby or iOS development), and your University education
+should give you the core foundation to learn whatever skills you need
+when you need them.  Much better to focus University courses on
+understanding high-level concepts and important ideas (which I think
+Rust enables much better than C), than on particular skills.  </p>
+<p>Second, in a long term sense, the reason many employers use C (or Java,
+or COBOL, etc.) is because they are tied into legacy systems, not
+because these are the best tools for what they are doing.  The strongest
+legacy inertia is what they know, and what the people they can hire
+know.  So, part of the reason companies use C is because they have
+programmers who know C and can hire new University graduates who know C
+relatively inexpensively, whereas hiring programmers with experience in
+Haskell, OCaml, LISP, or Rust is much more difficult and expensive.
+We've been in the cycle of Universities teaching C/Java because that's
+what employers want, and employers using C/Java because that's what the
+people they can hire easily know, for 40/15 years.  Leading universities
+should be leading this cycle, not following it.  Even if it takes a
+while for ossified companies to move to better tools, graduates who know
+how to use better tools will have a big advantage in building their own
+projects or companies.</p>
+<p>I do agree with all the complaints about lack of documentation making
+things much harder than necessary, and it is unfortunate that this meant
+students spent a lot of time being frustrated with technical issues (and
+sometimes compiler bugs) rather than learning the things I hope students
+learn in the class.  It was perhaps a few months early to use Rust for
+this reason, but things are improving fast, and I'm very happy to see
+<a href="https://github.com/rtm9zc/rust-tutorial/wiki">efforts from students in this
+class</a> to improve them
+further.  That said, I've heard from some students that found it very
+valuable to figure out how to use undocumented APIs by reading the Rust
+library source code (and this is something nearly everyone who works on
+a large software project will have to do at some point).</p>
+<p>The fast changing state of the language is problematic and it makes
+things tough when language updates are not maintaining backwards
+compatibility so break old code.  Until Rust gets to version 1.0, not
+worrying about backwards compatibility is a good thing to avoid too many
+constraints on language design, but things should get more stable as the
+language gets more mature.  I had intended to use a fixed version for
+the entire course (which may still have been a good idea), but it seems
+like the improvements in 0.8 were enough of a value to be worth changing
+versions.</p>
+</div>
+
+<p>I think you should consider making teams for students on projects rather
+than allowing for students to choose their own teams as in the real
+world you don't typically have a choice over this.  This would help
+prepare students better when they have a job and are working on a team
+with strangers.  </p>
+<p>Thank you for your teaching! It was a very challenging, but interesting
+semester.</p>
+<p>I liked the t-shirts we got!</p>
+<p>In order to understand the benefits of Rust, students really need to be
+able to compare a rust implementation to an implementation in another
+language. I think the biggest help for this course would be for it to
+take a page from Weimer's Programming Languages and have a few problem
+sets where students need to implement their solution in two different
+languages (probably Rust and C). This would allow them to directly see
+where Rust is beneficial over a more traditional language like C and
+would give them practice in using Rust.  If the class were to take this
+route, I would expect that this would only be one or two assignments at
+the beginning of the year, with the rest of the problem sets being in
+Rust exclusively. Due to the nature of these introductory problem sets,
+they would need to be smaller in length, but they would need to be
+designed so that they each illustrate one or more aspects where Rust
+differs from C and how it can be advantageous. This suggestion comes
+directly from my own experience in this class where I still have trouble
+understanding what exactly the benefits of Rust are in some areas.
+Finally, I would like to repeat my suggestion that D be considered as an
+alternative to Rust for this class. It is much more complete than Rust
+is and has a larger support base. While it may not do everything that
+Rust can, it would be a better fit for an operating systems class in my
+personal opinion.</p>
+<div class="response">
+
+I definitely like the idea of having some assignment use C or a mix of C
+and Rust in some part of the course.  My main worry is that I don't
+think enough of the students enter the course with adequate C knowledge,
+so doing this would require having a class on C and maybe a C warm-up
+assignment.
+
+I considered both D and Go as languages to use for this course (and D
+definitely has some good features), but decided Rust is both more
+intellectually interesting and promising in the long term and benefits
+from making a strong break with C.  The fact that D has been around for
+more than a decade without gaining much traction (e.g., no one has
+taught an OS course using D as far as I know), and that is lacks the
+strong safety guarantees and interesting memory management options of
+Rust makes me think that Rust is a better language for teaching an OS
+course and has a better chance to become the systems programming
+language of the future (although its most likely that it will not be
+either D, Go, or Rust).
+
+</div>
+
+<p>Thank you for making this a very valuable course</p>
+<p>The class was very well structured this semester and the workload was
+fair.  I would be wary to introduce things like quizzes and extra
+examinations as they'll turn the class material into a "cram and dump"
+sort of thing.  Instead, keep the assignments focused on real-world
+problems like you did this semester.  Learning by doing is the best way
+to learn, in my opinion.</p>
+<p>I would also say to avoid having the homeworks be reliant upon C.  What
+I didn't like about the shell project, in particular, was that it was
+Rust doing the high level stuff calling C abstractions for the low-level
+stuff.  My shell worked in the end but I wasn't as excited about the
+results because it didn't feel like I had actually written the shell.</p>
+<p>The course was great.  I'm really glad I got to take it when I did.
+Keep up the great work.</p>
+<p>I still do not think I understand much about the design goals of
+developing an operating system, or what the current problems in
+operating system design are.</p>
+<p>Overall, I greatly enjoyed your lectures</p>
+<p>This was one of my favorite classes. I was able to learn AND remember what I learned.</p>
+</div>
+
+<h1>Official Course Evaluation</h1>
+<p>The University's official course evaluation: <a href="/static/pages/CS-4414-001-Fall-2013.pdf">PDF</a></p>
+<p>I'll highlight a few of the more interesting responses below (but see the <a href="/static/pages/CS-4414-001-Fall-2013.pdf">linked PDF</a> for the complete responses).</p>
+<h2></h2>
+<p><strong>What should the name of this course be?</strong></p>
+<div class="indented">
+
+<p>"Operating Systems" (10 people)</p>
+<div class="response">
+
+<p>I think this is actually a really bad name for the course, and a
+misleading and ill-defined one.  But, it is difficult to change official
+course names, so this will stick for a while.</p>
+</div>
+
+<p>Learning how to actually code! This operating systems class was taught using a fairly new
+programming language called Rust. Though sometimes it was a headache trying to find
+documentation or figuring out the string class, I think learning Rust was a valuable asset. It taught us
+how to search and figure things our for ourselves. Though I would be strongly opposed to teaching
+an experimental programming language in an introductory programming class, I thought it worked
+nicely in an upper level course. Experience with Java, C++, and other languages help me figure out
+what was going on pretty easily.</p>
+<p><div class="response">
+I'm not sure they would allow such a course name in the COD, but it sounds good to me.
+   </div></p>
+<p>Rustic OS</p>
+<p><div class="response">
+This is better than previous "Rusty OS" courses.
+   </div></p>
+<p>The Z in Zhtta
+   <div class="response">
+I like it!  (But, might not look great on your transcripts.)
+   </div></p>
+<p>As currently taught, "Intro to Systems Programming" seems like a better fit.
+   <div class="response">
+Yes, I think this makes most sense for a straightforward course name.
+   </div></p>
+<p>David Evans and the Masters of the Universe! (In the event that this name isn't available, Operating
+Systems seems fine to me)
+   <div class="response">
+Let's save this one for a semester when someone else gets to teach it.
+   </div>
+   </div></p>
+<h2></h2>
+<p><strong>If it is necessary to significantly cut material from the course, what material should definitely be kept?</strong></p>
+<div class="indented">
+
+<p>Process, Scheduling, Synchronization, Virtual Memory, and File Systems</p>
+<p>Scheduling, Task handling</p>
+<p>Definitely the initial operating systems intro and the initial Rust structures</p>
+<p>I think the project should definitely be kept but most of the material is replacable as long as the idea is
+kept.</p>
+<p>All material discussed should be kept.</p>
+<p>Scheduling, race conditions,</p>
+<p>Processes, Memory Management, Concurrency discussion...</p>
+<p>The lectures about processes</p>
+<p>Process scheduling, history of computing/Android, predictions about future</p>
+<p>Understanding operating systems concepts in practice</p>
+<p>I would strongly fight to not cut material. I think material should be added, not cut, with one or two
+exceptions.</p>
+<p>Process, Scheduling, Synchronization, Virtual Memory, and File Systems</p>
+<p>Scheduling, Task handling</p>
+<p>Definitely the initial operating systems intro and the initial Rust structures</p>
+<p>I think the project should definitely be kept but most of the material is replacable as long as the idea is
+kept.</p>
+<p>All material discussed should be kept.</p>
+<p>Scheduling, race conditions,</p>
+<p>Processes, Memory Management, Concurrency discussion...</p>
+<p>The lectures about processes</p>
+<p>Process scheduling, history of computing/Android, predictions about future</p>
+<p>Understanding operating systems concepts in practice</p>
+<p>I would strongly fight to not cut material. I think material should be added, not cut, with one or two
+exceptions.</p>
+</div>
+
+<h2></h2>
+<p><strong> What content that was covered this year should be dropped (or reduced) from future versions of this course?</strong></p>
+<div class="indented">
+
+<p>I liked that we learned a new language but perhaps we could learn more of it on our own and drop
+some lectures on it like the map reduce. I found it helpful nevertheless but if anything needed to be
+cut for something else then I think giving us more time to learn on our own wouldn't hurt the purpose
+of that lecture.</p>
+<p>too much security materials (can be covered in much more detail in other dedicated classes)</p>
+<p>It seems we had a few classes at the end that could have been dropped/replaced.</p>
+<p>Looking through the rust source for process spawning</p>
+<p>Most of the impossible things should be dropped. It was highly demotivating to work on something for
+10 hours to find that I could not do it.</p>
+<p>Rust (x4)</p>
+<p>Rust syntax, historical context (which was honestly one of my favorite parts, but didn't contribute to
+my understanding of operating systems)</p>
+<p>Nothing immediately comes to mind, but perhaps rust?</p>
+<p>Reduce the amount of Rust, want to make sure the class is about OS</p>
+<p>Some of the security information, while interesting and relevant to the work of Professor Evans, didn't
+seem relevant to the class, and could be replaced with more in-depth low level information.</p>
+<p>Perhaps Rust?</p>
+<p>Benchmarks if absolutely required</p>
+<p>Encryption didn't seem to make a ton of sense in the context it was presented. Much of the material
+(in fact, almost any material in CS) could be tied to the OS, but I think there needs to be a little more
+discussion about why things are relevant to OS--aka, SIM cards?</p>
+<p>Another difficult quesiton. Uh... - Benchmarking? Hopefully some other students step in. I thought
+all of the material covered was reasonable to cover. Some of it I definitely struggled with on a
+conceptual level more than others but there wasn't anything in the class that /shouldn't/ have been. I
+could understand why everything that was taught was.</p>
+<p>None</p>
+<p>It was hard to fully understand how a process works in Rust.</p>
+<p>The guest lectures were sometimes interesting but were rarely connected enough to the course</p>
+<p>Final project should involve some low-level OS stuff
+   </div></p>
+<h2></h2>
+<p><strong>Future offerings of this course should use Rust.</strong></p>
+<div id="div_future_chart"></div>
+
+<div class="response">
+
+<p>Similar to other questions like this, there is a very strong division
+here, but a slight majority favoring continued use of Rust.  This seems
+like enough support for me to use Rust again next semester, and we'll
+see if things go better with more experience with this and much better
+documentation available.</p>
+</div>
+
+<h2></h2>
+<p><strong>Please make any overall comments or observations about this course:</strong></p>
+<div class="indented">
+
+<p>Great class! Loved the lectures and enjoyed the assignments. One of the
+best classes in CS that I have had.</p>
+<p>I had thought a lot about what to write here, but since the text box
+gives the feeling that it should be short, I'll summarize. First, I
+appreciate some qualities of the instructor that have let me enjoy this
+class: 1) He's more concerned about you learning, exploring, and
+creating something of value (to yourself or other) and his class has
+this feeling of "lightheartedness" (though the homeworks are
+sufficiently serious), 2) He does not define an upper bound on how much
+you can do in homework, which makes you want to try and impress him, and
+3) He's honest and concrete when giving feedback (he'd say whether you
+have done enough for the assignment, and you could have also done so and
+so). Traditionally, the OS class as UVa has a dual purpose of making you
+a better programmer and teaching you OS. I have found Professor Evans's
+class to succeed wonderfully in the first regard. Due to the sheer
+number of hours I have put into programming this semester (partly due to
+Professor's second quality), I have improved more in this semester than
+any other time period of equal duration.  In particular, two important
+things I have learned are: reading source code is not scary, and ask
+questions on IRC. In this regard, using Rust for the class was probably
+the right move. I predict the predominant criticism of this class is
+that it feels more like an "Introduction to Rust" than "Operating
+Systems". The first question of this evaluation form suggests the
+professor is aware of this. To a certain extent, they are
+right. However, to be fair to Professor Evans, his coverage of OS
+materials is probably only lacking due to the missing PS4 (and him
+missing the first two classes due to sickness).</p>
+<div class="response">
+
+Hmmm...seems like the University should redesign these forms to
+encourage long responses rather than discouraging them like it seems to
+do now!  I do appreciate the effort to put a long comment in the tiny form.
+You are correct that this course isn't a traditional
+how-to-build-an-OS course, but I think there are pretty good reasons
+that that wouldn't be the best thing to do in a course that is required
+for many of our students.
+
+</div>
+
+<p>I would space out the projects we had, simple web server, shell,
+complicated web server out across the semester with the SWS first thing
+in the semester and CWS as possibly the last thing. In between I would
+have smaller assignments/problem sets/coding that exposed more things
+about rust. I guess what Im trying to say is that I think there should
+be more, smaller, assignments so students have more exposer to rust.</p>
+<p>Overall, I enjoyed this class, the homework, and the project. The class
+is well-organized and the lectures (love the demos and guest lectures)
+are insightful. I have not missed a single class, but I would like to
+apologize for not paying attention due to exams/projects. My project is
+not exactly working out due in part to rust being a new language without
+much documentation/support. I am hoping that that is okay. MC</p>
+<p>He was pretty disrespectful in the office hours. But the course was
+overall a good experience, and I learned a lot out of the class. We
+could've had a better experience with the class if the Rust language had
+been more thoroughly documented and resources reasonably available
+online.</p>
+<div class="response">
+
+I'm sorry you found me disrespectful.  I have a high level of respect
+for UVa students, so this wasn't intended.  I'm not sure what I did that you
+found disrespectful, so I hope you'll contact me anonymously to explain
+more specifically.  The only think I can think of is closing office
+hours when the scheduled time was over and I needed to go, I'm sorry,
+but I sometimes had other committments after office hours.
+
+</div>
+
+<p>Very unconventional, very steep learning curve. We'll see when grades
+come in, but the experience would be better if either we didn't have to
+freak out about grades the entire semester and accept things would be
+hard but we'd be okay, or, the hard assignments were a little more
+guided.</p>
+<p>n/a</p>
+<p>If Rust ever becomes a fully developed language, I think it will be
+really useful. I really liked the high "truthiness" aspect. If the code
+compiled if usually ran how I expected it would. If it didn't compile,
+the error messages generated by the compiler were quite useful in
+debugging the code, far better than the segfault disaster of C++. I hope
+Rust makes it!</p>
+<p>I really liked this class and it taught me more than just the technical
+side of operating systems. I am also thinking about my future
+differently which is what a university class should do as opposed to
+just restating some material that could be read on wikipedia.</p>
+<p>David Evans is an excellent Professor and I have recommended this class
+to many of my peers. The decision to use Rust instead of C was
+definitely a unique one but I think it paid off in the end. Even if Rust
+doesn't take off it puts you in an exciting new place as a programmer --
+thinking about problems in a new, safer, way, especially when dealing
+with concurrency. I had a great deal of fun working on the deadlock, for
+instance, trying to make a safe language deadlock was a neat
+challenge. Professor Evans' take on assignments and exams was refreshing
+-- the option to change the class goals if I didn't agree with them was
+appreciated even though I never took it. His goals were reasonable,
+fair, and attainable with the right amount of effort. I'm glad I took
+this course when I did, I feel like I've been a part of what should be
+the way this course is taught into the future.</p>
+<p>I liked using Rust but I think the reasons for using Rust weren't adequately incorporated into the
+subject material. I think it could've been emphasized more the reasoning for using rust over C</p>
+<p>I appreciate you letting us do whatever we wanted to do with the project. I also like how you snuck
+interesting topics pertinent to the real world into the lecture that made it worthwhile to go.</p>
+<p>This course was really worthwhile</p>
+<p>Your "on track (1)/not on track (0)" grading policy is I think good and
+necessary for a course of this difficulty level. Your lectures were
+engaging and enlightening. The giveaway incentives were very fun.</p>
+<p>You made yourself approachable and available outside of class and stuck to appointments. Piazza
+was a good learning tool and the messages were helpful even when I didn't feel prepared enough to
+contribute</p>
+<p>I think most of my opinions can be discerned from the evaluations
+above. I know this is an experimental course, and it has potential, but
+I did not particularly enjoy it due to the specific things I worked on.</p>
+<p>The course would have been much more effective if we used a programming language that was not
+currently being developed</p>
+<p>I believe Rust may need more documentation and/or stability before it could be effectively used as a
+programming language for this course.</p>
+<p>I'm very torn on Rust. I thought it was a nifty language at first but as time went on, I found that the
+safety/pointers were very hard to deal with, and I was always coding in Java/C++ mode. I found
+myself spending way more time looking up what to do in Rust instead of understanding what was
+actually happening in the program.</p>
+<p>Course was great, just not a fan of learning Rust myself.</p>
+<p>I learned a lot, but I'm not sure if I learned a lot about Operating Systems
+</div></p>
+<h2></h2>
+<p><strong>Thanks for reading this far!</strong> You may also want to read <a href="/pages/course-wrapup.html">my wrap-up
+  summary of the course</a>.  Please feel free to
+  comment with your identify or anonymously below, or to email me
+  directly to follow-up on any of the comments here.</p>
+<div id="disqus_thread"></div>
+
+<script type="text/javascript">
+        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+        var disqus_shortname = 'rust-class'; // required: replace example with your forum shortname
+    var disqus_url = '/pages/final-survey.html';
+
+        /* * * DON'T EDIT BELOW THIS LINE * * */
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+</script>
+
+<noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+<p><a href="//disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a></p>
+</section>
+
+            <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

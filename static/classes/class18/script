@@ -1,0 +1,9 @@
+get my kernel's source code:
+
+[bash] apt-get source linux-image-$(uname -r)
+
+gcc setuid.c
+
+gdb ./a.out
+break setuid.c:5
+

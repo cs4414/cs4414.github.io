@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>cs4414: Operating Systems</title><link href="http://rust-class.org/" rel="alternate"></link><link href="http://rust-class.org/feeds/announcements.atom.xml" rel="self"></link><id>http://rust-class.org/</id><updated>2014-04-27T00:00:00-04:00</updated><entry><title>Submitting Projects</title><link href="http://rust-class.org/submitting-projects.html" rel="alternate"></link><updated>2014-04-27T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-04-27:submitting-projects.html</id><summary type="html">&lt;p&gt;Here's a reminder and more details of what you need to do to submit your project.&lt;/p&gt;
+&lt;h2&gt;Everyone&lt;/h2&gt;
+&lt;p&gt;Submit these two web forms by &lt;strong&gt;11:59pm on Monday, 5 May&lt;/strong&gt;:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://docs.google.com/forms/d/1LKv6luLxhMXBMiDNiBaGtioWjmG-uv6ka4BAJDYRTEk/viewform?usp=send_form"&gt;Final Project Team Submission&lt;/a&gt; (one per team)&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.google.com/forms/d/1cpIJX4tIx4ME8tAlJV9HzesG3gtpEl8XchkODXxfYVM/viewform?usp=send_form"&gt;Final Project Individual Submission&lt;/a&gt; (one per person)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The team submission is a URL that points to a public website (could be
+your github repo) for your project.  My hope is all projects can be
+released publicly, but if you have some good reason that you don't want
+your project to be public, you should contact me directly (after
+submitting the form).&lt;/p&gt;
+&lt;p&gt;The individual submission includes your self-assessment of the project
+and of your teammates, as well as feedback questions about the course.
+If you prefer to answer the feedback questions anonymously, you can
+submit them separately, filling in the top part of the form with
+pseudonyms and just submitting the feedback questions.&lt;/p&gt;
+&lt;p&gt;The deadline is extended beyond the last day of class to give teams a
+chance to make more progress if useful, but if you are finished earlier,
+please submit them earlier.  If you submit it earlier, you should
+receive your final grade shortly after submitting both forms.&lt;/p&gt;
+&lt;p&gt;If your team did a presentation in class and you are satisfied with how
+you've done on the project and in the class, there is nothing else to
+do.&lt;/p&gt;
+&lt;h2&gt;Non-Presenters&lt;/h2&gt;
+&lt;p&gt;If you did not present in class, you either should
+have a demo already scheduled with me or will submit a formal report.&lt;/p&gt;
+&lt;p&gt;If you selected to do a demo, you should have received email from me to
+schedule that.  If not, contact me right away to schedule the demo.&lt;/p&gt;
+&lt;p&gt;If you selected to submit a formal report, you should email me a PDF
+file for your report by &lt;strong&gt;11:59pm on Tuesday, 29 April&lt;/strong&gt;.  This report
+should include a clear description of your project, explanation of why
+you are doing it and how it compares to previous efforts, description of
+your design and justification for the design decisions you made,
+description of what you did, and a evaluation that explains how you
+tested your project and presents the results.  There are no length
+requirements for this report, and in general shorter writing is always
+better than longer.  I would expect it to not be longer than 12
+typically-formatted (single-spaced) pages or shorter than 5, but if you
+can provide a good report with less space or need more to get across
+what you did that is fine.&lt;/p&gt;
+&lt;p&gt;Note that you can still submit the final forms by Monday, 5 May, but
+need to submit the report by 29 April.  If your project is finished, you
+should also submit the web forms on 29 April.  If not, you still need to
+submit the report on 29 April, but can include a section on current
+status and planned completion that explains what you have done so far,
+what you expect to finish before the final deadline, and your plan for
+completing it.&lt;/p&gt;
+&lt;h2&gt;Exam Option&lt;/h2&gt;
+&lt;p&gt;Everyone has the option to also submit a final exam, which will be
+posted after class on April 29 (by 7pm), and due by &lt;strong&gt;11:59pm on Friday,
+2 May&lt;/strong&gt;.  &lt;/p&gt;
+&lt;p&gt;The exam is your last chance to convince me you have gotten what I hope
+you did out of the class.  You should do the exam if you feel your
+project does not adequately reflect your understanding and
+accomplishments.  Note that the exam can influence your grade either
+positively or negatively, so you should only submit an exam if you have
+put sufficient effort into it to believe your answers will reflect
+positively on what you have learned in the class. &lt;/p&gt;</summary><category term="classes"></category></entry><entry><title>Presentations</title><link href="http://rust-class.org/presentations.html" rel="alternate"></link><updated>2014-04-22T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-04-22:presentations.html</id><summary type="html">&lt;p&gt;Here is the schedule for Project Presentations.  You should plan a
+presentation that conveys your project well and is interesting for the
+audience.  You can include a demo if you want and/or project slides
+describing your project.&lt;/p&gt;
+&lt;h3&gt;Thursday, 24 April&lt;/h3&gt;
+&lt;p&gt;Each team presenting Thursday will have up to 15 minutes to present
+(which includes some time for questions).&lt;/p&gt;
+&lt;p&gt;Archibald Elliott, Esteban Amas, Chun Wang, Nathan Typanski, Michael Peterson&lt;br /&gt;
+&lt;em&gt;Raft Distributed Consensus Protocol&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Matt Pearson-Beck, Jeff Principe, Richard Knoll, Arjun Shankar, Tanya Art, Brian Whitlow&lt;br /&gt;
+&lt;em&gt;Regular Expressions in Rust&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Loren Fryxell&lt;br /&gt;
+&lt;em&gt;ShareTheTalk.com&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Emily Seibert, Kevin Hoffman, Kristen Felsing&lt;br /&gt;
+&lt;em&gt;Rust Auto-Completion in Sublime&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Jay Ashe, Matt Bloom, Steph Colen, Axel Tarnvik&lt;br /&gt;
+&lt;em&gt;Collaborative Music Application&lt;/em&gt;&lt;/p&gt;
+&lt;h3&gt;Tuesday, 29 April&lt;/h3&gt;
+&lt;p&gt;Each team presenting Tuesday will have up to 4 minutes to present.  (Topics to be added later.)&lt;/p&gt;
+&lt;p&gt;Chris Grochmal, Audrey Choi, Mark Valieras, Tommy Curley, Maggie Orr&lt;br /&gt;
+Anat Gilboa, Jyotiska Biswas&lt;br /&gt;
+Man Wang, Hangchen Qu, Zihao Wang&lt;br /&gt;
+Brian Uosseph, Raymond  Vargas&lt;br /&gt;
+Patrick Ryan, Dan O'Connor, David Laden&lt;br /&gt;
+Piyapath Siratarnsophon, Kamonphop Srisopha, Peeratham Techapalokul, Phanwadee Sinthong&lt;br /&gt;
+James Wang, Mitchell Smith&lt;br /&gt;
+Megan Kelly, Rainier Rabena&lt;br /&gt;
+Muntaser Ahmed, Andrew Becker, Gautam Kanumuru&lt;br /&gt;
+Andy Barron, Christine Danzi, Ami Jagodara, Alex Kuck&lt;br /&gt;
+Jacob Baldwin, Stephen Boris, Garrett Durig, Karen Pan&lt;br /&gt;
+Alex Looney, Ankit Gupta, Michael Paris, BP&lt;br /&gt;
+Justin Ingram, Vikram Bhasin, Alex Aberman, Justin Dao&lt;br /&gt;
+Britton Vermaaten&lt;/p&gt;</summary><category term="classes"></category></entry><entry><title>Preparation for Class 23</title><link href="http://rust-class.org/preparation-for-class-23.html" rel="alternate"></link><updated>2014-04-20T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-04-20:preparation-for-class-23.html</id><summary type="html">&lt;p&gt;Reminder: Submit a &lt;a href="https://docs.google.com/forms/d/1yECpbvJLWqelIRrLPwgioA1G8Eb4nsaa3TgzW_qr-Uw/viewform"&gt;&lt;strong&gt;Project Submission
+Option&lt;/strong&gt;&lt;/a&gt;
+by Monday, 21 April (4:59pm).&lt;/p&gt;
+&lt;p&gt;To prepare for Class 23, watch the video that is a collection of AT&amp;amp;T
+advertisements from 1993-4 and check off all of the things mentioned
+that you have done.  Then, post a comment that does at least one of
+these: (1) suggests something that should be in a commercial today about
+things people will be doing 15-20 years from now; (2) comments in an
+interesting way on one of the things in the AT&amp;amp;T commercials; or (3)
+follows-up on someone elses previous comment. &lt;/p&gt;
+&lt;p&gt;&lt;table&gt;
+   &lt;tr&gt;
+   &lt;td width="484" valign="top"&gt;
+    &lt;iframe width="480" height="360" src="//www.youtube-nocookie.com/embed/5MnQ8EkwXJ0?rel=0" frameborder="2" allowfullscreen&gt;&lt;/iframe&gt;
+   &lt;/td&gt;
+   &lt;td width="480" valign="top"&gt;
+   &lt;iframe src="https://docs.google.com/forms/d/1OLo_qvMMBDWxU7W-LXQvfoq0OvUXOiRvZTtDL1Nr1CM/viewform?embedded=true" width="480" height="360" frameborder="2" marginheight="0" marginwidth="0"&gt;Loading...&lt;/iframe&gt;
+   &lt;/td&gt;
+   &lt;/tr&gt;
+   &lt;/table&gt;&lt;/p&gt;
+&lt;p&gt;Post a comment below that does at least one of these: (1) suggests
+something that should be in a commercial today about things people will
+be doing 15-20 years from now; (2) comments in an interesting way on one
+of the things in the AT&amp;amp;T commercials; or (3) follows-up on someone
+elses previous comment.&lt;/p&gt;
+&lt;div id="disqus_thread"&gt;&lt;/div&gt;
+
+&lt;script type="text/javascript"&gt;
+        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+        var disqus_shortname = 'rust-class'; // required: replace example with your forum shortname
+    var disqus_url = 'http://www.rust-class.org/preparation-for-class-23.html';
+
+        /* * * DON'T EDIT BELOW THIS LINE * * */
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+&lt;/script&gt;
+
+&lt;noscript&gt;Please enable JavaScript to view the &lt;a href="http://disqus.com/?ref_noscript"&gt;comments powered by Disqus.&lt;/a&gt;&lt;/noscript&gt;
+
+&lt;p&gt;&lt;a href="http://disqus.com" class="dsq-brlink"&gt;comments powered by &lt;span class="logo-disqus"&gt;Disqus&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</summary><category term="classes"></category></entry><entry><title>Submitting PS4</title><link href="http://rust-class.org/submitting-ps4.html" rel="alternate"></link><updated>2014-04-05T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-04-05:submitting-ps4.html</id><summary type="html">&lt;p&gt;The form for submitting PS4 is here: &lt;a href="http://goo.gl/ltPquD"&gt;http://goo.gl/ltPquD&lt;/a&gt; (and embedded below).&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;
+&lt;iframe src="https://docs.google.com/forms/d/1C8MhKwPKllRGZNES7zspaxbopzIzZa0f-mHGKhaSUP4/viewform?embedded=true" width="760" height="300" frameborder="2" marginheight="0" marginwidth="0"&gt;Loading...&lt;/iframe&gt;
+&lt;/center&gt;&lt;/p&gt;</summary><category term="problem sets"></category></entry><entry><title>PS3 Reference Solution</title><link href="http://rust-class.org/ps3-reference-solution.html" rel="alternate"></link><updated>2014-04-02T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-04-02:ps3-reference-solution.html</id><summary type="html">&lt;p&gt;The reference solution for &lt;a href="http://rust-class.org/pages/ps3.html"&gt;Problem Set 3&lt;/a&gt; is now available:
+&lt;a href="https://github.com/cs4414/Public-Reference-Solution/tree/master/ps3"&gt;https://github.com/cs4414/Public-Reference-Solution/tree/master/ps3&lt;/a&gt;.
+(Sorry for not posting it earlier!)&lt;/p&gt;
+&lt;p&gt;The main things that Weilin did to make it perform well (in addition to
+the improvements described in the PS3 problems) was to always use an
+RWArc or MutexArc to control the access to shared data keeping the
+critical section as short as possible.  This is especially important for
+the cache.  Solutions that locked the cache while a new file is read
+from disk often ended up slower than a solution with no caching, since
+all other tasks were stuck waiting for the thread reading the file to
+complete.  It is, though, not necessary to keep the cache locked while a
+file is being read.  Instead, it is only necessary to lock the cache for
+the short time needed to add that file to the cache.  (There is some
+risk that two tasks would end up reading the same file, which is
+wasteful, but rare, and still much better than locking the cache for the
+whole read time.)&lt;/p&gt;</summary><category term="problem sets"></category></entry><entry><title>Exam 1 Comments</title><link href="http://rust-class.org/exam-1-comments.html" rel="alternate"></link><updated>2014-03-16T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-03-16:exam-1-comments.html</id><summary type="html">&lt;p&gt;Some comments and discussion on selected &lt;a href="https://docs.google.com/forms/d/1G0OjxCKnHfOWzuazXJ9DO5qwDKGs2J32KUhQcMQdzJk/viewform"&gt;Exam
+1&lt;/a&gt;
+questions are below.  In general, students did well on most questions
+except for the hardware/software memory isolation question (which its
+understandable that students didn't do too well on since we didn't spend
+much time on this, but I hoped more of your answers would reveal clear
+understanding of what it means to provide memory isolation in this
+question).  We'll talk more about some of these in Class 14.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Quotes are student answers (possibly slightly edited for spelling,
+  grammar and formatting).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1&gt;General Comments&lt;/h1&gt;
+&lt;h3&gt;1. What's the difference between a programming language and an operating system?&lt;/h3&gt;
+&lt;p&gt;We talked about this in &lt;a href="http://rust-class.org/class-14-entering-ring-naught.html"&gt;Class 14&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Similarity: 
+They both provide abstractions for machine resources, so that users can effectively and easily control the machine.&lt;/p&gt;
+&lt;p&gt;Differences:&lt;br /&gt;
+1.          An OS is essentially a program that can be written in a programming language
+2.          OS provides interface between computer hardware and application user. Programming language provides interface between machine resource and programmer. 
+3.          OS manages machine resources for programs (keeps track of other programs ands gives each its due memory space and CPU time). Other programs written by any programming languages don’t have this privilege.&lt;/p&gt;
+&lt;p&gt;An operating system is a program that manages resources by determining
+  how memory, hardware, and processors are used by the system, as well
+  as something that proves abstractions, or interfaces, that allow other
+  programs to use these computer resources or hardware systems
+  efficiently. A programming language, on the other hand, is a tool that
+  allows users to communicate instructions to a computer or hardware
+  machine. While both programming languages and operating systems
+  provide a means of communication or connection between hardware and
+  user, the impact of a programming language is guided by the
+  programmer, while an operating system is set and automated. As an
+  operating system is itself a program, it is very closely linked as it
+  was created by a programming language.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;3. What instructions need to be privileged and why?&lt;/h3&gt;
+&lt;p&gt;Many of your answers included statements like, "there are 16 privileged
+instructions" (on x86).  This isn't really true - there are gazillions
+of privileged instructions since any load/store instruction that
+accesses memory outside a processes space is really a privileged
+instruction; there are a small number of opcodes that are always
+privileged, like LGDT, but many other (sometimes) privileged instructions.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Instructions that need to be privileged are those that control system
+  functions such as control registers. If user level programs were able
+  to use those instructions, it would have access to all the memory and
+  do whatever it wants - which would be bad!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;4. What are the advantages/disadvantages of hardware-based memory isolation over software-based memory isolation?&lt;/h3&gt;
+&lt;p&gt;There are a lot of conflicting answers to this one, in particular about
+half of the answers claimed hardware-based was faster and half claimed
+software-based was faster.  Both answers could be right!  &lt;/p&gt;
+&lt;p&gt;As implemented today, hardware-based memory isolation is more efficient,
+but this is because all software-based memory isolation that is widely
+deployed is done on top of a processor that supports hardware-based
+memory isolation, so it is incurring the overhead of hardware-based
+memory isolation in addition to any added costs of software-based memory
+isolation.  When software-based memory isolation is implemented by
+adding dynamic checks or masks to the code, this incurs some runtime
+overhead (but for systems like Native Client, that actual overhead for
+most programs is only a few percent for this).  But, if software-based
+memory isolation could be done fully statically, which would be possible
+by a suitable engineered Rust compiler, for example, then there is no
+runtime cost since all the checks needed to ensure memory isolation are
+done at compile time.&lt;/p&gt;
+&lt;p&gt;The biggest disadvantage of software-based memory isolation is that it
+does not provide nearly the level of security provided by hardware-based
+memory isolation.  The main reason for this is that it is compilcated to
+do memory isolation in software, even under very controlled conditions
+like those for Native Client.  All major software sandbox
+implementations have had serious bugs.  For example, the recent Pwn2Own
+event found new vulnerabilites in up-to-date versions of all major
+browsers, including in their sandbox execution environments that could
+be used to obtain arbitrary code execution (&lt;a href="http://www.zdnet.com/crash-bang-boom-down-go-all-the-major-browsers-at-pwn2own-7000027343/"&gt;&lt;em&gt;Crash, bang, boom: Down go
+all the major browsers at
+Pwn2Own&lt;/em&gt;&lt;/a&gt;,
+ZDNet, 14 March 2014).  Even (supposedly) simple VM environments like
+Java have a &lt;a href="http://www.cs.virginia.edu/~evans/pubs/cs06/"&gt;long and sordid history of
+vulnerabilities&lt;/a&gt;.  (As
+another example, every time you get safe Rust code to crash with a
+segmentation fault this means there is a bug in the software-based
+memory isolation Rust is supposed to provide.  Most of these are
+probably not exploitable, or very difficult to exploit, but they should
+worry you if you think Rust is mature enough to provide secure memory
+isolation.)&lt;/p&gt;
+&lt;p&gt;Hardware memory protection is much easier since it is done at the
+hardware level right when memory is accessed. Unlike software-based
+protection which could be bypassed in many potential ways, the only way
+to circumvent hardware-based memory protection would be if you can find
+a way to set the appropriate bits in the page table (which should only
+be possible using privileged instructions, which low-level hardware
+mechanisms ensure can only be executed by the kernel), or, say, get a
+cosmic ray to hit exactly the right wire on the processor to disable the
+checking (if a TLB is in use, perhaps there are other bypasses based on
+using stale enries in the TLB cache, etc., but all of these should be
+prevented by low-level, and quite simple, hardware mechanisms).&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Hardware based memory isolation requires many more physical resources
+  to be hard coded into the system and is limited to simply trapping the
+  invalid memory access action, preventing it and looking to the kernel
+  for further instruction. However, it is a completely sure way to make
+  sure a process does not access another processes memory
+  space. Software memory isolation mechanisms are much more flexible and
+  do not require extra hardware complexity. However if the software is
+  somehow subverted, a process could potentially still access the wrong
+  memory space. Therefore both are included to provide greater
+  protection to the system.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;5. What is the difference between a segmentation fault and page fault?&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A segmentation fault is an actual error, whereas a page fault is
+  closer to a cache miss. The latter occurs when a the system tries to
+  access a page that’s not mapped to physical memory, which then
+  triggers the kernel to fetch that memory off disk. A segmentation
+  fault occurs when a program tries to access an illegal memory address.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;7. Should a shell (like gash) be a user-level program or part of the kernel?&lt;/h3&gt;
+&lt;p&gt;Here's a few good answers to this question.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The difference between a kernel level and user level program is that a
+  kernel level program has the capability to run privileged instructions
+  and has more access to memory and processing hardware than a user
+  level program does. The kernel can assign memory and processing to
+  user level program because of the superior level of memory and
+  processing access that the kernel possesses.  The advantages of making
+  a shell program kernel level are that processes can be ran in the
+  background with simultaneous core processing as well as independent
+  memory allocation to each process since the kernel level shell program
+  will have the authority to do so. A disadvantage is that the shell can
+  be used with malicious intent since the user has too much access to
+  memory; additionally it also opens up possibility for the user to
+  accidentally corrupt data by allocating memory to a block that is
+  already in use. Therefore, the cons outweigh the pros leading to the
+  conclusion that a shell should be a user-level program.&lt;/p&gt;
+&lt;p&gt;The kernel mode allows unrestricted access and instruction of the
+  hardware, whereas the user mode disallows such access and instruction
+  and forces all executing code to funnel through designated system
+  functions.  The former allows substantial control of the system but
+  also permits disaster – misuse or mistakes may cause the entire system
+  to crash.  The latter provides protection from system crashes at the
+  expense of control.  Allowing a shell to run in kernel mode would
+  permit it much greater control over the system.  Because switching
+  between kernel and user mode is expensive, a kernel mode shell would
+  also allow for a much faster and more efficient shell.  However,
+  misuse of the shell would not only endanger the running of the shell
+  but also crash the entire system irrecoverably.  A kernel mode shell
+  would delegate responsibility to the developer of the shell to ensure
+  the computer user cannot severely endanger the system.  In the hands
+  of an experienced computer user, a kernel mode shell could work.  The
+  shell, traditionally, has always run in user mode.  The decision to
+  only allow the shell user level privilege has worked for decades and
+  has not seemed to raise any major concerns.  Additionally, any
+  necessary hardware functions the shell must use are already provided
+  through the hardware APIs.  The additional layer provides protection
+  and consequent stability.  Because most computer users probably have
+  no idea what kernel mode entails (or even what a shell is), the shell
+  would likely be best kept a user mode application.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3&gt;Do you believe your performance on this exam will fairly reflect what you have learned so far?&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Not really -- most of what I've learned has been the stuff in the
+  Programming Assignments, which seems to be more or less orthogonal to
+  what we're learning in lectures (and thus to the questions on this
+  exam).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This exam isn't meant to duplicate what you're doing on the problem
+sets, and I think we are able to evaluate pretty well if you get what
+you should out of the problem sets from the code submissions and demos.
+The main purpose of the exam is to see how well people are understanding
+the concepts in the course that are not covered well by the problem
+sets, so in that sense, you are correct that it is orthogonal to the
+problem sets.  I don't see that as a bad thing, though --- better to
+learn more things, and learn them in the medium that is most effective
+for learning that material, than to limit what is covered in class to
+things that can fit into the problem sets.  I don't think it would be
+good to make the problem sets much bigger than they are now, but if we
+wanted to cover all the concepts in the class directly in problem sets
+they would need to be much bigger (or we'd need to leave out many
+important concepts).&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;We've learned a lot about Rust and this exam didn't really test us on
+  those concepts, but I suppose that is what the homework is for.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Exactly &amp;mdash; although several of the questions on the exam could
+definitely benefit from understanding Rust well, including the memory
+isolation question and modern processor design question.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Other than question 8, I felt as if this exam was extremely fair and would be a relatively good reflection on what I have learned from the course. I felt question 8 could have been expressed a bit more clearly, as I was not certain what sort of answer or level of the detail the question was eliciting.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This was, indeed, a very open ended question, and something PhD
+dissertations could be written about and companies are investing
+billions of dollars to figure out.  But, I think you know enough from
+this class to have some good ideas on it, and most submitted answers
+were at the level of detail and depth I was expecting (although not
+nearly as creative as I was hoping for!)&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Mostly, though the availability of so many resources does act somewhat
+  as a crutch.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I don't understand this &amp;mdash; you aren't required to use any resources
+you don't want to, but I guess it does require more thought on your own
+to reconcile different definitions and explanations in different
+resources (but that is an important ability to develop).&lt;/p&gt;
+&lt;h3&gt;Do you have any other comments about the exam, the course so far, or&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span class="n"&gt;what&lt;/span&gt; &lt;span class="n"&gt;you&lt;/span&gt; &lt;span class="n"&gt;hope&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;the&lt;/span&gt; &lt;span class="n"&gt;rest&lt;/span&gt; &lt;span class="n"&gt;of&lt;/span&gt; &lt;span class="n"&gt;the&lt;/span&gt; &lt;span class="n"&gt;semester&lt;/span&gt;&lt;span class="p"&gt;?&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;blockquote&gt;
+&lt;p&gt;With questions like the ones on this test, I'm always worried that I
+will miss some crucial detail that the questioner was "looking for."  My
+answers tended to be a bit long as a result.  I hope that's not a
+problem.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Short, clear answers are almost always better, but I understand that
+  most of you have suffered under grading schemes like the SAT essays,
+  so have been mistrained to write long answers that attempt to hit on
+  all the secret grading criteria.  In the real world, overly long
+  writing is unlikly to be read, and its not about hitting all points on
+  some mysterious list of desired items, but about making a clear,
+  concise, and convincing argument.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;On another note: I understand you are tenured, but telling your class of
+mostly White and Asian males that you don't want to listen to White and
+Asian males is an easy way to have students lose faith.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I think you very much misunderstood my comments about implicit
+   assumptions - I certainly didn't say anything about not wanting to
+   listen to white and Asian males, only about want to do an experiment
+   to try and change the classroom dynamic where we weren't hearing from
+   anyone else.  Sorry if it came across as not wanting contributions
+   from white males, that was definitely not my intent.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Yes, but I believe it also greatly helped that a group of us met to
+discuss and answer the class notes to review before the test. We plan to
+continue to do so on a regular basis each week.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Great!  I think this is very useful, and would encourage others to do
+  it also.  It is also encouraged to post comments on the course site
+  about questions in the class notes.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I really like the book, and I think it would be good to emphasize the
+readings from it. Sure the sample code is written in C (would a good
+final project be to rewrite the samples in Rust?), but I find it to be a
+very interesting and accessible book to read. Reading through it before
+the exam really helped me to solidify my understanding of in class
+material.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This is a good point!  I've been a bit lax in including links to the
+  relevant book sections in the class notes, but will try to remember to
+  do this more.  I do encourage everyone to look at &lt;a href="http://pages.cs.wisc.edu/~remzi/OSTEP/"&gt;the
+  book&lt;/a&gt; for relevant and
+  interesting material.  It would definitely be a great project to
+  update parts of the book to use Rust examples!&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I wish there was more documentation for Rust! I am glad the graders are being lenient, however.
+I look forward to seeing what this class will become after Rust is completed!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;There's more and better documentation every day (and I do hope
+  students in this class will continue to contribute to improving what
+  is available)!  I'm not sure a program language is ever "completed",
+  but I expect Rust 1.0 to be released by the end of 2014.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Are we going to go over the answers? Hopefully so&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Yes, sorry it took so long!  But, hopefully the discussion here is
+  helpful, and I will discuss (at least) one of the questions in class.
+  If there are things that it would still be useful to discuss after
+  this, please let me know.  (You can use the comments below.)&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I felt that since the exam was open resources, there could be more than
+8 questions. I do not think it would be a long exam if it was 10
+questions or just bit longer.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I suppose, but I think there were enough questions to cover a good
+  range of topics, and I'm not sure what making the exam open resources
+  has to do with the number of questions.  If anything, I would need
+  more questions in a closed resources exam to avoid the risk of
+  unfairly evaluating students who forget some topic covered by a
+  question.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I love operating systems.  I have installed and messed with several
+versions of Windows and about 6 different Linux systems.  And I feel
+like a lot of this class is about Rust and not operating systems.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I think you are spending a lot of time learning Rust for the problem
+  sets, so understand why you feel that way. But, if we were using some
+  other language, you would be spending a lot of time learning that
+  language; even if you think you already know C, to use C in a way that
+  would be reasonable for this class would require spending far more
+  time on C-specific issues than were have spend on Rust.  If you look
+  at what &lt;a href="http://rust-class.org/pages/videos.html"&gt;we've actually done in
+  class&lt;/a&gt;, less than 20% of the
+  class time has been on Rust.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I feel like I am spending at least ten times as much time learning to
+write Rust code than I am learning about operating systems in this
+course. Trying to complete assignments in a language with a buggy
+compiler and half-written documentation is frustrating. I enjoy
+programming, but knowing that I will not use this language going forward
+makes learning it feel like a waste of my time.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Programming takes a lot of time, and writing challenging low-level
+  programs like we do in this class will take a lot of time no matter
+  what language you are using (and I would hope you are actually
+  learning a lot of interesting things about operating systems and other
+  aspects of computing and programming by doing this).  I'm not sure how
+  you know what languages you'll use in the future, but of course, you
+  do have choice in that (and you have choice in this class if you want
+  to use Rust - as I mentioned in class, you are welcome to use any
+  language you want, but if any code you write has a memory safety
+  problem you get -10 on that assignment).  I would hope that most
+  people in this class are mostly using languages you haven't yet
+  learned ten years from now, and that Rust will be successful enough
+  that any of you who want to work on interesting projects using Rust
+  would find plenty of opportunities to do so.  The Rust documentation
+  is still quite immature, but it is way better than it was last
+  semester, and the source code is open so you can always find what you
+  need, and there is a very helpful community that answers questions
+  quickly on &lt;code&gt;#rust&lt;/code&gt; IRC.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Could you please put on more explanations on the slides? It will be
+  really helpful for review.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Slides are really not meant to be a stand-alone resource &amp;mdash; they
+are designed to work with the lecture, and I don't think it is possible
+to make slides that contain a lot of text and detail but still work well
+in presentations.  The questions on the notes should give you a good
+idea if you are understanding the things you should from the lecture,
+and you do have the videos to go back to if something isn't clear from
+the slides (as well as lots of other resources on this material,
+including the recommended readings.)&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Thank you for teaching this class =]. Also, I think Rust is a good
+  language and has a lot of potential. Although I admit it is rather
+  infuriating when there's not a lot of documentation, and sometimes the
+  only documentation is from a previous version where the code no longer
+  compiles in 0.9... Rust is starting to grow on me.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Great!  I expect it will continue to grow on you &amp;mdash; there's a big
+learning curve to get over, but the more you learn the more you should
+appreciate how its design helps programmers.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;I'm really enjoying this course so far and I'm glad I'm taking it. I
+  was stumped at first by some of Rust's quirks but I'm beginning to
+  really appreciate solving problems from a different language's
+  perspective.&lt;/p&gt;
+&lt;p&gt;I'm really enjoying this course so far and I'm glad I'm taking it. I
+  was stumped at first by some of Rust's quirks but I'm beginning to
+  really appreciate solving problems from a different language's
+  perspective.&lt;/p&gt;
+&lt;p&gt;Nope, just want more problem sets that involving coding (like ps2)!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Don't worry!  You'll get to do plenty of coding for ps3 and ps4 (and as
+much as you want for the final project).&lt;/p&gt;</summary><category term="exams"></category></entry><entry><title>PS3 Demos and Submission</title><link href="http://rust-class.org/ps3-demos-and-submission.html" rel="alternate"></link><updated>2014-03-02T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-03-02:ps3-demos-and-submission.html</id><summary type="html">&lt;p&gt;The signup form for PS3 demos is &lt;a href="http://goo.gl/Rizxsi"&gt;now available&lt;/a&gt;.
+Please sign up for a time that works for your team soon.  You should
+fill in all team members, including their email IDs in the form.&lt;/p&gt;
+&lt;p&gt;Here is what you need to do to submit PS3:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Submit the &lt;a href="http://goo.gl/GEvtNQ"&gt;PS3 Submission Form&lt;/a&gt; (by 11:59pm on &lt;strong&gt;Wednesday, 5 March&lt;/strong&gt;).&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Sign-up for a &lt;a href="http://goo.gl/Rizxsi"&gt;PS3 Demo&lt;/a&gt;.  Demos will be held
+on Thursday (6 March) and Friday (7 March).  You should sign-up for a
+demo time by &lt;strong&gt;4:59pm&lt;/strong&gt; on &lt;strong&gt;Wednesday, 5 March&lt;/strong&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href="http://128.143.136.170:4414/"&gt;Submit your server for benchmarking.&lt;/a&gt;
+To prepare for benchmarking, see &lt;a href="|filename|./setup.md"&gt;Setting up your Zhtta Server on
+EC2&lt;/a&gt; for directions for how to set up your Zhtta
+server running on EC2.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Within 24 hours of finishing your demo, each team member shoud
+invidually submit the &lt;a href="https://docs.google.com/forms/d/1kekwjjKXjVWG5gJCUW02Nvxc0HCFSTg_MQjVrUwqNS8/viewform"&gt;&lt;strong&gt;PS3 Assessment
+Form&lt;/strong&gt;&lt;/a&gt;.
+Everyone should have submitted this form by &lt;strong&gt;Saturday, 8 March&lt;/strong&gt;, but
+you should submit it shortly after your demo while things are fresh in
+your mind.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</summary><category term="problem sets"></category></entry><entry><title>Problem Set 3 Benchmarking</title><link href="http://rust-class.org/problem-set-3-benchmarking.html" rel="alternate"></link><updated>2014-02-28T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-02-28:problem-set-3-benchmarking.html</id><summary type="html">&lt;p&gt;As discussed in class today, Exam 2 will not be next week as originally
+scheduled.  Students who prefer pre-planned scheduling over on-demand
+scheduling, however, have the option to take the exam as originally
+scheduled (instead of the postponed exam which will be sometime after
+Spring Break, possibly as late as the end of the semester).  If you wish
+to do this, let me know by Friday (28 February).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://rust-class.org/pages/ps3.html"&gt;Problem Set 3&lt;/a&gt;&lt;/strong&gt; is due by
+  11:59pm on &lt;strong&gt;Wednesday, 5 March&lt;/strong&gt; (note this is a two-day extension
+  from the original due date).  &lt;/p&gt;
+&lt;p&gt;Part of the reason for the extension is to provide extra time to
+  hopefully enable every team to get their server running in EC2 (which
+  is also necessary for benchmarking submission).  Follow &lt;a href="http://rust-class.org/pages/zhtta-setup.html"&gt;these
+  directions&lt;/a&gt; to set up your server
+  running on an EC2 instance.  &lt;/p&gt;
+&lt;p&gt;The &lt;a href="http://128.143.136.170:4414/"&gt;benchmarking server&lt;/a&gt; for &lt;a href="http://rust-class.org/pages/ps3.html"&gt;Problem Set
+3&lt;/a&gt; is now accepting submissions.  To
+submit your zhtta server, you need to set it up running on an EC2
+instance and submit the URL to the &lt;a href="http://128.143.136.170:4414/"&gt;benchmarking
+server&lt;/a&gt;.  (This is the only autograding
+that will be done for PS3; there will also be a submission form for you
+to submit your github repo URL and answer some questions in advance of
+your scheduled demo.)&lt;/p&gt;
+&lt;p&gt;You can see the best results so far on the
+&lt;a href="http://128.143.136.170:4414/leaderboard.html"&gt;Leaderboard&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Problem Set 3 demos will be held on Thursday, 6 March and Friday, 7
+March.  The sign-up schedule will be posted in a few days.&lt;/p&gt;</summary><category term="problem sets"></category></entry><entry><title>Problem Set 3</title><link href="http://rust-class.org/problem-set-3.html" rel="alternate"></link><updated>2014-02-16T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-02-16:problem-set-3.html</id><summary type="html">&lt;p&gt;&lt;a href="http://rust-class.org/pages/ps3.html"&gt;Problem Set 3&lt;/a&gt; is now posted, and is
+due &lt;strong&gt;Monday, 3 March&lt;/strong&gt;.  For PS3, you will implement a Zhtta web server
+that is approximately 10&lt;sup&gt;42&lt;/sup&gt; times better than the zhttpto
+server from PS1.&lt;/p&gt;
+&lt;p&gt;The guidelines for forming teams for PS3 are detailed on the &lt;a href="http://rust-class.org/pages/ps3.html"&gt;Problem
+Set 3&lt;/a&gt; page.  Essentially, they
+require you to either form a new team of two or three people, or to add
+one new person to the two-person team you used for PS2.  You will have
+some time at the end of class Tuesday to form teams for PS3.  It is
+important that everyone has arranged their team by the end of the day
+Tuesday &amp;mdash; PS3 is a challenging assignment and you are unlikely to
+successfully complete if it you don't start working on it early.&lt;/p&gt;</summary><category term="problem sets"></category></entry><entry><title>PS2 Reference Solution</title><link href="http://rust-class.org/ps2-reference-solution.html" rel="alternate"></link><updated>2014-02-14T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-02-14:ps2-reference-solution.html</id><summary type="html">&lt;p&gt;The reference solution for &lt;a href="http://rust-class.org/pages/ps2.html"&gt;Problem Set 2&lt;/a&gt; is now available:
+&lt;a href="https://github.com/cs4414/Public-Reference-Solution/blob/master/ps2/gash.rs"&gt;https://github.com/cs4414/Public-Reference-Solution/blob/master/ps2/gash.rs&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Even if you got everything to work yourself, I encourage you to look
+over the reference solution.  It is about 1/3 the length of most of your
+submissions (although some of this may be because of the code you added
+to support and extra feature, most of it is because of the reference
+solution code being more concise and avoiding the duplication that many
+of your solutions needed).&lt;/p&gt;
+&lt;p&gt;If your code for handling pipes was more than 5-6 lines long and needed
+lots of special cases, you should definitely look at how the reference
+solution does it: (I've removed some comments that are in the version in the repo linked above, so you can figure out what the code is doing yourself)&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span class="n"&gt;let&lt;/span&gt; &lt;span class="n"&gt;mut&lt;/span&gt; &lt;span class="n"&gt;pipes:&lt;/span&gt; &lt;span class="o"&gt;~&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="nn"&gt;os::&lt;/span&gt;&lt;span class="n"&gt;Pipe&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="o"&gt;~[]&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+
+&lt;span class="n"&gt;pipes&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="nb"&gt;push&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nn"&gt;os::&lt;/span&gt;&lt;span class="n"&gt;Pipe&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;input:&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;out:&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt; &lt;span class="p"&gt;});&lt;/span&gt; 
+&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;_&lt;/span&gt; &lt;span class="n"&gt;in&lt;/span&gt; &lt;span class="n"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;progs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;len&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;pipes&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="nb"&gt;push&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nn"&gt;os::&lt;/span&gt;&lt;span class="n"&gt;pipe&lt;/span&gt;&lt;span class="p"&gt;());&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;
+&lt;span class="n"&gt;pipes&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="nb"&gt;push&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nn"&gt;os::&lt;/span&gt;&lt;span class="n"&gt;Pipe&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;input:&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;out:&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt; &lt;span class="p"&gt;});&lt;/span&gt; 
+
+&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="n"&gt;in&lt;/span&gt; &lt;span class="n"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;progs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;len&lt;/span&gt;&lt;span class="p"&gt;())&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+    &lt;span class="n"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;run_single_cmd&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;progs&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;],&lt;/span&gt; &lt;span class="n"&gt;pipes&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;input&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;pipes&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;out&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; 
+                        &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="o"&gt;==&lt;/span&gt; &lt;span class="n"&gt;progs&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;len&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;bg_flag&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt; &lt;span class="k"&gt;else&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="n"&gt;true&lt;/span&gt; &lt;span class="p"&gt;});&lt;/span&gt; 
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;</summary><category term="problem sets"></category></entry><entry><title>Updates</title><link href="http://rust-class.org/updates.html" rel="alternate"></link><updated>2014-02-09T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-02-09:updates.html</id><summary type="html">&lt;p&gt;&lt;strong&gt;Autograder:&lt;/strong&gt; We believe the &lt;a href="http://128.143.136.170:9080/"&gt;autograder&lt;/a&gt; for &lt;a href="http://rust-class.org/pages/ps2.html"&gt;Problem Set
+2&lt;/a&gt; is mostly working, but its the
+first time it is being used, so there may be some issues.  If you are
+confident your code is working correctly and you are able to correctly
+execute the tested cases locally, don't be too stressed if your code is
+failing with the autograder.  You will have an opportunity at the demos
+to show any test cases where your code fails the autograder, and if you
+can successfully demonstrate what the test was intended to test at the
+demo, you won't lose any credit for failing the autograder test.  (Do
+let us know, though, if you encounter unexpected behavior with the
+autograder.  We hope to have better diagnostic messages working in the
+responses for the next assignment.)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Videos:&lt;/strong&gt; The videos for &lt;a href="http://rust-class.org/class-5-gash-has-no-privileges.html"&gt;Class 5: Gash Has No Privileges&lt;/a&gt; (including the psychedelic
+  gash demo) and &lt;a href="http://rust-class.org/class-6-making-a-process-virtualizing-memory.html"&gt;Class 6: Making a Process (Virtualizing Memory)&lt;/a&gt; are now available and
+  posted in the class notes.&lt;/p&gt;</summary><category term="problem sets"></category><category term="videos"></category></entry><entry><title>Submitting PS2</title><link href="http://rust-class.org/submitting-ps2.html" rel="alternate"></link><updated>2014-02-08T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-02-08:submitting-ps2.html</id><summary type="html">&lt;p&gt;Here are the details on how to submit &lt;a href="http://rust-class.org/pages/ps2.html"&gt;Problem Set
+2&lt;/a&gt;.  Please read and follow them
+carefully!&lt;/p&gt;
+&lt;p&gt;Steps 1-3 should be done as a team (each team submits one response together).  Step 4 is done individually.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://128.143.136.170:9080/"&gt;Submit your repository to the
+autograder&lt;/a&gt;.&lt;/strong&gt;  You will need to login
+using Persona (this can be done with any email address, but for-credit
+students should use their &lt;tt&gt;abc2d@virginia.edu&lt;/tt&gt; address for it).
+You may submit your repo to the autograder as many times as you want; the
+&lt;strong&gt;only submission that counts for grading is the last submission you make
+before the deadline&lt;/strong&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Once you are satisfied with the results from the autograder, you
+should add a tag on your code repository with a version number, and
+check the corresponding URL still passes the autograder.  Then,
+&lt;strong&gt;&lt;a href="https://docs.google.com/forms/d/12H7JXGtZV-ia1AXdX0O5Vf9dGztr9M9Ar8HOVlhvObI/viewform"&gt;submit the submission
+form&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a href="https://docs.google.com/spreadsheet/ccc?key=0AvXGI69lkg_edGE4dk0taUFlcmVueGg0UExIT1RZSXc&amp;amp;usp=sharing#gid=0"&gt;&lt;strong&gt;Schedule a demo&lt;/strong&gt;&lt;/a&gt; at which you will present your (hopefully working!) gash shell to one of
+the course staff and answer questions about how you did it.  You should
+be ready at the scheduled demo time with your code loaded in your
+favorite editor and your shell ready to run.  Both team members are
+expected to be able to answer questions about how you implemented your
+shell at the demos.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Within 24 hours of finishing your demo, each team member shoud
+invidually submit the &lt;a href="https://docs.google.com/forms/d/1Q3CVeaVj1T9HDAgakWSRVw5rKY6hJeQNmai2a91r9Gg/viewform"&gt;&lt;strong&gt;PS2 Assessment
+Form&lt;/strong&gt;&lt;/a&gt;.
+Everyone should have submitted this form by Saturday, 15 February, but
+you should submit it shortly after your demo while things are fresh in
+your mind.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</summary><category term="problem sets"></category></entry><entry><title>PS2 Demos, Videos</title><link href="http://rust-class.org/ps2-demos-videos.html" rel="alternate"></link><updated>2014-02-03T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-02-03:ps2-demos-videos.html</id><summary type="html">&lt;p&gt;Next week, Monday 10 Feb - Friday 14 Feb, each team will be expected to
+demo their gash from &lt;a href="http://rust-class.org/pages/ps2.html"&gt;PS2&lt;/a&gt;.  To sign
+up for a demo time, enter the names and email IDs of both teammates into
+the slots on the &lt;a href="https://docs.google.com/spreadsheet/ccc?key=0AvXGI69lkg_edGE4dk0taUFlcmVueGg0UExIT1RZSXc&amp;amp;usp=sharing#gid=0"&gt;PS2 Demo Scheduling
+Form&lt;/a&gt;.
+(You should be able to modify the form using any account connected with
+a virginia.edu address.  Other than that, and the log file, there are no
+protections on the form, so please don't bash other people's sign-ups!)&lt;/p&gt;
+&lt;p&gt;Videos for &lt;a href="|filenames|../classes/class3/class3.md"&gt;Class 3&lt;/a&gt; and &lt;a href="|filenames|../classes/class4/class4.md"&gt;Class
+4&lt;/a&gt; are now available.  They are
+embedded in the class notes, as well as these YouTube playlists:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.youtube.com/watch?list=PLvpsxlEF9cP2OYcIJXbA-JcOq8aC5ThHd&amp;amp;v=Vi2q9zUHSKc"&gt;Class 3: From Zero to a Billion in 4.86 Years&lt;/a&gt; &lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.youtube.com/watch?list=PLvpsxlEF9cP0wwqwprCmebP6S6OrLhU6o&amp;amp;v=0PUVy92eCnI"&gt;Class 4: Once Upon a Process&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</summary><category term="problem sets"></category><category term="videos"></category></entry><entry><title>PS1 Submission</title><link href="http://rust-class.org/ps1-submission.html" rel="alternate"></link><updated>2014-01-26T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-01-26:ps1-submission.html</id><summary type="html">&lt;p&gt;The &lt;a href="http://rust-class.org/pages/ps1.html"&gt;Problem Set 1&lt;/a&gt; &lt;a href="https://docs.google.com/forms/d/1p06YXNPPKA0zRE9Vc8pXAOQJ6N5NOYUl47yT_DIYOl8/viewform"&gt;submission
+form&lt;/a&gt;
+is below.  Sorry I forgot to post this earlier.  Instead of the original
+deadline, the deadline for Problem Set 1 is extended until 11:59pm on
+Monday, January 27.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;
+&lt;iframe src="https://docs.google.com/forms/d/1p06YXNPPKA0zRE9Vc8pXAOQJ6N5NOYUl47yT_DIYOl8/viewform?embedded=true" width="760" height="500" frameborder="2" marginheight="0" marginwidth="0"&gt;Loading...&lt;/iframe&gt;
+&lt;/center&gt;&lt;/p&gt;</summary><category term="problem sets"></category></entry><entry><title>Survey Comments</title><link href="http://rust-class.org/survey-comments.html" rel="alternate"></link><updated>2014-01-23T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-01-23:survey-comments.html</id><summary type="html">&lt;p&gt;A summary of the responses to the &lt;a href="|../pages/ps/ps0/ps0.md"&gt;Problem Set
+0&lt;/a&gt; survey and some comments from me are
+available here: &lt;a href="http://rust-class.org/pages/survey-comments.html"&gt;Survey Comments&lt;/a&gt;.
+Students submitted many interesting comments, and some of the most
+interesting ones are included (anonymously) there.  &lt;/p&gt;
+&lt;p&gt;Note that the &lt;a href="http://rust-class.org/pages/syllabus.html"&gt;Syllabus&lt;/a&gt; has also been
+revised due to one of the comments.&lt;/p&gt;</summary><category term="rust"></category></entry><entry><title>Improving Rust's Error Messages</title><link href="http://rust-class.org/improving-rusts-error-messages.html" rel="alternate"></link><updated>2014-01-22T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-01-22:improving-rusts-error-messages.html</id><summary type="html">&lt;p&gt;Kiet Tran is working on a project to improve the error messages produced by the Rust compiler.&lt;/p&gt;
+&lt;p&gt;If you encounter a message you find confusing or think could be improved, please submit it using &lt;a href="https://docs.google.com/forms/d/1zT7HU-csWZQ7X3euD6ds1iKQYzv6RhUHf-G6ubTVGC4/viewform?edit_requested=true"&gt;this form&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;
+&lt;iframe src="https://docs.google.com/forms/d/1zT7HU-csWZQ7X3euD6ds1iKQYzv6RhUHf-G6ubTVGC4/viewform?embedded=true" width="500" height="730" frameborder="2" marginheight="0" marginwidth="0"&gt;Loading...&lt;/iframe&gt;
+&lt;/center&gt;&lt;/p&gt;</summary><category term="rust"></category></entry><entry><title>PS1 and Tutorial</title><link href="http://rust-class.org/ps1-and-tutorial.html" rel="alternate"></link><updated>2014-01-20T00:00:00-05:00</updated><author><name>David Evans</name></author><id>tag:rust-class.org,2014-01-20:ps1-and-tutorial.html</id><summary type="html">&lt;p&gt;&lt;a href="http://rust-class.org/pages/ps1.html"&gt;Problem Set 1&lt;/a&gt; is now posted, and is due Sunday, January 26 (11:59pm).  &lt;/p&gt;
+&lt;p&gt;Before starting Problem Set 1, we recommend doing &lt;a href="http://aml3.github.io/RustTutorial/html/02.html"&gt;Part 2 of the Rust
+Tutorial&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;There will be help available from the TAs (and your classmates) at class tomorrow.&lt;/p&gt;
+&lt;p&gt;Also, don't forget to read &lt;a href="http://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf"&gt;&lt;em&gt;Introduction to Operating
+Systems&lt;/em&gt;&lt;/a&gt; from Remzi
+H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau's &lt;a href="http://pages.cs.wisc.edu/~remzi/OSTEP/"&gt;Operating Systems:
+Three Easy Pieces&lt;/a&gt;.  In
+Thursday's class, I'll give a history of operating systems that will
+touch on some of the things in this chapter (and many not in it).&lt;/p&gt;</summary><category term="problem sets"></category></entry></feed>

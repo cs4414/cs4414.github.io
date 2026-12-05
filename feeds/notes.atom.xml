@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>cs4414: Operating Systems</title><link href="http://www.cs.virginia.edu/evans/cs4414-fall2013/" rel="alternate"></link><link href="http://www.cs.virginia.edu/evans/cs4414-fall2013/feeds/notes.atom.xml" rel="self"></link><id>http://www.cs.virginia.edu/evans/cs4414-fall2013/</id><updated>2013-08-29T00:00:00-04:00</updated><entry><title>Class 1: What is an Operating System?</title><link href="http://www.cs.virginia.edu/evans/cs4414-fall2013/class-1-what-is-an-operating-system.html" rel="alternate"></link><updated>2013-08-29T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:www.cs.virginia.edu/evans/cs4414-fall2013,2013-08-29:class-1-what-is-an-operating-system.html</id><summary type="html">&lt;p&gt;I'm really sorry for missing the first two classes.  I hope to be fully
+recovered next week and get everything back on track.  Thanks to Yuchen
+Zhou for covering the class today.  The slides are here: &lt;a href="http://www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class1.pdf"&gt;PDF&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;If you have not already, please make sure to complete the action items
+from &lt;a href="http://www.cs.virginia.edu/evans/cs4414-fall2013/class-0-introduction.html"&gt;Class 0&lt;/a&gt;.  I understand there have been some
+problems in downloading the VirtualBox image (which is 1.5GB, so takes
+some time to download).  If you were not able to download it using the
+original link, please try again with this link: &lt;a
+href="http://www.cs.virginia.edu/evans/cs4414-ubuntu-12.04.2-32bit-vdi.zip"&gt;&lt;em&gt;cs4414-ubuntu-12.04.2-32bit-vdi.zip&lt;/em&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;At Tuesday's class, I will talk about Rust and go through things you
+will need to know for &lt;a href="http://www.cs.virginia.edu/evans/cs4414-fall2013/pages/ps1.html"&gt;PS1&lt;/a&gt;.  Please look
+through the problem set before class Tuesday, and at least attempt the
+exercises and look at the &lt;code&gt;zhttpo.rs&lt;/code&gt; code.&lt;/p&gt;</summary><category term="operating system"></category></entry><entry><title>Class 0: Introduction</title><link href="http://www.cs.virginia.edu/evans/cs4414-fall2013/class-0-introduction.html" rel="alternate"></link><updated>2013-08-27T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:www.cs.virginia.edu/evans/cs4414-fall2013,2013-08-27:class-0-introduction.html</id><summary type="html">&lt;h1&gt;Action Items&lt;/h1&gt;
+&lt;div class="todo"&gt;
+
+You should do at least these four things before the &lt;b&gt;11:59pm on 28 August&lt;/b&gt;:
+
+&lt;ol&gt;
+&lt;li&gt; Read the &lt;a
+href="http://www.cs.virginia.edu/evans/cs4414-fall2013/pages/syllabus.html"&gt;Course Syllabus&lt;/a&gt;.
+
+&lt;li&gt; Submit a &lt;a href="https://docs.google.com/forms/d/1j_G0FEK6Sp7FlEMbQmwA22Tcfm3YRmWcX8h9sjIasdI/viewform"&gt;cs4414 student survey&lt;/a&gt;.
+
+&lt;li&gt; Visit &lt;a
+href="http://whenisgood.net/cs4414"&gt;&lt;em&gt;http://whenisgood.net/cs4414&lt;/em&gt;&lt;/a&gt;
+to indicate times when you could make office hours.
+
+&lt;li&gt; Visit &lt;a href="https://piazza.com/virginia/fall2013/cs4414"&gt;&lt;em&gt;https://piazza.com/virginia/fall2013/cs4414&lt;/em&gt;&lt;/a&gt;
+and enroll in the course discussion site.  If you are feeling social
+(and/or want to get a feel for how Piazza works), feel free to post a
+followup to the "Welcome to cs4414!" post or create your own post if you
+have questions about the class.
+
+&lt;li&gt; Set up your student github account, following &lt;a href="http://www.cs.virginia.edu/evans/cs4414-fall2013/pages/github.html"&gt;these directions&lt;/a&gt;.
+&lt;/ol&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;Due to medical issues, I regret needing to cancel class today.  I'm
+really sorry for the inconvenience, and hope to get everything back on
+track soon.  I will be reading email and the Piazza discussion, so feel
+free to contact me by email.&lt;/p&gt;</summary><category term="operating system"></category></entry></feed>
