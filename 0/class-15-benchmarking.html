@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 15: Benchmarking
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This is the archived Fall 2013 version of the course.<br>For the most recent version,
+  see <a href="/class-15-benchmarking.html">/class-15-benchmarking.html</a>.</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 15: Benchmarking">
+                                        Class 15: Benchmarking
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-10-22T00:00:00">
+    Tue 22 October 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/internet-history.html">Internet history</a>
+	<a href="/0/tag/bandwidth.html">bandwidth</a>
+	<a href="/0/tag/midterm.html">midterm</a>
+	<a href="/0/tag/hardware-or-software-failures.html">hardware or software failures</a>
+	<a href="/0/tag/web-benchmarking.html">web benchmarking</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/27457583"
+width="476" height="400" frameborder="0" marginwidth="0"
+marginheight="0" scrolling="no"></iframe>
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p><a href="/pages/ps3.html">Problem Set 3</a> is due
+Monday, 28 October.  </p>
+<p>Everyone should have received an email with their midterm results (and
+other recorded grades so far).  If you didn't get it, send me email
+(<em>evans@cs.virginia.edu</em>).  (It seems Google blocks these emails,
+so don't be shy if you didn't get it.)</p>
+<div class="endaction"></div>
+
+<h1>Bandwidth</h1>
+<p>What determines the bandwidth between my laptop and Busselton's web
+server?
+<div class="gap"></p>
+</div>
+
+<p>What should we do to improve bandwidth on the Internet?</p>
+<div class="gap">
+
+</div>
+
+<h1>Midterm Questions</h1>
+<p>If you have very high confidence in your code and programming
+infrastructure, how many processes should your web browser have?
+<div class="gap"></p>
+</div>
+
+<p>If you have very high confidence in your code and programming
+infrastructure, how many tasks should your web browser (programmed in
+Rust) have?
+<div class="gap"></p>
+</div>
+
+<p>How can you tell if a problem is due to a hardware or software failure?
+<div class="gap">
+</div></p>
+<p>How many uncles does Donald Duck have?
+<div class="gap"></p>
+</div>
+
+<h1>Benchmarking</h1>
+<h2>Installing httperf</h2>
+<p>These steps should work to install httperf:</p>
+<div class="highlight"><pre><span class="o">&gt;</span> <span class="n">wget</span> <span class="n">https:</span><span class="sr">//</span><span class="n">httperf</span><span class="o">.</span><span class="n">googlecode</span><span class="o">.</span><span class="n">com</span><span class="sr">/files/</span><span class="n">httperf</span><span class="o">-</span><span class="mf">0.9.0</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span>
+<span class="o">&gt;</span> <span class="n">tar</span> <span class="n">xfvz</span> <span class="n">httperf</span><span class="o">-</span><span class="mf">0.9.0</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span>
+<span class="o">&gt;</span> <span class="n">cd</span> <span class="n">httperf</span><span class="o">-</span><span class="mf">0.9.0</span>
+<span class="o">&gt;</span> <span class="o">./</span><span class="n">configure</span>
+<span class="o">&gt;</span> <span class="n">make</span>
+<span class="o">&gt;</span> <span class="n">sudo</span> <span class="n">make</span> <span class="n">install</span>
+</pre></div>
+
+
+<p>You may get lots of warnings when you <code>make</code> since the httperf code is
+quite old and uses many deprecated SSL features (but it should still
+work even with the warnings).</p>
+<h2>Using httperf</h2>
+<p>Send one request:</p>
+<div class="highlight"><pre><span class="o">&gt;</span> <span class="n">httperf</span> <span class="o">--</span><span class="n">hog</span> <span class="o">--</span><span class="n">server</span><span class="o">=</span><span class="n">localhost</span> <span class="o">--</span><span class="n">port</span><span class="o">=</span><span class="mi">4414</span>
+</pre></div>
+
+
+<p>Send one request:</p>
+<div class="highlight"><pre><span class="o">&gt;</span> <span class="n">httperf</span> <span class="o">--</span><span class="n">hog</span> <span class="o">--</span><span class="n">server</span><span class="o">=</span><span class="n">localhost</span> <span class="o">--</span><span class="n">port</span><span class="o">=</span><span class="mi">4414</span> <span class="o">--</span><span class="n">num</span><span class="o">-</span><span class="n">conns</span><span class="o">=</span><span class="mi">1000</span> <span class="o">--</span><span class="n">rate</span><span class="o">=</span><span class="mi">10</span>
+</pre></div>
+
+
+<h2>Weilin's Benchmark</h2>
+<p>Run these commands (in the directory where your server runs) to generate
+lots of variable-sized files:</p>
+<div class="highlight"><pre><span class="n">dd</span> <span class="k">if</span><span class="o">=</span><span class="sr">/dev/</span><span class="n">urandom</span> <span class="n">of</span><span class="o">=</span><span class="mi">5</span><span class="n">K</span><span class="o">.</span><span class="n">bin</span> <span class="n">bs</span><span class="o">=</span><span class="mi">5</span><span class="n">K</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">dd</span> <span class="k">if</span><span class="o">=</span><span class="sr">/dev/</span><span class="n">urandom</span> <span class="n">of</span><span class="o">=</span><span class="mi">5</span><span class="n">M</span><span class="o">.</span><span class="n">bin</span> <span class="n">bs</span><span class="o">=</span><span class="mi">5</span><span class="n">M</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">dd</span> <span class="k">if</span><span class="o">=</span><span class="sr">/dev/</span><span class="n">urandom</span> <span class="n">of</span><span class="o">=</span><span class="mi">10</span><span class="n">M</span><span class="o">.</span><span class="n">bin</span> <span class="n">bs</span><span class="o">=</span><span class="mi">10</span><span class="n">M</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">dd</span> <span class="k">if</span><span class="o">=</span><span class="sr">/dev/</span><span class="n">urandom</span> <span class="n">of</span><span class="o">=</span><span class="mi">20</span><span class="n">M</span><span class="o">.</span><span class="n">bin</span> <span class="n">bs</span><span class="o">=</span><span class="mi">20</span><span class="n">M</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">dd</span> <span class="k">if</span><span class="o">=</span><span class="sr">/dev/</span><span class="n">urandom</span> <span class="n">of</span><span class="o">=</span><span class="mi">40</span><span class="n">M</span><span class="o">.</span><span class="n">bin</span> <span class="n">bs</span><span class="o">=</span><span class="mi">40</span><span class="n">M</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">dd</span> <span class="k">if</span><span class="o">=</span><span class="sr">/dev/</span><span class="n">urandom</span> <span class="n">of</span><span class="o">=</span><span class="mi">80</span><span class="n">M</span><span class="o">.</span><span class="n">bin</span> <span class="n">bs</span><span class="o">=</span><span class="mi">80</span><span class="n">M</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">dd</span> <span class="k">if</span><span class="o">=</span><span class="sr">/dev/</span><span class="n">urandom</span> <span class="n">of</span><span class="o">=</span><span class="mi">512</span><span class="n">M</span><span class="o">.</span><span class="n">bin</span> <span class="n">bs</span><span class="o">=</span><span class="mi">512</span><span class="n">M</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span>
+</pre></div>
+
+
+<p>Get the list of test URLs:</p>
+<div class="highlight"><pre><span class="o">&gt;</span> <span class="n">wget</span> <span class="n">http:</span><span class="sr">//</span><span class="n">www</span><span class="o">.</span><span class="n">cs</span><span class="o">.</span><span class="n">virginia</span><span class="o">.</span><span class="n">edu</span><span class="sr">/~wx4ed/cs</span><span class="mi">4414</span><span class="sr">/ps3/</span><span class="n">zhtta</span><span class="o">-</span><span class="n">test</span><span class="o">-</span><span class="n">urls</span><span class="o">.</span><span class="n">txt</span>
+<span class="o">&gt;</span> <span class="nb">tr</span> <span class="s">&quot;\n&quot;</span> <span class="s">&quot;\0&quot;</span> <span class="o">&lt;</span> <span class="n">zhtta</span><span class="o">-</span><span class="n">test</span><span class="o">-</span><span class="n">urls</span><span class="o">.</span><span class="n">txt</span> <span class="o">&gt;</span> <span class="n">zhtta</span><span class="o">-</span><span class="n">test</span><span class="o">-</span><span class="n">urls</span><span class="o">.</span><span class="n">httperf</span>
+</pre></div>
+
+
+<p>Then, use this to test benchmark your server:</p>
+<div class="highlight"><pre><span class="n">httperf</span> <span class="o">--</span><span class="n">server</span> <span class="n">localhost</span> <span class="o">--</span><span class="n">port</span> <span class="mi">4414</span> <span class="o">--</span><span class="n">rate</span> <span class="mi">60</span> <span class="o">--</span><span class="n">num</span><span class="o">-</span><span class="n">conns</span> <span class="mi">60</span> <span class="o">--</span><span class="n">wlog</span><span class="o">=</span><span class="n">y</span><span class="p">,</span><span class="o">./</span><span class="n">zhtta</span><span class="o">-</span><span class="n">test</span><span class="o">-</span><span class="n">urls</span><span class="o">.</span><span class="n">httperf</span>
+</pre></div>
+
+
+<p>You will want to try different benchmarks and parameters, but this
+should be a good starting point to see if you are improving the server's
+performance.  Make sure to consider both the <em>total test duration</em> and the
+<em>average response time</em>.</p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

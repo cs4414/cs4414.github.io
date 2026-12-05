@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>cs4414: Operating Systems / Fall 2013 - file systems</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      	<section id="sidebar">
+          <p>
+	    <a href="//www.virginia.edu"><b>University&nbsp;of&nbsp;Virginia</b></a>
+	    Fall&nbsp;2013<br>
+	    <a href="//www.cs.virginia.edu/evans/">David&nbsp;Evans</a>
+	  </p>
+	  <p>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/spring2014.html"><b>Spring 2014 Course</b></a></h3>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/syllabus.html">Syllabus</a> &middot; <a href="https://piazza.com/virginia/fall2013/cs4414">Forum</a></h3>
+<h3><a href="./pages/course-wrapup.html">Fall 2013 Wrapup</a></h3>
+	  <div class="separator"></div>
+	  <h3>Problem Sets</h3>
+<ul>
+<li>	  <a href="./pages/ps1.html">1:&nbsp;zhttpo&nbsp;web&nbsp;server</a>
+	<li>  <a href="./pages/ps2.html">2:&nbsp;gash&nbsp;shell</a>
+<li>	  <a href="./pages/ps3.html">3:&nbsp;Zhtta&nbsp;web&nbsp;server</a>  
+<li>	  <a href="./pages/project.html">4: Project</a> &middot; <a href="./pages/final-projects.html">Results</a>
+</ul>
+<ul>
+<li> <a href="./pages/challenges.html">Challenges</a>
+</ul>
+
+	  <div class="separator"></div>
+	  <h3><A href="./pages/schedule.html">Classes</a></h3>
+<ul>
+<li> <a href="./class-1-what-is-an-operating-system.html">1: OS</a>
+<li> <a href="./class-2-getting-started-with-rust.html">2: Rust</a>
+<li> <a href="./class-3-zero-to-a-billion-in-486-years.html">3: First Billion</a>
+<li> <a href="./class4.html">4: Processes</a> 
+<li> <a href="./class5.html">5: Shells</a>
+<li> <a href="./class-7-what-the-pointers-in-rust.html">7: Memory Management</a>
+<li> <a href="./class-8-git-yer-pointers-here.html">8: Rust Pointers</a> 
+<li> <a href="./class-9-multi-tasking-map.html">9: Multi-Tasking</a>
+<li> <a href="./class-10-scheduling.html">10: Scheduling</a>
+<li> <a href="./class-11-smarter-scheduling.html">11: Smarter Scheduling</a> 
+<li> <a href="./class-12-synchronization.html">12: Synchronization</a>
+<li> <a href="./class-13-reflections-on-rusting-rust.html">13: Trust</a>
+<li> <a href="./class-14-web-server-scheduling.html">14: Server Scheduling</a> 
+<li> <a href="./class-15-benchmarking.html">15: Benchmarking</a> 
+<li> <a href="./class-16-applefanning.html">16: Access Control</a>
+<li> <a href="./class-17-trick-or-treat-protocols.html">17: Trick-or-Treat</a>
+<li> <a href="./class-18-sim-card-exploitation.html">18: Nohl on SIM Cards</a>
+<li> <a href="./class-19-making-a-process.html">19: Making a Process</a>
+<li> <a href="./class-20-crossing-into-kernel-space.html">20: System Calls</a>
+<li> <a href="./class-21-virtual-memory.html">21: Virtual Memory</a>
+<li> <a href="./class-22-putting-a-fork-in-fork.html">22: Fork in Depth</a>
+<li> <a href="./class-23-authentication-pitfalls.html">23: Zhou on SSO</a>
+<li> <a href="./class-24-storage.html">24: Storage Systems</a>
+<li> <a href="./class-25-tom-pinckney.html">25: Scaling eBay</a>
+<li> <a href="./class-26-invent-the-future.html">26: Invent the Future</a>
+<li> <a href="./class-27-project-presentations.html">27: Project Demos</a>
+</ul>
+	  <div class="separator"></div>
+<ul>
+<li>
+<a href="./pages/using-materials.html">Using These Materials</a>
+</ul>
+
+	</section>
+</section>
+
+<section id="mainbody">
+
+<div class="phighlight">This is the archived Fall 2013 version of the course.  For the most recent version, see <a href="//rust-class.org">//rust-class.org</a>.</div>
+
+
+                
+        <div class="article">
+                <h1><a href="/0/class-24-storage.html">Class 24: Storage</a></h1>
+                <div class="well small"><footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-11-21T00:00:00">
+    Thu 21 November 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/file-systems.html">file systems</a>
+	<a href="/0/tag/storage-systems.html">storage systems</a>
+</footer><!-- /.post-info --></div>
+                 
+                   <div class="content"><p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/28503626" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<br>
+(Sorry, lost the ink from today's class.  I hope the slides are clear without it.)
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p>
+
+Project Design and Progress reviews this week.  Schedule is tight -
+please be ready to start on time, and prepare questions you have.
+
+</p>
+
+<div class="endaction"></div>
+
+<h1>Storage Systems</h1>
+<h2>Delay Lines</h2>
+<blockquote>
+<p><em>I do not imagine that many of the Turing lecturers who will follow me
+will be people who were acquainted with Alan Turing... Although a
+mathematician, Turing took quite an interest in the engineering side of
+computer design… Turing’s contribution to this discussion was to
+advocate the use of gin, which he said contained alcohol and water in
+just the right proportions...</em> 
+Sir Maurice Wilkes (1913-2010), <a href="/0/static/classes/class24/a1967-wilkes.pdf"><em>Computers Then and Now</em></a> (1967 Turing
+Award Lecture)</p>
+</blockquote>
+<p>Why does it matter what you put in the delay line?
+<div class="gap"></p>
+</div>
+
+<p>Kingston KVR16N11/4 4GB 2Rx8 512M x 64-Bit PC3-12800 <a href="//www.newegg.com/Product/Product.aspx?Item=N82E16820239263">newegg</a>
+<a href="//www.kingston.com/datasheets/KVR16N11_4.pdf">Datasheet</a></p>
+<p>J. Alex Halderman, Seth D. Schoen, Nadia Heninger, William Clarkson, William Paul, Joseph A. Calandrino (UVa BSCS 2004), Ariel J. Feldman, Jacob Appelbaum, and Edward W. Felten.  <a href="https://citp.princeton.edu/research/memory/"><em>Lest We Remember: Cold Boot Attacks on Encryption Keys</em></a>.  USENIX Security 2008.</p>
+<h1>Unix File System</h1>
+<p>An <strong>inode</strong> represents a file.  It includes:</p>
+<ul>
+<li>size (in bytes)</li>
+<li>user ID, group ID, permissions</li>
+<li>link count</li>
+<li>diskmap</li>
+</ul>
+<p>and many other properties (see <a href="https://github.com/torvalds/linux/blob/master/include/linux/fs.h">fs.h</a>).</p>
+<p><code>stat</code> (Unix command) provides information about an inode.  </p>
+<div class="highlight"><pre><span class="o">&gt;</span> <span class="nb">stat</span> <span class="o">-</span><span class="n">x</span> <span class="n">class24</span><span class="o">.</span><span class="n">pptx</span>
+  <span class="n">File:</span> <span class="s">&quot;class24.pptx&quot;</span>
+  <span class="n">Size:</span> <span class="mi">5855495</span>      <span class="n">FileType:</span> <span class="n">Regular</span> <span class="n">File</span>
+  <span class="n">Mode:</span> <span class="p">(</span><span class="mo">0644</span><span class="sr">/-rw-r--r--)         Uid: (  501/</span>    <span class="n">dave</span><span class="p">)</span>  <span class="n">Gid:</span> <span class="p">(</span>   <span class="mi">20</span><span class="o">/</span>   <span class="n">staff</span><span class="p">)</span>
+<span class="n">Device:</span> <span class="mi">1</span><span class="p">,</span><span class="mi">2</span>   <span class="n">Inode:</span> <span class="mi">6706357</span>    <span class="n">Links:</span> <span class="mi">1</span>
+<span class="n">Access:</span> <span class="n">Wed</span> <span class="n">Nov</span> <span class="mi">20</span> <span class="mi">15</span><span class="p">:</span><span class="mo">00</span><span class="p">:</span><span class="mi">41</span> <span class="mi">2013</span>
+<span class="n">Modify:</span> <span class="n">Wed</span> <span class="n">Nov</span> <span class="mi">20</span> <span class="mi">14</span><span class="p">:</span><span class="mi">23</span><span class="p">:</span><span class="mi">13</span> <span class="mi">2013</span>
+<span class="n">Change:</span> <span class="n">Wed</span> <span class="n">Nov</span> <span class="mi">20</span> <span class="mi">14</span><span class="p">:</span><span class="mi">23</span><span class="p">:</span><span class="mi">13</span> <span class="mi">2013</span>
+</pre></div>
+
+
+<p>Why doesn't the inode include the filename?
+<div class="gap">
+</div></p>
+<p>What commands would make the value of Links become 2?  Can it ever be 0?
+<div class="gap">
+</div></p>
+<h3>Unix System 5 File System</h3>
+<p>Diskmap is 13 entries: 0-9 are direct pointers to disk blocks (each disk
+block is 1K bytes); 10 is a pointer to an indirect block (each entry
+points to a block); 11 is a pointer to a double indirect block (each
+entry points to an indirect block); 12 is a pointer to a triple indirect
+block (each entry points to a double indirect block).</p>
+<p>What is the largest file that can be store using this system?
+<div class="gap"></p>
+</div>
+
+<p>How would you test if your file system uses a similar structure?
+<div class="gap"></p>
+</div>
+
+<p><code>df -i</code> gives information about the device inodes:</p>
+<div class="highlight"><pre><span class="o">&gt;</span> <span class="n">df</span> <span class="o">-</span><span class="n">i</span>
+<span class="n">Filesystem</span>    <span class="mi">512</span><span class="o">-</span><span class="n">blocks</span>      <span class="n">Used</span> <span class="n">Available</span> <span class="n">Capacity</span>  <span class="n">iused</span>    <span class="n">ifree</span> <span class="nv">%iused</span>  <span class="n">Mounted</span> <span class="n">on</span>
+<span class="sr">/dev/</span><span class="n">disk0s2</span>   <span class="mi">975425848</span> <span class="mi">503107888</span> <span class="mi">471805960</span>    <span class="mi">52</span><span class="nv">%</span> <span class="nv">62952484</span> <span class="mi">58975745</span>   <span class="mi">52</span><span class="nv">%</span>   <span class="err">/</span>
+<span class="nv">devfs</span>                <span class="mi">369</span>       <span class="mi">369</span>         <span class="mi">0</span>   <span class="mi">100</span><span class="nv">%</span>      <span class="nv">641</span>        <span class="mi">0</span>  <span class="mi">100</span><span class="nv">%</span>   <span class="err">/</span><span class="nv">dev</span>
+<span class="nb">map</span> <span class="o">-</span><span class="n">hosts</span>             <span class="mi">0</span>         <span class="mi">0</span>         <span class="mi">0</span>   <span class="mi">100</span><span class="nv">%</span>        <span class="nv">0</span>        <span class="mi">0</span>  <span class="mi">100</span><span class="nv">%</span>   <span class="err">/</span><span class="nv">net</span>
+<span class="nb">map</span> <span class="n">auto_home</span>          <span class="mi">0</span>         <span class="mi">0</span>         <span class="mi">0</span>   <span class="mi">100</span><span class="nv">%</span>        <span class="nv">0</span>        <span class="mi">0</span>  <span class="mi">100</span><span class="nv">%</span>   <span class="err">/</span><span class="nv">home</span>
+</pre></div>
+
+
+<p>Could I run out of inodes before I run out of storage space?
+<div class="gap"></p>
+</div>
+
+<p>To explore your drive's inodes: <code>tree --inodes</code></p>
+<h1>Improving Reliability</h1>
+<p><a href="//open-zfs.org/">OpenZFS</a> 
+<a href="https://code.google.com/p/maczfs/">maczfs</a></p>
+<blockquote>
+<p><em>It's for people who have Mac OS, who have any data, and who really like their data. Whether on a single-drive laptop or on a massive server, it'll store your petabytes with ragingly redundant RAID reliability, and it'll keep the bit-rotted bleeps and bloops out of your iTunes library.</em></p>
+</blockquote>
+<h2>Merkle Trees</h2>
+<p>When one block changes, how many hashes need to be updated?
+<div class="gap"></p>
+</div>
+
+<h2>RAID</h2>
+<p>David Patterson, Garth Gibson, and Randy Katz. <a href="/0/static/classes/class24/Patterson88.pdf"><em>A Case of Redundant Arrays of Inexpensive Disks (RAID)</em></a> (SIGMOD 1988)</p>
+<h1>Modern Storage Systems</h1>
+<p>How should file systems be re-designed to account for SSDs and networked storage?
+<div class="gap"></p>
+</div></div>
+                                        </div>
+        <hr />
+        
+                                <section id="content" class="body">
+                <h1>Pages</h1>
+
+                                        <li><a href="/0/pages/challenges.html">Challenges</a></li>
+                                        <li><a href="/0/pages/course-wrapup.html">Course Wrapup</a></li>
+                                        <li><a href="/0/pages/final-projects.html">Final Projects</a></li>
+                                        <li><a href="/0/pages/final-survey.html">Final Survey</a></li>
+                                        <li><a href="/0/pages/github.html">Getting Started with Github</a></li>
+                                        <li><a href="/0/pages/irc.html">IRC</a></li>
+                                        <li><a href="/0/pages/problem-set-3-zhtta-server-benchmarking.html">Problem Set 3 - Zhtta Server - Benchmarking</a></li>
+                                        <li><a href="/0/pages/project.html">Project</a></li>
+                                        <li><a href="/0/pages/project-ideas.html">Project Ideas</a></li>
+                                        <li><a href="/0/pages/ps1.html">Problem Set 1 - zhttpto Web Server</a></li>
+                                        <li><a href="/0/pages/ps1-comments-comments.html">Comments on PS1 Comments</a></li>
+                                        <li><a href="/0/pages/ps1-reference.html">Problem Set 1 Reference Solution</a></li>
+                                        <li><a href="/0/pages/ps2.html">Problem Set 2 - The Good Auld Shell</a></li>
+                                        <li><a href="/0/pages/ps3.html">Problem Set 3 - Zhtta Server</a></li>
+                                        <li><a href="/0/pages/removed.html">Page Removed</a></li>
+                                        <li><a href="/0/pages/schedule.html">Schedule</a></li>
+                                        <li><a href="/0/pages/spring2014.html">Enrolling for Spring 2014</a></li>
+                                        <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                        <li><a href="/0/pages/using-materials.html">Using Materials</a></li>
+                                        <li><a href="/0/pages/using-rust-for-an-undergraduate-os-course.html">Using Rust for an Undergraduate OS Course</a></li>
+                                        <li><a href="/0/pages/virtualbox.html">VirtualBox</a></li>
+                                        <li><a href="/0/pages/working-on-github-in-cs4414.html">Working on Github in cs4414</a></li>
+                                </section>
+              <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 2: Getting Started with Rust
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This is the archived Fall 2013 version of the course.<br>For the most recent version,
+  see <a href="/class-2-getting-started-with-rust.html">/class-2-getting-started-with-rust.html</a>.</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 2: Getting Started with Rust">
+                                        Class 2: Getting Started with Rust
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-09-02T00:00:00">
+    Mon 02 September 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/operating-system.html">operating system</a>
+	<a href="/0/tag/rust.html">rust</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/26142210"
+width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+<p><strong><a href="/0/static/classes/class2/class2.pdf">PDF version of notes for printing</a></strong>
+</center></p>
+<h1>Action Items</h1>
+<div class="todo">
+<ul>
+
+<li> If you think you are in the class but did not already submit a <a
+href="https://docs.google.com/forms/d/1j_G0FEK6Sp7FlEMbQmwA22Tcfm3YRmWcX8h9sjIasdI/viewform">cs4414
+student survey</a>, you need to meet with me this week.  I will assume
+only students who submitted the survey are actually in the class, and
+only those students will be assigned teammates for Problem Set 2.
+
+<li> You should have at least completed the Exercises for <a
+href="//www.cs.virginia.edu/~evans/cs4414-fall2013/pages/ps1.html">Problem
+Set 1</a> before Thursday's class.  Problem Set 1 is due on Tuesday,
+September 10.
+</ul>
+</div>
+
+<h2>Programming Languages</h2>
+<p>Why are there so many programming languages?</p>
+<div class="gap">
+
+</div>
+
+<ul>
+<li>
+<p>Languages change the way we <strong>think</strong>.</p>
+</li>
+<li>
+<p>Languages provide <strong>abstractions</strong> for machine resources.  The
+  abstractions they provide are engineering tradeoffs between:</p>
+<ul>
+<li><em>expressiveness</em> and <em>"truthiness"</em></li>
+<li><em>freedom</em> and <em>safety</em></li>
+<li><em>flexibility</em> and <em>simplicity</em></li>
+<li><em>efficiency</em> and <em>ease-of-use</em> </li>
+</ul>
+</li>
+</ul>
+<p>Which of these should we prefer for a programming language for systems programming?</p>
+<div class="gap">
+
+</div>
+
+<p>What's the difference between a language and an operating system?</p>
+<div class="gap">
+
+</div>
+
+<h2>Rust</h2>
+<p><a href="//www.rust-lang.org">Rust</a> is a systems programming language
+developed by <a href="//www.mozilla.org/en-US/research/">Mozilla Research</a>.
+It is a new and immature language: the release we are using is Version
+0.7 (released in July 2013).  </p>
+<p>Rust is designed with a particular focus on providing <em>safety</em> and
+<em>efficiency</em>.  This means it provides programmers with a lot of control
+over how memory is managed, but without the opportunity to shoot
+yourself in the foot so readily provided by C/C++.  Much of the design
+is driven by the needs of <a href="https://github.com/mozilla/servo">Servo</a>, an
+experimental, highly-parallelizable web browser engine.</p>
+<p>Today, we will introduce some of the basics you'll need to get started
+programming in Rust (and for completing PS1).  In later classes, we'll
+look more deeply as some of the most interesting aspects of how types,
+memory management, and concurrency work in Rust.</p>
+<h2>First Rust Program</h2>
+<p>Let's get started with a simple Rust program:</p>
+<div class="highlight"><pre><span class="n">fn</span> <span class="n">max</span><span class="p">(</span><span class="n">a:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span> <span class="p">{</span>
+        <span class="n">a</span>
+    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+        <span class="n">b</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Max: %?&quot;</span><span class="p">,</span> <span class="n">max</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)));</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<p>If you are familiar with C (or at least C++) and Java, most of this
+should look fairly familiar, but some things a bit unusual.</p>
+<h2>Statements and Expressions</h2>
+<p>Hypothesized Rust grammar (the Rust manual has a grammar, but "looking
+for consistency in the manual's grammar is bad: it's entirely wrong in
+many places"):</p>
+<blockquote>
+<p><em>IfExpression</em> ::= <strong>if</strong> <em>Expression</em> <em>Block</em> [ <strong>else</strong> <em>Block</em> ]</p>
+<p><em>Block</em> ::= <strong>{</strong> [ <em>Statement</em>* <em>Expr</em>] <strong>}</strong></p>
+<p><em>Expression</em> ::= <em>Block</em></p>
+</blockquote>
+<p>How is the meaning of <code>;</code> different in Rust and Java?</p>
+<div class="gap">
+
+</div>
+
+<h2>Higher-Order Functions</h2>
+<p>We can make new functions directly:</p>
+<blockquote>
+<p><em>LambdaExpression</em> ::= <strong>|</strong> <em>Parameters</em> <strong>|</strong> <em>Block</em></p>
+</blockquote>
+<p>Define a function, <code>make_adder(int) -&gt; ~fn(int) -&gt; int</code>, that takes an
+integer as input and returns a function that takes and int and returns
+the sum of the original and input int.</p>
+<div class="gap">
+
+</div>
+
+<div class="highlight"><pre><span class="n">fn</span> <span class="n">ntimes</span><span class="p">(</span><span class="n">f:</span> <span class="n">extern</span> <span class="n">fn</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">times</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="o">~</span><span class="n">fn</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="p">{</span>
+
+
+
+<span class="p">}</span>
+
+
+<span class="n">fn</span> <span class="n">double</span><span class="p">(</span><span class="n">a:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="p">{</span>
+    <span class="n">a</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="n">let</span> <span class="n">quadruple</span> <span class="o">=</span> <span class="n">ntimes</span><span class="p">(</span><span class="n">double</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+    <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;quad: %?&quot;</span><span class="p">,</span> <span class="n">quadruple</span><span class="p">(</span><span class="mi">2</span><span class="p">)));</span> <span class="sr">//</span> <span class="mi">8</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<h2>Reading a File</h2>
+<p>We will use the
+<a href="//static.rust-lang.org/doc/0.7/std/io.html#function-file_reader"><code>std:io::file_reader</code></a>
+function to read a file (as you'll note if you follow the link, the
+current Rust documentation is very sparse and incomplete!):</p>
+<div class="highlight"><pre>    <span class="n">fn</span> <span class="n">file_reader</span><span class="p">(</span><span class="n">path:</span> <span class="o">&amp;</span><span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Result</span><span class="o">&lt;</span><span class="nv">@Reader</span><span class="p">,</span> <span class="o">~</span><span class="n">str</span><span class="o">&gt;</span>
+</pre></div>
+
+
+<p>This function takes as
+<a href="//static.rust-lang.org/doc/0.7/std/path.html"><code>Path</code></a> as input and
+returns as <code>Result&lt;@Reader, ~str&gt;</code>.  </p>
+<p><a href="//static.rust-lang.org/doc/0.7/std/result.html#enum-result">Result</a>
+is an <a href="//static.rust-lang.org/doc/0.7/rust.html#enumerated-types">enumerated
+type</a>
+with two type parameters.  Its value is either:</p>
+<ul>
+<li><code>Ok(T)</code> - A successful value of type <code>T</code></li>
+<li><code>Err(U)</code> - An error of type <code>U</code></li>
+</ul>
+<p>Result types provide a way of dealing with errors without all the
+uncertainty and complexity of exceptions.  So, in this case,
+<code>Result&lt;@Reader, ~str&gt;</code> is either a <code>@Reader</code>, corresponding to
+successfully opening the file, or an <code>~str</code>, corresponding to an error
+message when the file cannot be opened.  (The <code>@</code> and <code>~</code> indicate
+different types of pointers; we'll get to that later.)</p>
+<p>Why are (Java-style) exceptions a bad thing in a language focused on
+safety?</p>
+<div class="gap">
+
+</div>
+
+<p>We can use <a href="//static.rust-lang.org/doc/tutorial.html#control-structures">pattern
+matching</a>
+to control execution based on the type of the <code>Enum</code>:</p>
+<div class="highlight"><pre><span class="n">fn</span> <span class="n">load_file</span><span class="p">(</span><span class="n">pathname</span> <span class="p">:</span> <span class="o">~</span><span class="n">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="o">~</span><span class="p">[</span><span class="o">~</span><span class="n">str</span><span class="p">]</span> <span class="p">{</span>
+    <span class="n">let</span> <span class="n">filereader</span> <span class="p">:</span> <span class="n">Result</span><span class="o">&lt;</span><span class="nv">@Reader</span><span class="p">,</span> <span class="o">~</span><span class="n">str</span><span class="o">&gt;</span> <span class="o">=</span> <span class="nn">io::</span><span class="n">file_reader</span><span class="p">(</span><span class="o">~</span><span class="nn">path::</span><span class="n">Path</span><span class="p">(</span><span class="n">pathname</span><span class="p">));</span>
+    <span class="n">match</span> <span class="n">filereader</span> <span class="p">{</span>
+        <span class="n">Ok</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">reader</span><span class="o">.</span><span class="n">read_lines</span><span class="p">(),</span>
+        <span class="n">Err</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">fail</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Cannot open file: &quot;</span> <span class="o">+</span> <span class="n">msg</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<p>Note that <code>match</code> is an expression just like <code>if</code>!  There's no need to
+<code>return reader.read_lines()</code>, its the value of the expression that is
+the body of <code>load_file</code>.  (Also, note that this isn't a smart way to do
+this for large files, since it requires storing the whole file in
+memory.)  </p>
+<p>Match expressions must be <em>complete</em>:</p>
+<div class="highlight"><pre> <span class="n">match</span> <span class="n">filereader</span> <span class="p">{</span>
+        <span class="n">Ok</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="n">reader</span><span class="o">.</span><span class="n">read_lines</span><span class="p">(),</span>
+ <span class="p">}</span>
+</pre></div>
+
+
+<p>produces a compile-time error.</p>
+<p>Match predicates can be arbitrary expressions:</p>
+<div class="highlight"><pre><span class="n">fn</span> <span class="n">collatz</span><span class="p">(</span><span class="n">n</span> <span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="p">{</span>
+    <span class="n">let</span> <span class="n">mut</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="n">let</span> <span class="n">mut</span> <span class="n">current</span> <span class="o">=</span> <span class="n">n</span><span class="p">;</span>
+
+    <span class="k">while</span> <span class="n">current</span> <span class="o">!=</span> <span class="mi">1</span> <span class="p">{</span>
+        <span class="n">current</span> <span class="o">=</span> 
+            <span class="n">match</span> <span class="n">current</span> <span class="p">{</span>
+               <span class="n">current</span> <span class="k">if</span> <span class="n">current</span> <span class="nv">%</span> <span class="nv">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="o">=&gt;</span> <span class="n">current</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+               <span class="n">_</span> <span class="o">=&gt;</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">current</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="p">};</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="p">}</span>
+    <span class="n">count</span>
+<span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="nn">std::int::</span><span class="n">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span> <span class="o">|</span><span class="n">i</span><span class="o">|</span> <span class="p">{</span>
+        <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;hailstone %d = %d&quot;</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">collatz</span><span class="p">(</span><span class="n">i</span><span class="p">)));</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<h2>Ways to Get Help</h2>
+<ol>
+<li>
+<p>Search engines are your friend: <a href="https://www.google.com/#q=reading+files+in+rust">reading files in rust</a>
+     Hints: unfortunately "rust" is a common word, and not (yet) a
+     widely used language.  If you know a specific function, easy to
+     search on that (but harder if you don't know).</p>
+</li>
+<li>
+<p><a href="//stackoverflow.com/questions/tagged/rust">Stackoverflow</a> can
+be great...but not much Rust discussion yet.</p>
+</li>
+<li>
+<p><strong>Experiment!</strong> The compiler is very helpful, and mostly provides
+good error and warning messages.  Use <code>fmt!("%?", x)</code> to print out
+(almost) anything.</p>
+</li>
+<li>
+<p>Ask for help:      <br />
+        * <a href="https://piazza.com/virginia/fall2013/cs4414">Piazza course forum</a>
+        * <a href="/0/pages/irc.html">IRC</a> - most of the Rust developers hang out there and are quick to answer questions</p>
+</li>
+</ol>
+<p>If you figure something useful out that is not well documented,
+<strong>document it</strong>!  Help out the class, the Rust community, and gain fame
+and fortune for yourself by creating good documentation and posting it
+in useful ways (<a href="https://piazza.com/virginia/fall2013/cs4414">course Piazza forum</a>, your blog,
+<a href="//www.reddit.com/r/rust/">reddit</a>, etc.).</p>
+<h2>zhttpto.rs</h2>
+<div class="highlight"><pre><span class="n">extern</span> <span class="n">mod</span> <span class="n">extra</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nn">extra::</span><span class="p">{</span><span class="n">uv</span><span class="p">,</span> <span class="n">net_ip</span><span class="p">,</span> <span class="n">net_tcp</span><span class="p">};</span>
+<span class="k">use</span> <span class="nn">std::</span><span class="n">str</span><span class="p">;</span>
+
+<span class="n">static</span> <span class="n">BACKLOG:</span> <span class="n">uint</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+<span class="n">static</span> <span class="n">PORT:</span>    <span class="n">uint</span> <span class="o">=</span> <span class="mi">4414</span><span class="p">;</span>
+<span class="n">static</span> <span class="n">IPV4_LOOPBACK:</span> <span class="o">&amp;</span><span class="err">&#39;</span><span class="n">static</span> <span class="n">str</span> <span class="o">=</span> <span class="s">&quot;127.0.0.1&quot;</span><span class="p">;</span>
+
+<span class="n">fn</span> <span class="n">new_connection_callback</span><span class="p">(</span><span class="n">new_conn</span> <span class="p">:</span><span class="nn">net_tcp::</span><span class="n">TcpNewConnection</span><span class="p">,</span> 
+                           <span class="n">_killch:</span> <span class="nn">std::comm::</span><span class="n">SharedChan</span><span class="sr">&lt;Option&lt;extra::net_tcp::TcpErrData&gt;</span><span class="o">&gt;</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">do</span> <span class="n">spawn</span> <span class="p">{</span>
+        <span class="n">let</span> <span class="n">accept_result</span> <span class="o">=</span> <span class="nn">extra::net_tcp::</span><span class="n">accept</span><span class="p">(</span><span class="n">new_conn</span><span class="p">);</span>
+        <span class="n">match</span> <span class="n">accept_result</span> <span class="p">{</span>
+            <span class="n">Err</span><span class="p">(</span><span class="n">err</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+               <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Connection error: %?&quot;</span><span class="p">,</span> <span class="n">err</span><span class="p">));</span>
+            <span class="p">},</span>  
+            <span class="n">Ok</span><span class="p">(</span><span class="n">sock</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+                <span class="n">let</span> <span class="n">peer_addr:</span> <span class="o">~</span><span class="n">str</span> <span class="o">=</span> <span class="nn">net_ip::</span><span class="n">format_addr</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sock</span><span class="o">.</span><span class="n">get_peer_addr</span><span class="p">());</span>
+                <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Received connection from: %s&quot;</span><span class="p">,</span> <span class="n">peer_addr</span><span class="p">));</span>
+
+                <span class="n">let</span> <span class="n">read_result</span> <span class="o">=</span> <span class="nn">net_tcp::</span><span class="n">read</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sock</span><span class="p">,</span> <span class="mi">0</span><span class="n">u</span><span class="p">);</span>
+                <span class="n">match</span> <span class="n">read_result</span> <span class="p">{</span>
+                    <span class="n">Err</span><span class="p">(</span><span class="n">err</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+                        <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Receive error: %?&quot;</span><span class="p">,</span> <span class="n">err</span><span class="p">));</span>
+                    <span class="p">},</span>
+                    <span class="n">Ok</span><span class="p">(</span><span class="n">bytes</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+                        <span class="n">let</span> <span class="n">request_str</span> <span class="o">=</span> <span class="nn">str::</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">bytes</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">bytes</span><span class="o">.</span><span class="n">len</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">));</span>
+                        <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Request received:\n%s&quot;</span><span class="p">,</span> <span class="n">request_str</span><span class="p">));</span>
+                        <span class="n">let</span> <span class="n">response:</span> <span class="o">~</span><span class="n">str</span> <span class="o">=</span> <span class="o">~</span><span class="s">&quot;HTTP/1.1 ...&quot;</span><span class="p">;</span> <span class="sr">//</span> <span class="n">full</span> <span class="n">response</span> <span class="n">removed</span>
+                        <span class="nn">net_tcp::</span><span class="n">write</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sock</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">as_bytes_with_null_consume</span><span class="p">());</span>
+                    <span class="p">},</span>
+                <span class="p">};</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nn">net_tcp::</span><span class="n">listen</span><span class="p">(</span><span class="nn">net_ip::v4::</span><span class="n">parse_addr</span><span class="p">(</span><span class="n">IPV4_LOOPBACK</span><span class="p">),</span> <span class="n">PORT</span><span class="p">,</span> <span class="n">BACKLOG</span><span class="p">,</span>
+                    <span class="o">&amp;</span><span class="nn">uv::global_loop::</span><span class="n">get</span><span class="p">(),</span>
+                    <span class="o">|</span><span class="n">_chan</span><span class="o">|</span> <span class="p">{</span> <span class="n">println</span><span class="p">(</span><span class="n">fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Listening on tcp port %u ...&quot;</span><span class="p">,</span> <span class="n">PORT</span><span class="p">));</span> <span class="p">},</span>
+                    <span class="n">new_connection_callback</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<h2>Links</h2>
+<p><a href="//www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare">Tony Hoare's talk, <em>Null References: The Billion Dollar
+Mistake</em></a></p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

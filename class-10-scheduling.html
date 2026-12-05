@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 10: Scheduling
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/index.html">cs4414: Operating Systems </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/pages/forum.html"><b>Forum</b></a></li>
+                                <li><a href="/">&middot</a></li>
+                                <li><a href="/pages/ps0.html">PS0</a></li>
+                                <li><a href="/pages/ps1.html">PS1</a></li>
+                                <li><a href="/pages/ps2.html">PS2</a></li>
+                                <li><a href="/pages/ps3.html"><b>PS3</b></a></li>
+                                <li><a href="/">&middot</a></li>
+                                <li><a href="/pages/videos.html"><b>Videos</b></a></li>
+                                <li><a href="https://www.google.com/calendar/embed?src=7ibtm6lnt88vl00h7a0e8n0bc4%40group.calendar.google.com&ctz=America/New_York"><b>Calendar</b></a></li>
+                                <li><a href="//aml3.github.io/RustTutorial/">Tutorial</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 10: Scheduling">
+                                        Class 10: Scheduling
+                                </a>
+                                                        </h1>
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted: </span>
+<abbr class="published" title="2014-02-25T00:00:00">
+    Tue 25 February 2014
+</abbr>
+<!-- <span class="quietlabel">by</span>
+<a href="/author/david-evans.html">David Evans</a>
+-->
+<!--
+<span class="label">Category</span>
+<a href="/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+<!--
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/tag/operating-systems.html">operating systems</a>
+	<a href="/tag/apple-fail.html">Apple fail</a>
+	<a href="/tag/scheduling.html">scheduling</a>
+	<a href="/tag/round-robin.html">round-robin</a>
+	<a href="/tag/priority-inversion.html">priority inversion</a>
+-->
+</footer><!-- /.post-info -->                </div>
+                <div class="todo">
+
+<p><strong><a href="/pages/ps3.html">Problem Set 3</a></strong> is due on
+  Monday, 3 March.  You should have definitely at least finished Problem
+  4 by today.
+   </div></p>
+<h1>goto fail</h1>
+<p>Apple's SSL implementation (extracted from <a href="//opensource.apple.com/source/Security/Security-55471/libsecurity_ssl/lib/sslKeyExchange.c?txt">sslKeyExchange.c</a>): (original indentation and whitespace preserved for lack-of-clarity)</p>
+<div class="highlight"><pre><span class="n">static</span> <span class="n">OSStatus</span>
+<span class="n">SSLVerifySignedServerKeyExchange</span><span class="p">(</span><span class="n">SSLContext</span> <span class="o">*</span><span class="n">ctx</span><span class="p">,</span> <span class="n">bool</span> <span class="n">isRsa</span><span class="p">,</span> <span class="n">SSLBuffer</span> <span class="n">signedParams</span><span class="p">,</span>
+                                 <span class="n">uint8_t</span> <span class="o">*</span><span class="n">signature</span><span class="p">,</span> <span class="n">UInt16</span> <span class="n">signatureLen</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">OSStatus</span>        <span class="n">err</span><span class="p">;</span>
+    <span class="n">SSLBuffer</span>       <span class="n">hashOut</span><span class="p">,</span> <span class="n">hashCtx</span><span class="p">,</span> <span class="n">clientRandom</span><span class="p">,</span> <span class="n">serverRandom</span><span class="p">;</span>
+    <span class="n">uint8_t</span>         <span class="n">hashes</span><span class="p">[</span><span class="n">SSL_SHA1_DIGEST_LEN</span> <span class="o">+</span> <span class="n">SSL_MD5_DIGEST_LEN</span><span class="p">];</span>
+    <span class="n">SSLBuffer</span>       <span class="n">signedHashes</span><span class="p">;</span>
+    <span class="n">uint8_t</span>         <span class="o">*</span><span class="n">dataToSign</span><span class="p">;</span>
+    <span class="n">size_t</span>          <span class="n">dataToSignLen</span><span class="p">;</span>
+
+    <span class="n">signedHashes</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="n">hashCtx</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="n">clientRandom</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">-&gt;</span><span class="n">clientRandom</span><span class="p">;</span>
+    <span class="n">clientRandom</span><span class="o">.</span><span class="nb">length</span> <span class="o">=</span> <span class="n">SSL_CLIENT_SRVR_RAND_SIZE</span><span class="p">;</span>
+    <span class="n">serverRandom</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">-&gt;</span><span class="n">serverRandom</span><span class="p">;</span>
+    <span class="n">serverRandom</span><span class="o">.</span><span class="nb">length</span> <span class="o">=</span> <span class="n">SSL_CLIENT_SRVR_RAND_SIZE</span><span class="p">;</span>
+
+    <span class="o">...</span>
+    <span class="n">hashOut</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">hashes</span> <span class="o">+</span> <span class="n">SSL_MD5_DIGEST_LEN</span><span class="p">;</span>
+    <span class="n">hashOut</span><span class="o">.</span><span class="nb">length</span> <span class="o">=</span> <span class="n">SSL_SHA1_DIGEST_LEN</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">err</span> <span class="o">=</span> <span class="n">SSLFreeBuffer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hashCtx</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+
+    <span class="k">if</span> <span class="p">((</span><span class="n">err</span> <span class="o">=</span> <span class="n">ReadyHash</span><span class="p">(</span><span class="o">&amp;</span><span class="n">SSLHashSHA1</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">hashCtx</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">err</span> <span class="o">=</span> <span class="n">SSLHashSHA1</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hashCtx</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">clientRandom</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">err</span> <span class="o">=</span> <span class="n">SSLHashSHA1</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hashCtx</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">serverRandom</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">err</span> <span class="o">=</span> <span class="n">SSLHashSHA1</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hashCtx</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">signedParams</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">((</span><span class="n">err</span> <span class="o">=</span> <span class="n">SSLHashSHA1</span><span class="o">.</span><span class="n">final</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hashCtx</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">hashOut</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+
+    <span class="n">err</span> <span class="o">=</span> <span class="n">sslRawVerify</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span>
+                       <span class="n">ctx</span><span class="o">-&gt;</span><span class="n">peerPubKey</span><span class="p">,</span>
+                       <span class="n">dataToSign</span><span class="p">,</span>              <span class="sr">/* plaintext */</span>
+                       <span class="n">dataToSignLen</span><span class="p">,</span>           <span class="sr">/* plaintext length */</span>
+                       <span class="n">signature</span><span class="p">,</span>
+                       <span class="n">signatureLen</span><span class="p">);</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">err</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">sslErrorLog</span><span class="p">(</span><span class="s">&quot;SSLDecodeSignedServerKeyExchange: sslRawVerify &quot;</span>
+                    <span class="s">&quot;returned %d\n&quot;</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="n">err</span><span class="p">);</span>
+        <span class="nb">goto</span> <span class="n">fail</span><span class="p">;</span>
+    <span class="p">}</span>
+
+<span class="n">fail:</span>
+    <span class="n">SSLFreeBuffer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">signedHashes</span><span class="p">);</span>
+    <span class="n">SSLFreeBuffer</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hashCtx</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">err</span><span class="p">;</span>
+
+<span class="p">}</span>
+</pre></div>
+
+
+<p><a href="https://www.imperialviolet.org:1266/">Test your SSL implementation</a> 
+<a href="//support.apple.com/kb/HT6147">Apple's Security Post</a> 
+<a href="https://www.imperialviolet.org/2014/02/22/applebug.html">Apple's SSL/TLS Bug</a> (Adam Langley) </p>
+<p>What are differences between Rust and C that make this time of fail much less likely?
+<div class="gap"></p>
+</div>
+
+<p>What software development practices should be followed for any production code to greatly reduce the chances of these types of mistakes not being caught?
+<div class="gap"></p>
+</div>
+
+<h2>Theory Excursion</h2>
+<p>How hard is it to detect unreachable code in theory?
+<div class="gap"></p>
+</div>
+
+<p>What should compilers do when desired decision procedures are
+undecidable?
+<div class="gap"></p>
+</div>
+
+<p>Catch up on your theory with <a href="//www.dori-mic.org">Dori-Mic and the Universal Machine!</a></p>
+<h1>Sharing across Tasks</h1>
+<p><a href="/static/classes/class10/unsafe2.rs">unsafe2.rs</a></p>
+<div class="highlight"><pre><span class="n">static</span> <span class="n">mut</span> <span class="n">count:</span> <span class="n">uint</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> 
+
+<span class="n">fn</span> <span class="n">update_count</span><span class="p">()</span> <span class="p">{</span> <span class="n">unsafe</span> <span class="p">{</span> <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="p">}</span> <span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="n">in</span> <span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="n">u</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">spawn</span><span class="p">(</span><span class="n">proc</span><span class="p">()</span> <span class="p">{</span>
+           <span class="k">for</span> <span class="n">_</span> <span class="n">in</span> <span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="n">u</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span> <span class="p">{</span>
+              <span class="n">update_count</span><span class="p">();</span>
+           <span class="p">}</span>
+        <span class="p">});</span>
+    <span class="p">}</span>
+    <span class="n">println</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Count: {:}&quot;</span><span class="p">,</span> <span class="n">unsafe</span> <span class="p">{</span> <span class="n">count</span> <span class="p">});</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<p>Assembly code produced by <code>rustc -S unsafe2.rs</code>: <a href="/static/classes/class10/unsafe2.s">unsafe2.s</a></p>
+<div class="highlight"><pre>    <span class="o">.</span><span class="n">section</span>    <span class="n">__TEXT</span><span class="p">,</span><span class="n">__text</span><span class="p">,</span><span class="n">regular</span><span class="p">,</span><span class="n">pure_instructions</span>
+    <span class="o">.</span><span class="n">align</span>  <span class="mi">4</span><span class="p">,</span> <span class="mh">0x90</span>
+<span class="n">__ZN12update_count19h86817af0b0797e96al4v0</span><span class="mf">.0</span><span class="n">E:</span>
+    <span class="o">.</span><span class="n">cfi_startproc</span>
+    <span class="n">cmpq</span>    <span class="nv">%gs:816</span><span class="p">,</span> <span class="nv">%rsp</span>
+    <span class="n">ja</span>  <span class="n">LBB0_0</span>
+    <span class="n">movabsq</span> <span class="nv">$16</span><span class="p">,</span> <span class="nv">%r10</span>
+    <span class="n">movabsq</span> <span class="nv">$0</span><span class="p">,</span> <span class="nv">%r11</span>
+    <span class="n">callq</span>   <span class="n">___morestack</span>
+    <span class="n">ret</span>
+<span class="n">LBB0_0:</span>
+    <span class="n">pushq</span>   <span class="nv">%rbp</span>
+<span class="n">Ltmp2:</span>
+    <span class="o">.</span><span class="n">cfi_def_cfa_offset</span> <span class="mi">16</span>
+<span class="n">Ltmp3:</span>
+    <span class="o">.</span><span class="n">cfi_offset</span> <span class="nv">%rbp</span><span class="p">,</span> <span class="o">-</span><span class="mi">16</span>
+    <span class="n">movq</span>    <span class="nv">%rsp</span><span class="p">,</span> <span class="nv">%rbp</span>
+<span class="n">Ltmp4:</span>
+    <span class="o">.</span><span class="n">cfi_def_cfa_register</span> <span class="nv">%rbp</span>
+    <span class="n">pushq</span>   <span class="nv">%rax</span>
+    <span class="n">movq</span>    <span class="n">__ZN5count19hc6afed277fb1b6c3ah4v0</span><span class="mf">.0</span><span class="n">E</span><span class="p">(</span><span class="nv">%rip</span><span class="p">),</span> <span class="nv">%rax</span>
+    <span class="n">addq</span>    <span class="nv">$1</span><span class="p">,</span> <span class="nv">%rax</span>
+    <span class="n">movq</span>    <span class="nv">%rax</span><span class="p">,</span> <span class="n">__ZN5count19hc6afed277fb1b6c3ah4v0</span><span class="mf">.0</span><span class="n">E</span><span class="p">(</span><span class="nv">%rip</span><span class="p">)</span>
+    <span class="n">movq</span>    <span class="nv">%rdi</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">(</span><span class="nv">%rbp</span><span class="p">)</span>
+    <span class="n">addq</span>    <span class="nv">$8</span><span class="p">,</span> <span class="nv">%rsp</span>
+    <span class="n">popq</span>    <span class="nv">%rbp</span>
+    <span class="n">ret</span>
+    <span class="o">.</span><span class="n">cfi_endproc</span>
+<span class="o">...</span>
+</pre></div>
+
+
+<p>Where is the data race?
+<div class="gap"></p>
+</div>
+
+<p><a href="//static.rust-lang.org/doc/0.9/extra/arc/struct.RWArc.html">RWArc</a> - automatically reference-counter storage protected by a reader-writer lock</p>
+<p>Why is it useful to have separate locks for reading and writing?
+<div class="gap"></p>
+</div>
+
+<div class="highlight"><pre><span class="n">extern</span> <span class="n">mod</span> <span class="n">extra</span><span class="p">;</span> 
+<span class="k">use</span> <span class="nn">extra::arc::</span><span class="n">RWArc</span><span class="p">;</span>
+
+<span class="n">fn</span> <span class="n">update_count</span><span class="p">(</span><span class="n">counter:</span> <span class="n">RWArc</span><span class="sr">&lt;int&gt;</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">counter</span><span class="o">.</span><span class="nb">write</span><span class="p">(</span><span class="o">|</span><span class="n">count:</span> <span class="o">&amp;</span><span class="n">mut</span> <span class="nb">int</span><span class="o">|</span> <span class="p">{</span> <span class="o">*</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="p">});</span>
+<span class="p">}</span>
+
+<span class="n">fn</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="n">let</span> <span class="n">counter:</span> <span class="n">RWArc</span><span class="sr">&lt;int&gt;</span> <span class="o">=</span> <span class="nn">RWArc::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+
+    <span class="k">for</span> <span class="n">_</span> <span class="n">in</span> <span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">let</span> <span class="n">ccounter</span> <span class="o">=</span> <span class="n">counter</span><span class="o">.</span><span class="n">clone</span><span class="p">();</span> <span class="sr">//</span> <span class="n">need</span> <span class="n">the</span> <span class="n">clone</span> <span class="o">-</span> <span class="n">this</span> <span class="n">moves</span> <span class="n">counter</span>
+        <span class="n">spawn</span><span class="p">(</span><span class="n">proc</span><span class="p">()</span> <span class="p">{</span>
+           <span class="k">for</span> <span class="n">_</span> <span class="n">in</span> <span class="n">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span> <span class="p">{</span>
+              <span class="n">update_count</span><span class="p">(</span><span class="n">ccounter</span><span class="o">.</span><span class="n">clone</span><span class="p">());</span> <span class="sr">//</span> <span class="n">shouldn</span><span class="err">&#39;</span><span class="n">t</span> <span class="n">be</span> <span class="n">necessary</span><span class="o">!</span><span class="p">?</span>
+           <span class="p">}</span>
+        <span class="p">});</span>
+    <span class="p">}</span>
+
+    <span class="n">counter</span><span class="o">.</span><span class="nb">read</span><span class="p">(</span><span class="o">|</span><span class="n">count</span><span class="o">|</span> <span class="p">{</span>
+       <span class="n">println</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;Count: {:d}&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">count</span><span class="p">);</span>
+    <span class="p">});</span>
+
+<span class="p">}</span>
+</pre></div>
+
+
+<p>Why is the printed count still not 10000?
+<div class="gap"></p>
+</div>
+
+<h1>Scheduling</h1>
+<p>What are the two main decisions the supervisor needs to make on each
+kernel timer interrupt?</p>
+<div class="gap">
+</div>
+
+<p>Max Ehrmann's <a href="//en.wikipedia.org/wiki/Desiderata">"Desiderata"</a>:</p>
+<blockquote>
+<p>Go placidly amid the noise and haste, and remember what peace there
+  may be in silence. As far as possible without surrender be on good
+  terms with all persons. Speak your truth quietly and clearly; and
+  listen to others, even the dull and the ignorant; they too have their
+  story. Avoid loud and aggressive persons, they are vexations to the
+  spirit... Exercise caution in your business affairs; for the world is
+  full of trickery... And whether or not it is clear to you, no doubt the
+  universe is unfolding as it should... whatever your labors and
+  aspirations, in the noisy confusion of life keep peace with your
+  soul. With all its sham, drudgery, and broken dreams, it is still a
+  beautiful world. Be cheerful. Strive to be happy.</p>
+</blockquote>
+<p>Why is there a fundamental tradeoff between <em>maximizing resource
+utilization</em> and <em>fairness</em> in scheduling?</p>
+<div class="gap">
+</div>
+
+<div id="disqus_thread"></div>
+
+<script type="text/javascript">
+        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+        var disqus_shortname = 'rust-class'; // required: replace example with your forum shortname
+    var disqus_url = '/class-10-scheduling';
+
+        /* * * DON'T EDIT BELOW THIS LINE * * */
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+</script>
+
+<noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+<p><a href="//disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a></p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Spring 2014<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

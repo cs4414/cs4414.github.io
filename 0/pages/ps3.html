@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Problem Set 3 - Zhtta Server</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content" class="body">
+      <div class="phighlight">This is from the Fall 2013 version of the course.  For the most recent version,
+      try <a href="/pages/ps3.html">/pages/ps3.html</a>.</div>
+        <h1 class="entry-title">Problem Set 3 - Zhtta Server</h1>
+                <div class="due">
+Due: 11:59pm on Monday, 28 October (extended to 11:59pm on Tuesday, 29
+October following the <a href="/class5.html">course vacation policy</a>.)
+</div>
+
+<h2>Purpose</h2>
+<p>The goals of this assignment are to learn about synchronization,
+scheduling, memory management, and caching by implementing a much more
+useful web server than the zhttpo server from PS1.  We also hope that at
+least one team will produce a server suitable for running
+<a href="rust-class.org">rust-class.org</a> for the rest of the semester (and
+future semesters until another group of students does better!), as well
+as providing us with a way to make the content in the Piazza forum more
+open and useful.</p>
+<h3>Collaboration Policy</h3>
+<p>For this problem set, you are required to work
+  in a team of two or three people (except in cases where you were
+  notified based on your PS2 teamwork that you should work alone for
+  PS3, or where you made your own successful argument that it is better
+  to work alone).</p>
+<p>Your team <strong>may not be the same as your team for PS2</strong>, so you should
+  either (1) find a new partner to work with for PS3, or (2) if you want
+  to work with your PS2 partner again you must find one other person to
+  join your team.  Feel free to use the <a href="https://piazza.com/virginia/fall2013/cs4414">Piazza
+  forum</a> to form your team.</p>
+<p>Your teams should work together in a way that is efficient and
+collaborative, and ensures that both of you understand everything in the
+code you submit.  As part of the grading for this assignment, you will
+do a short demo with one of the course staff, at which all team members
+will be expected to be able to answer questions about how your code
+works.</p>
+<p>Please note that only one of you needs to create the private repository
+for this problem set, the other member should work in the same
+repository as a collaborator.</p>
+<p>In addition to working directly with your teammates, you should feel
+free to discuss the problems, provide coding help, and ask for help with
+any students in the class (or anyone else in the world, for that
+matter), so long as you don't to it in a way that is detrimental to your
+own or anyone else's learning.  You can do this in person, using the
+Piazza forum, using the <code>#cs4414</code> and <code>#rust</code> IRC channels, or any other
+communication medium you find most effective.</p>
+<h1>Getting Started</h1>
+<p>Before continuing with this assignment, <strong>one member of your team</strong> should:</p>
+<ol>
+<li>Set up the private repository named 'cs4414-ps3'.</li>
+<li>Add your teammate(s) and 'cs4414uva' as the collaborators.</li>
+<li>Clone the empty private repository to your working environment. Instead of <em>mygithubname</em> below, use your github username.</li>
+</ol>
+<div class="highlight"><pre>    git clone https://github.com/mygithubname/cs4414-ps3.git
+</pre></div>
+
+
+<ol>
+<li>Get the starting code for ps3.  </li>
+</ol>
+<div class="highlight"><pre>    git remote add course https://github.com/cs4414/ps3.git
+    git pull course master
+    git push --tags origin master
+</pre></div>
+
+
+<p>After finishing these steps, everyone in the team should have access to your own <code>cs4414-ps3</code> 
+repository that contains starting code for ps3.</p>
+<h2>Background</h2>
+<p>Web servers are among the most important and performace-critical
+programs in the world today.  Amazon estimated that each 100ms increase
+in latency <a href="//www.scribd.com/doc/4970486/Make-Data-Useful-by-Greg-Linden-Amazoncom">reduced sales by
+1%</a>
+(this means if you can reduce latency by 100ms for Amazon that is worth
+$500M/year).  Back when she still worked for Google, Marissa Meyer
+talked about how important speed is for user experience and reported
+that <a href="//www.youtube.com/watch?v=WFsQvcdmLxc&amp;feature=channel">increasing the reponse latency by 400ms reduced searches by
+0.7%</a>.
+Failing to design a web service to scale well, can also have <a href="//online.wsj.com/article/SB10001424052702304441404579119740283413018.html">serious
+political
+consequences</a>.</p>
+<p>Modern web servers also provide many features beyond just serving static
+files.  Features supported by Apache, the world's most popular web
+server, include content caching, server-side includes, and mechanisms
+for enforcing security policies.</p>
+<p>For this problem set, your goal is to produce a high-performance web
+server that also supports some interesting features.</p>
+<h2>Moving to Rust 0.8</h2>
+<p>Rust 0.8 was <a href="https://mail.mozilla.org/pipermail/rust-dev/2013-September/005804.html">released on September
+26</a>. 
+Rust 0.8 is less rusty and more rustic than Rust 0.7, with many
+improvements to both the core compiler and standard library.  You should
+follow <a href="https://piazza.com/class/hiuvlqlyk4925d?cid=64">these
+directions</a> to upgrade
+your version of Rust to Version 0.8 for this assignment.</p>
+<p>The 0.8 release is not backwards compatible with Rust 0.7, so most code
+that worked in Rust 0.7 doesn't work in the new version.  This includes
+the zhttpto code we provided for PS1 (as well as the reference
+solution).  We have provided an updated version of zhttpto that works in
+Rust 0.8: <a href="https://github.com/cs4414/Public-Reference-Solution">PS1 Reference
+Solution</a>. You can
+see the changes from the 0.7 version by viewing the <a href="https://github.com/cs4414/CS4414-Public-Reference-Solution/commit/0fe2e9ad165d01038a92656252f230f6f5013644">commit diff
+page</a>.
+As you can see from the diff page, several modules changed their paths,
+and the network-related APIs were completely changed.</p>
+<h2>Putting the <em>Z</em> in <em>zhtta</em>: 10<sup>42</sup> times better than <em>zhttpto</em>!</h2>
+<p>In PS1, we have implemented a simple Web server named zhttpto. Your
+zhttpto server has functionality similar to Sir Tim Berners-Lee's first
+web server, but is far from adequate for today.  With the help of Rust,
+zhttpto did support good concurrency compared to early web servers, but
+there still exists several obvious drawbacks. First, zhttpto used an
+unsafe visitor counter in the code. What's worse, it exposes all of the
+files on your file system to web users. Moreover, it doesn't support any
+flexible scheduling, but just processes requests in the order in which
+they arrive.</p>
+<p>Your <em>Zhtta</em> server may not be 10<sup>42</sup> times better than
+<em>zhttpto</em>, but it should be a huge improvement (and better than apache
+in some ways)!  We have provided starting code in <code>zhtta.rs</code> to help you
+take the first step. </p>
+<h2>Safe Visitor Counter</h2>
+<p>For Problem Set 1, you added a visit counter, but needed to use <code>unsafe</code>
+to do it (you should understand why the visit counter in PS1 was unsafe,
+but we'll leave that for a midterm question).  </p>
+<p>For this problem, your goal is to provide a visit counter with the same
+behavior, but without needing any unsafe code.</p>
+<div class="problem">
+<b>Problem 1.</b> Modify your zhtta server to support a safe visitor
+counter.  (Hint: one way to do this is to use an ARC.)
+</div>
+
+<h2>Smarter Scheduling</h2>
+<p>The provided zhtta code uses a FILO scheduler.  For the next two
+problems, you should modify this scheduler to provide more flexibility
+in how requests are processed.</p>
+<div class="problem">
+
+<b>Problem 2.</b> Modify your scheduler to support a <em>WahooFirst</em>
+scheduling strategy that gives preferential treatment to requests from
+clients in Charlottesville.  
+</div>
+
+<p>You may assume that clients in Charlottesville can be distinguished by
+having an IP address that starts with <tt>128.143.</tt> or
+<tt>137.54.</tt> (if your own IP address starts differently, you should
+add that also).  More ambitious groups will use an IP geolocation
+service like <a href="//freegeoip.net/">//freegeoip.net</a> to provide
+better accuracy, but this is not required.</p>
+<h2>Reducing Median Latency</h2>
+<p><em>Shortest-Remaining-Processing-Time-First</em> (SRPT) is a well-known
+preemtive scheduling algorithm in Web servers. By giving priority to
+short requests or those requests with short remaining time, a web
+server can minimize the average and median response time.</p>
+<div class="problem"> 
+<b>Problem 3.</b> Modify your scheduler to
+implement <em>Shortest-Processing-Time-First</em>.  Your scheduler
+should select the request with the shortest expected processing time
+(you can estimate this according to the size of the file for static
+requests, although will get better results if you do smarter things).
+</div>
+
+<p>Implementing high-level shortest-processing-time first is satisfactory
+for this problem, but more ambitious students will also read Bianca
+Schroeder and Mor Harchol-Balter's paper, <a href="/0/static/pages/ps/ps3/p20-schroeder.pdf"><em>Web servers under overload:
+How scheduling can help</em></a> (ACM Transactions on
+Internet Technology, Feb 2006) to learn more about scheduling web
+requests and attempt to implement some of the strategies describe in the
+paper also.  (Some of the things they do would require making changes at
+the level of the network library code.)</p>
+<h2>Server-Side Gashing</h2>
+<p>Many web servers (including Apache) offer the ability to run shell
+commands embedded in the web page.  For example, using <a href="//httpd.apache.org/docs/current/howto/ssi.html">Apache
+Server-side Includes</a>, you can
+put the following string in an HTML document to display the current date
+and time:</p>
+<div class="highlight"><pre>&lt;!--#exec cmd=&quot;date&quot; --&gt;
+</pre></div>
+
+
+<p>This is done by passing the commands embedded in the page to a shell to execute, and
+then replacing the SSI tag with the result.</p>
+<div class="problem">
+<b>Problem 4.</b> Modify the zhtta code to integrate gash in zhtta, to
+run commands embedded in HTML pages. You may use your own gash, or use
+that in PS2 reference solution.  You should at least support the Apache
+<tt>#exec cmd="<em>gash command</em>"</tt> syntax shown above, where the command is run in the gash shell
+and its output is incorporated into the generated web page.
+</div>
+
+<h2>Benchmarking Web Servers</h2>
+<p>An important measure of performance for a web server is how many
+concurrent connections it can handle. The <a href="//en.wikipedia.org/wiki/C10k_problem">C10K
+problem</a> has been addressed
+by several modern web servers, including
+<a href="//en.wikipedia.org/wiki/Nginx">nginx</a> and <a href="//en.wikipedia.org/wiki/Internet_Information_Services">Microsoft
+IIS</a>.</p>
+<div class="problem">
+
+ <b>Problem 5.</b> Use an existing tool to test and compare the
+performance of zhtta and zhttpto. Can you explain any difference in
+performance?  (You
+don't need to turn in anything for this, although should include any
+custom code you added for benchmarking in your repository.  But, you
+should be able to show results from your performance tests and explain
+their significance at your demo.)
+</div>
+
+<p>Note: this question originally mentioned <a href="//httpd.apache.org/docs/2.2/programs/ab.html">Apache
+Benchmark</a>, but we do
+not recommend using that since it is not a stand-alone tool and not
+well-suited to measuring your Zhtta server.  Instead, we recommend using
+<a href="https://code.google.com/p/httperf/">Httperf</a>, which is a simple
+open-source benchmarking tool that should be sufficient for measuring
+your Zhtta server.  (For more on benchmarking, see Class 15 and <a href="/0/pages/problem-set-3-zhtta-server-benchmarking.html">Benchmarking</a>.)</p>
+<p>we'll provide some more details on this in class later, as well
+as information on how we will be benchmarking your servers.</p>
+<h2>Caching</h2>
+<p>Reading from files is expensive.  We can significantly improve web
+server performance by caching responses for requests, but need to be
+careful about memory size tradeoffs (bigger caches mean more memory that
+is outside the processor's L2 and L3 caches and slower responses) as
+well as correctness (need to be careful about caching responses whose
+values may change).</p>
+<div class="problem"> 
+<b>Problem 6.</b>  Modify your server to improve its
+performance by caching selected files in memory.  You should devise a
+caching strategy that optimizes the performance of your server on
+representative benchmarks.
+</div>
+
+<h2>Extensions</h2>
+<p>For the last problem, your goal is to extend the web server in some
+interesting way.  This could be a significant performance improvement,
+or adding some new functionality.</p>
+<div class="problem"> 
+<b>Problem 7.</b>  Modify your server in some creative and interesting
+way to either improve its performance, improve its functionality, or
+both.
+</div>
+
+<p>A few suggestions are below, but you are encourage to come up with your
+own ideas.</p>
+<p><strong>Open Piazza.</strong> Although Piazza has many nice features, its closedness
+  makes it much less useful than it should be.  For example, there is no
+  way to send a link to a forum discussion to someone not enrolled
+  through Piazza (e.g., I would like to send Peter Norvig a link to the
+  <em>Norvig Numbers</em> discussion, but there is no sensible way to do
+  this).  In addition, this means the class discussion content is not
+  indexed by search engines, so all of the valuable content produced by
+  students in this class is basically invisible and wasted.  So far, I
+  have been unsuccessful in convincing the Piazza CEO to support open
+  classes, so the next best solution is to provide an open proxy that is
+  a server which redirects requests to Piazza with credentials added (I
+  have a demo account that can be used for this).  (If you are
+  interested in doing this, please contact me for more information and
+  to avoid duplicate effort with another team.)</p>
+<p><strong>App Server.</strong> Many web frameworks exists that make it easy to build
+  web services that instead of just serving static files will run
+  application code in response to requests to provide dynamic behavior.
+  A simple example is <a href="//webpy.org/">web.py</a> (this was originally
+  developed by <a href="//en.wikipedia.org/wiki/Aaron_Swartz">Aaron Swartz</a>
+  to run <a href="//reddit.com">reddit</a>).  A simple web app framework built
+  in Rust would have many advantages including safety, high performance,
+  and easy concurrency over existing web app frameworks.</p>
+<p><strong>Security.</strong> The current zhtta server is very insecure.  It can be
+  exploited to serve any file on the host machine, and features like
+  server-side gashing are very risky.  Modify your zhtta server to
+  provide stronger security.  </p>
+<p><strong>Background Gashing.</strong> A more ambitious way to incorporate shell
+commands would support running the shell commands in the background, and
+send the results without them back to the client but with a hook to
+incorporate those results in the page later.  Then, when the shell
+command responds, the results would be sent to the client and
+incorporated into the client-side DOM later.  This would make it easy to
+build sites the provide clients with quick partial responses (to
+expensive requests) which would encourage them to wait for the rest of
+the response rather than leaving for a competitor's site.  This requires
+some familiarity with client-side web programming, but it seems like a
+feature that a zhtta server should support.</p>
+<h3>Submission and Demos</h3>
+<p><center></p>
+<p><a href="https://docs.google.com/forms/d/1xunAbab-Jlu600sn3UtxIY8tdg0WPk3Sqynno9IhW4A/viewform"><strong>Submission Form for
+PS3</strong></a>  </p>
+<p><a href="//ohours.org/evans"><strong>Demo Scheduling for PS3</strong></a></p>
+<p></center></p>
+<p>Once you decide to submit your project for grading after commiting some
+code and documents, you should add a tag on your code repository with a
+version number, and submit your assignment by providing the
+corresponding URL using the submission form for PS3.</p>
+<p>In addition to submitting using the form, you will also schedule a demo
+at which you will present your zhtta server to one of the course staff
+and answer questions about how you did it.  All team members are
+expected to be able to answer questions about your server
+implementation.</p>
+<p>We are also planning a performance benchmark competition to find the
+best server to use for hosting
+<a href="//rust-class.org"><em>rust-class.org</em></a>.  To be eligible for the
+benchmarking competition, your submission must pass the basic
+functionality tests (in your demo), and must build and run by cloning
+your submitted github repository and then executing:</p>
+<div class="highlight"><pre><span class="o">&gt;</span> <span class="n">make</span>
+<span class="o">&gt;</span> <span class="n">zhtta</span>
+</pre></div>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

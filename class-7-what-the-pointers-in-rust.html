@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 7: What the &~#@<!>? (Pointers in Rust)
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/index.html">cs4414: Operating Systems </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/pages/ps1.html">PS1</a></li>
+                                <li><a href="/pages/ps2.html">PS2</a></li>
+                                <li><a href="/pages/ps3.html">PS3</a></li>
+                                <li><a href="/pages/final-projects.html">Project</a></li>
+                                <li><a href="/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This page is from the Fall 2013 course.<br>It
+  may be replaced with an updated version later this
+  semester. [<a href="/0/class-7-what-the-pointers-in-rust.html">Permalink to this version</a>]</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 7: What the &~#@<!>? (Pointers in Rust)">
+                                        Class 7: What the &~#@<!>? (Pointers in Rust)
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-09-19T00:00:00">
+    Thu 19 September 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/tag/rust.html">Rust</a>
+	<a href="/tag/smart-pointers.html">smart pointers</a>
+	<a href="/tag/garbage-collection.html">garbage collection</a>
+	<a href="/tag/memory-management.html">memory management</a>
+	<a href="/tag/servo.html">Servo</a>
+	<a href="/tag/lclint.html">LCLint</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/26363780" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe></p>
+<p></center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p><strong><a
+href="//www.cs.virginia.edu/evans/cs4414-fall2013/pages/ps2.html">PS2
+is due Monday, September 30</a>.</strong> It is significantly more challenging
+than PS1, and you should have already made significant progress on it!</p>
+<div class="endaction"></div>
+
+<h1>Building a Better Broswer</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide03.png"></td>
+<td>Two of the most interesting comments posted in the <a href="https://piazza.com/virginia/fall2013/cs4414">class discussion forum</a> for the PS2 exercises about exploring processes concern the seemingly ridiculously high number of processes Chrome has created on your machine.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide04.png"></td>
+<td><em>Should a browser be creating 43 or 153 processes on your machine?</em> <br></br> The way engineers should answer questions like this is to think about <strong>tradeoffs</strong>: do the benefits outweigh the costs?  <br></br>For most problems in computing, the answer changes about every 10 years.  (Why every 10 years?  If computing power increases according to Moore's Observation, 10 years is enough time for a 50<em>x</em> improvement.  It would be really surprising if the relative costs and benefits of things don't change dramatically when the underlying technology cost changes by 50<em>x</em>.)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide05.png"></td>
+<td>In the 1990s, memory was very expensive (relative to today), and unnecessary processes waste lots of memory.  Using one process for the browser was the right answer.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide06.png"></td>
+<td>By the 2000s, memory was getting cheap enough that it was worth using lots of memory to build a more robust and secure browser.  When Google introduced the Chrome browser in 2008, they did it using a <a href="//www.google.com/googlebooks/chrome/">really fantastic comic book!</a>  We don't have a required textbook for this class, but if I was required to have one, this would be it - it covers essentially all of the topics we will cover in this class, and has the added benefits of being free and having funny pictures.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide07.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide08.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide10.png"></td>
+<td>If one process per tab was the correct answer in 2008, surely the answer should have changed by now?</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide11.png"></td>
+<td>Here's one way things have changed: even your mobile phone today has many cores.  Today, you have to make a tough tradeoff between number of cores and number of colors, but engineers at Samsung and Apple are working hard to overcome that challenge.  The more fundamental challenge is the energy used by more cores will drain your battery more quickly.  This means many-core mobile devices need smart power management, to power-down cores when they are not providing much benefit.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide12.png"></td>
+<td>But humans shouldn't waste their precious time and get grumpy waiting for JavaScript programs to finish running in their web browser while useful computing resources sitting idle because your browser is too stupid to be able to use more than one process for the active page!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide13.png"></td>
+<td>There's one big problem: browsers are big, complicated programs and changing how they use processes is not something to be done lightly.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide14.png"></td>
+<td>Its even worse (and effectively impossible) if you are using programming tools that dropped the useful features of pre-1960s languages in order to fit into the limited memory of machines available to researchers at Bell Labs in the late 1960s.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide15.png"></td>
+<td>If you want to robusly and securely divide the work of rendering a web page across multiple cores, you need programming tools that make safe concurrency (relatively) easy.<br></br> This is the main reason Rust is being developed: Mozilla wants to build a better browser that can use modern computers more efficiently, but didn't think this was possible using C++.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide16.png"></td>
+<td>Its called <em>Servo</em>, hence the gears around the Rust logo.  Servo is not yet to the point where it has its own logo, but it did recently <a href="https://pay.reddit.com/r/rust/comments/1jsn9g/servo_3_bugs_left_before_acid1_passes/">pass a test to be able to render a fairly complex web page correctly</a>.<br></br> For more: <a href="//arstechnica.com/information-technology/2013/04/samsung-teams-up-with-mozilla-to-build-browser-engine-for-multicore-machines/"><em>Samsung teams up with Mozilla to build browser engine for multicore machines</em></a>, arstechnica, 3 April 2013.</td>
+</tr>
+</tbody>
+</table>
+<h1></h1>
+<h2>Memory Management</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide18.png"></td>
+<td>Back when most of the students in this class were learning to crawl, I wrote my first computer science paper (I wasn't a quick starter like <a href="//www.dorina.org/pubs/">my daughter who already has two publications</a>).  The full paper is <a href="//www.cs.virginia.edu/~evans/sigsoft94.html">here</a> (but I don't recommend reading it now).</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide19.png"></td>
+<td>The tool I worked on was used enough for people to start making publicly embarrassing complaints about how bad my code was.  (You can download it from <a href="//www.splint.org">//www.splint.org</a>.  Enough people still use it for me to get a few bug reports most weeks.  I guess one would need to figure out how buggy my code is, and how likely people are to send in bug reports when they encounter one, to estimate how many people are using it from this, but its sufficient evidence to know it is more than zero which is usually high for an academic research project!)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide19.png"></td>
+<td>Why was my memory management so "willy-nilly"?</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide20.png"></td>
+<td></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide21.png"></td>
+<td>This is almost a "correct" C program (it fails to free allocated memory, but it will all be reclaimed by the OS after the process exits).</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide22.png"></td>
+<td>The compiler doesn't have any problems with this one, and on my MacBook Air, it produces the "desired" output.  But, its actual behavior is undefined, and with different C compilers and runtimes it could do anything.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide23.png"></td>
+<td>With a second <tt>free</tt>, it crashes with a helpful error message.  This is a big improvement over what would happen on most machines a few years ago!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide24.png"></td>
+<td>For this example, its pretty obvious where the <tt>free</tt>s are needed.  But in any non-trivial code, it is extremely hard to get it right, and for complex code it is nigh-impossible (without help from sophisticated tools, and then it becomes merely ridiculously hard).</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide25.png"></td>
+<td>Should we care if our programs occasionally crash? <br></br><b>Yes!</b> Really, really, bad things can happen as a result, if an adversary is clever enough and your code is running on an accessible server.  For an example, see <a href="//www.phrack.org/issues.html?issue=66&amp;id=6">Yet another free() exploitation technique</a> by huku from Phrack, November 2009.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide26.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide27.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide28.png"></td>
+<td>Hacker magazine articles are usually more technically and scientifically sound than academic papers, but less well written.  I'm not sure whether huku deserves credit for recognizing the possibility of female hackers, or shame for the way he worded it and using a <tt>;-)</tt>, but unfortunately you will see worse (in both hacker and academic papers).<br></br><font size="small">If you think using sexist language is okay, you should read Douglas R. Hofstadter's <a href="//www.cs.virginia.edu/~evans/cs655/readings/purity.html"><em>A Person Paper on Purity in Language</em></a>. (Although I've had long discussions with <a href="//www.cigital.com/~gem/">one of Doug's PhD students</a> about whether or not "guys" is a reasonable term for referring inclusively to all people, and am not sure if there is a definitive answer to this, but its best to always err on the side of linguistic inclusiveness.)</font></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide29.png"></td>
+<td>C++ has more tasteful names, but otherwise only makes things worse by adding complexity.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide30.png"></td>
+<td>Java solves the problem by providing automatic memory management in the run-time system.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide31.png"></td>
+<td>The cartoon version of automatic memory management is to find all the reachable objects by stopping the program and crawling everything you can reach starting from the stack.  This is very expensive and means programs may pause noticably even to human users while particularly expensive garbage collection is done.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide32.png"></td>
+<td>For a slightly less cartoonish explanation of how garbage collection is done by sophisticated runtimes today, see the <a href="//www.google.com/googlebooks/chrome/">Chrome comic book</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide33.png"></td>
+<td>This quote is from this paper (which unlike the 1994 one, I do recommend reading if you have time): <a href="//www.cs.virginia.edu/~evans/pubs/pldi96-abstract.html"><em>Static Detection of Dynamic Memory Errors</em></a>, PLDI 1996.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide34.png"></td>
+<td>The way to keep the benefits of explicit memory management, but without the willy-nilly part, is to find ways to manage memory systematically.</td>
+</tr>
+</tbody>
+</table>
+<h1></h1>
+<h2>Systematic Memory Management</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide35.png"></td>
+<td>Here's an example from the 1996 paper: we can annotate a pointer reference as <tt>only</tt>, and it means that reference is the only reference to the storage it points to.  This implies rules about what you can, cannot, and must always do when using this reference.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide36.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide37.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide38.png"></td>
+<td>My tool was constrained by maintaining backwards compatibility with C, so all hints about memory management had to be done using stylized comments.  But, if you are building a new language from scratch like Rust, there are many better ways to do things.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide39.png"></td>
+<td><tt>~</tt> indicates an owner reference; <tt>&amp;</tt> indicates a borrowed (temporary) reference.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide40.png"></td>
+<td>Rust reports misuses of memory as type errors at compile time.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide41.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide42.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide43.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide44.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide45.png"></td>
+<td>If a lowly grad student in 1996 was able to write a tool that could warn programmers when they forgot a needed <tt>free</tt>, surely a modern compiler developed by a team of smart people can figure out how to put in the frees automatically!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide46.png"></td>
+<td>Real programs need to share memory in much more complex ways than just owned and borrowed references.  Rust offers several different ways to enable more complex sharing (including the option to have automatically managed memory).  We'll talk more about these next class.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class7/slides/Slide47.png"></td>
+<td>If you run into difficulties with the Rust pointer types, the friendly folks on the <a href="//client01.chat.mibbit.com/?server=irc.mozilla.org">Rust IRC channel</a> can probably help you out! You should seek help before suffering unnecessarily.</td>
+</tr>
+</tbody>
+</table>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

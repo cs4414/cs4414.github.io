@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 14: Web Server Scheduling
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This is the archived Fall 2013 version of the course.<br>For the most recent version,
+  see <a href="/class-14-web-server-scheduling.html">/class-14-web-server-scheduling.html</a>.</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 14: Web Server Scheduling">
+                                        Class 14: Web Server Scheduling
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-10-17T00:00:00">
+    Thu 17 October 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/networks.html">networks</a>
+	<a href="/0/tag/web-server.html">web server</a>
+	<a href="/0/tag/scheduling.html">scheduling</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/27302896"
+width="476" height="400" frameborder="0" marginwidth="0"
+marginheight="0" scrolling="no"></iframe>
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p><a href="/pages/ps3.html">Problem Set 3</a> is due
+Monday, 28 October.  You should be making good progress on this by now.
+If you have not yet done so, make sure to read through to the end.  No
+one has yet claimed the "Open Piazza" extension, but hopefully someone
+will claim this soon.</p>
+<div class="endaction"></div>
+
+<h2>Server Overload</h2>
+<p>If the rate of incoming requests exceeds the server's rate of processing
+requests, what can you do?</p>
+<div class="gap">
+
+</div>
+
+<p>Why is it hard to solve problems by just throwing more resources at
+them?</p>
+<div class="gap">
+
+</div>
+
+<p>When is horizontal partitioning better than vertical partitioning?
+<div class="gap"></p>
+</div>
+
+<p>How should a server respond to a distributed denial-of-service attack?
+<div class="gap"></p>
+</div>
+
+<p>What is (or should be?) the bottleneck resource for most web servers?
+<div class="gap"></p>
+</div>
+
+<h1>Networks</h1>
+<p>What should you do if you want to reduce the <em>latency</em> of your web
+server for important clients in Charlottesville?
+<div class="gap"></p>
+</div>
+
+<p>What should you do if you want to increase the <em>bandwidth</em> of your web
+server for important clients in Charlottesville?
+<div class="gap"></p>
+</div>
+
+<p>Why is it useful to have different protocol layers in a network?</p>
+<div class="gap">
+
+</div>
+
+<p>What are the drawbacks of having different protocol layers?
+<div class="gap"></p>
+</div>
+
+<p>How does the Internet prevent <em>zombie packets</em>?</p>
+<div class="gap">
+
+</div>
+
+<p>For your zhtta server, which protocol layer is most inefficient?</p>
+<div class="gap">
+
+</div>
+
+<p><strong>Challenge.</strong> Find a host on the Internet whose latency from
+  Charlottesville is higher than the latency to reach Bussleton,
+  Austrailia.  (Post in <a href="https://piazza.com/virginia/fall2013/cs4414/home">Piazza
+  Forum</a>.)</p>
+<h1>Links</h1>
+<p><a href="//packets.robbiehott.com">History of Packets</a> by Robbie Hott</p>
+<p>Tim Berners-Lee's <a href="//www.w3.org/People/Berners-Lee/Kids.html"><em>Answers for Young
+People</em></a>:</p>
+<blockquote>
+<p><strong>So do you think the Web is basically been a good idea or a bad one?</strong></p>
+</blockquote>
+<p><em>Some people point out that the Web can be used for all the wrong
+things. For downloading pictures of horrible, gruesome, violent or
+obscene things, or ways of making bombs which terrorists could use.</em></p>
+<p><em>Other people say how their lives have been saved because they found out
+about the disease they had on the Web, and figured out how to cure it.</em></p>
+<p><em>I think the main thing to remember is that any really powerful thing can
+be used for good or evil. Dynamite can be used to build tunnels or to
+make missiles. Engines can be put in ambulances or tanks. Nuclear power
+can be used for bombs or for electrical power.</em></p>
+<p><em>So what is made of the Web is up to us. You, me, and everyone else.</em></p>
+<p><em>Here is my hope.</em></p>
+<p><em>The Web is a tool for communicating.</em></p>
+<p><em>With the Web, you can find out what other people mean. You can find out
+where they are coming from.</em></p>
+<p><em>The Web can help people understand each other.</em></p>
+<p><em>Think about most of the bad things that have happened between people in
+your life. Maybe most of them come down to one person not understanding
+another. Even wars.</em></p>
+<p><em>Let's use the web to create neat new exciting things.</em></p>
+<p><em>Let's use the Web to help people understand each other.</em></p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

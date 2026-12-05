@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>cs4414: Operating Systems / Fall 2013</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <ul>
+<li class="nav-header"><h4><i class="icon-tags icon-large"></i>Tags</h4></li>
+<li class="tag-4">
+	<a href="/0/tag/abstractions.html">
+		<i class="icon-tag icon-large"></i>abstractions
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/konrad-zuse.html">
+		<i class="icon-tag icon-large"></i>Konrad Zuse
+	</a>
+</li>
+<li class="tag-1">
+	<a href="/0/tag/operating-systems.html">
+		<i class="icon-tag icon-large"></i>operating systems
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/context-switch.html">
+		<i class="icon-tag icon-large"></i>context switch
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/authentication-protocols.html">
+		<i class="icon-tag icon-large"></i>authentication protocols
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/john-lions.html">
+		<i class="icon-tag icon-large"></i>John Lions
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/alan-turing.html">
+		<i class="icon-tag icon-large"></i>Alan Turing
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/kernel.html">
+		<i class="icon-tag icon-large"></i>kernel
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/colossus.html">
+		<i class="icon-tag icon-large"></i>Colossus
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/round-robin.html">
+		<i class="icon-tag icon-large"></i>round-robin
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/virtual-memory.html">
+		<i class="icon-tag icon-large"></i>virtual memory
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/operating-system.html">
+		<i class="icon-tag icon-large"></i>operating system
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/invention.html">
+		<i class="icon-tag icon-large"></i>invention
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/internet-history.html">
+		<i class="icon-tag icon-large"></i>Internet history
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/protocols.html">
+		<i class="icon-tag icon-large"></i>protocols
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/scaling.html">
+		<i class="icon-tag icon-large"></i>scaling
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/sim-cards.html">
+		<i class="icon-tag icon-large"></i>SIM cards
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/tasks.html">
+		<i class="icon-tag icon-large"></i>tasks
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/storage-systems.html">
+		<i class="icon-tag icon-large"></i>storage systems
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/bletchley-park.html">
+		<i class="icon-tag icon-large"></i>Bletchley Park
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/servo.html">
+		<i class="icon-tag icon-large"></i>Servo
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/rust.html">
+		<i class="icon-tag icon-large"></i>Rust
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/bash.html">
+		<i class="icon-tag icon-large"></i>bash
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/grace-hopper.html">
+		<i class="icon-tag icon-large"></i>Grace Hopper
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/multics.html">
+		<i class="icon-tag icon-large"></i>MULTICS
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/david-letterman.html">
+		<i class="icon-tag icon-large"></i>David Letterman
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/smart-pointers.html">
+		<i class="icon-tag icon-large"></i>smart pointers
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/semaphore.html">
+		<i class="icon-tag icon-large"></i>semaphore
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/kernel-timer.html">
+		<i class="icon-tag icon-large"></i>kernel timer
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/wahoowa.html">
+		<i class="icon-tag icon-large"></i>Wahoowa
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/fernando-corbato.html">
+		<i class="icon-tag icon-large"></i>Fernando Corbato
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/time-space-tradeoffs.html">
+		<i class="icon-tag icon-large"></i>time-space tradeoffs
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/system-calls.html">
+		<i class="icon-tag icon-large"></i>system calls
+	</a>
+</li>
+<li class="tag-1">
+	<a href="/0/tag/scheduling.html">
+		<i class="icon-tag icon-large"></i>scheduling
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/multi-threaded-mapreduce.html">
+		<i class="icon-tag icon-large"></i>multi-threaded MapReduce
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/fork.html">
+		<i class="icon-tag icon-large"></i>fork
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/web-server.html">
+		<i class="icon-tag icon-large"></i>web server
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/future.html">
+		<i class="icon-tag icon-large"></i>future
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/leibniz.html">
+		<i class="icon-tag icon-large"></i>Leibniz
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/peter-neumann.html">
+		<i class="icon-tag icon-large"></i>Peter Neumann
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/bandwidth.html">
+		<i class="icon-tag icon-large"></i>bandwidth
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/foxp2.html">
+		<i class="icon-tag icon-large"></i>FOXP2
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/priority.html">
+		<i class="icon-tag icon-large"></i>priority
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/stride-scheduling.html">
+		<i class="icon-tag icon-large"></i>stride scheduling
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/segmentation-violation.html">
+		<i class="icon-tag icon-large"></i>segmentation violation
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/deadlocks.html">
+		<i class="icon-tag icon-large"></i>deadlocks
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/threads.html">
+		<i class="icon-tag icon-large"></i>threads
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/linux.html">
+		<i class="icon-tag icon-large"></i>linux
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/map.html">
+		<i class="icon-tag icon-large"></i>map
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/ssltls.html">
+		<i class="icon-tag icon-large"></i>SSL/TLS
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/garbage-collection.html">
+		<i class="icon-tag icon-large"></i>garbage collection
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/sage.html">
+		<i class="icon-tag icon-large"></i>SAGE
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/demos.html">
+		<i class="icon-tag icon-large"></i>demos
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/midterm.html">
+		<i class="icon-tag icon-large"></i>midterm
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/secure-computing-base.html">
+		<i class="icon-tag icon-large"></i>Secure Computing Base
+	</a>
+</li>
+<li class="tag-1">
+	<a href="/0/tag/security.html">
+		<i class="icon-tag icon-large"></i>security
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/memory-management.html">
+		<i class="icon-tag icon-large"></i>memory management
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/web-server.html">
+		<i class="icon-tag icon-large"></i>Web Server
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/mapreduce.html">
+		<i class="icon-tag icon-large"></i>MapReduce
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/problem-sets.html">
+		<i class="icon-tag icon-large"></i>Problem Sets
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/minix.html">
+		<i class="icon-tag icon-large"></i>Minix
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/unix.html">
+		<i class="icon-tag icon-large"></i>UNIX
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/file-systems.html">
+		<i class="icon-tag icon-large"></i>file systems
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/web-benchmarking.html">
+		<i class="icon-tag icon-large"></i>web benchmarking
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/project.html">
+		<i class="icon-tag icon-large"></i>project
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/shell.html">
+		<i class="icon-tag icon-large"></i>shell
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/rust.html">
+		<i class="icon-tag icon-large"></i>rust
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/andy-tanenbaum.html">
+		<i class="icon-tag icon-large"></i>Andy Tanenbaum
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/cryptography.html">
+		<i class="icon-tag icon-large"></i>cryptography
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/lclint.html">
+		<i class="icon-tag icon-large"></i>LCLint
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/linus-torvalds.html">
+		<i class="icon-tag icon-large"></i>Linus Torvalds
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/git.html">
+		<i class="icon-tag icon-large"></i>git
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/registers.html">
+		<i class="icon-tag icon-large"></i>registers
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/reflections-on-trusting-trust.html">
+		<i class="icon-tag icon-large"></i>reflections on trusting trust
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/dining-philosophers.html">
+		<i class="icon-tag icon-large"></i>dining philosophers
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/interrupt.html">
+		<i class="icon-tag icon-large"></i>interrupt
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/lottery-scheduling.html">
+		<i class="icon-tag icon-large"></i>lottery scheduling
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/hair-dryer-attacks.html">
+		<i class="icon-tag icon-large"></i>Hair-Dryer Attacks
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/microsoft.html">
+		<i class="icon-tag icon-large"></i>Microsoft
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/race-conditions.html">
+		<i class="icon-tag icon-large"></i>race conditions
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/android.html">
+		<i class="icon-tag icon-large"></i>Android
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/ebay.html">
+		<i class="icon-tag icon-large"></i>ebay
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/priority-inversion.html">
+		<i class="icon-tag icon-large"></i>priority inversion
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/memory-isolation.html">
+		<i class="icon-tag icon-large"></i>memory isolation
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/x86.html">
+		<i class="icon-tag icon-large"></i>x86
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/hardware-or-software-failures.html">
+		<i class="icon-tag icon-large"></i>hardware or software failures
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/multi-threading.html">
+		<i class="icon-tag icon-large"></i>multi-threading
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/golden-ages.html">
+		<i class="icon-tag icon-large"></i>golden ages
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/winston-churchill.html">
+		<i class="icon-tag icon-large"></i>Winston Churchill
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/supervisor-mode.html">
+		<i class="icon-tag icon-large"></i>supervisor mode
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/process.html">
+		<i class="icon-tag icon-large"></i>process
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/vulnerabilities.html">
+		<i class="icon-tag icon-large"></i>vulnerabilities
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/peter-norvig.html">
+		<i class="icon-tag icon-large"></i>Peter Norvig
+	</a>
+</li>
+<li class="tag-0">
+	<a href="/0/tag/processes.html">
+		<i class="icon-tag icon-large"></i>processes
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/linked-list.html">
+		<i class="icon-tag icon-large"></i>linked list
+	</a>
+</li>
+<li class="tag-2">
+	<a href="/0/tag/progress.html">
+		<i class="icon-tag icon-large"></i>progress
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/poverty.html">
+		<i class="icon-tag icon-large"></i>poverty
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/cloud-computing.html">
+		<i class="icon-tag icon-large"></i>cloud computing
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/networks.html">
+		<i class="icon-tag icon-large"></i>networks
+	</a>
+</li>
+<li class="tag-4">
+	<a href="/0/tag/multiprogramming.html">
+		<i class="icon-tag icon-large"></i>Multiprogramming
+	</a>
+</li>
+</ul>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

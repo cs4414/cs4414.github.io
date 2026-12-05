@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>cs4414: Operating Systems / Fall 2013 - authentication protocols</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      	<section id="sidebar">
+          <p>
+	    <a href="//www.virginia.edu"><b>University&nbsp;of&nbsp;Virginia</b></a>
+	    Fall&nbsp;2013<br>
+	    <a href="//www.cs.virginia.edu/evans/">David&nbsp;Evans</a>
+	  </p>
+	  <p>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/spring2014.html"><b>Spring 2014 Course</b></a></h3>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/syllabus.html">Syllabus</a> &middot; <a href="https://piazza.com/virginia/fall2013/cs4414">Forum</a></h3>
+<h3><a href="./pages/course-wrapup.html">Fall 2013 Wrapup</a></h3>
+	  <div class="separator"></div>
+	  <h3>Problem Sets</h3>
+<ul>
+<li>	  <a href="./pages/ps1.html">1:&nbsp;zhttpo&nbsp;web&nbsp;server</a>
+	<li>  <a href="./pages/ps2.html">2:&nbsp;gash&nbsp;shell</a>
+<li>	  <a href="./pages/ps3.html">3:&nbsp;Zhtta&nbsp;web&nbsp;server</a>  
+<li>	  <a href="./pages/project.html">4: Project</a> &middot; <a href="./pages/final-projects.html">Results</a>
+</ul>
+<ul>
+<li> <a href="./pages/challenges.html">Challenges</a>
+</ul>
+
+	  <div class="separator"></div>
+	  <h3><A href="./pages/schedule.html">Classes</a></h3>
+<ul>
+<li> <a href="./class-1-what-is-an-operating-system.html">1: OS</a>
+<li> <a href="./class-2-getting-started-with-rust.html">2: Rust</a>
+<li> <a href="./class-3-zero-to-a-billion-in-486-years.html">3: First Billion</a>
+<li> <a href="./class4.html">4: Processes</a> 
+<li> <a href="./class5.html">5: Shells</a>
+<li> <a href="./class-7-what-the-pointers-in-rust.html">7: Memory Management</a>
+<li> <a href="./class-8-git-yer-pointers-here.html">8: Rust Pointers</a> 
+<li> <a href="./class-9-multi-tasking-map.html">9: Multi-Tasking</a>
+<li> <a href="./class-10-scheduling.html">10: Scheduling</a>
+<li> <a href="./class-11-smarter-scheduling.html">11: Smarter Scheduling</a> 
+<li> <a href="./class-12-synchronization.html">12: Synchronization</a>
+<li> <a href="./class-13-reflections-on-rusting-rust.html">13: Trust</a>
+<li> <a href="./class-14-web-server-scheduling.html">14: Server Scheduling</a> 
+<li> <a href="./class-15-benchmarking.html">15: Benchmarking</a> 
+<li> <a href="./class-16-applefanning.html">16: Access Control</a>
+<li> <a href="./class-17-trick-or-treat-protocols.html">17: Trick-or-Treat</a>
+<li> <a href="./class-18-sim-card-exploitation.html">18: Nohl on SIM Cards</a>
+<li> <a href="./class-19-making-a-process.html">19: Making a Process</a>
+<li> <a href="./class-20-crossing-into-kernel-space.html">20: System Calls</a>
+<li> <a href="./class-21-virtual-memory.html">21: Virtual Memory</a>
+<li> <a href="./class-22-putting-a-fork-in-fork.html">22: Fork in Depth</a>
+<li> <a href="./class-23-authentication-pitfalls.html">23: Zhou on SSO</a>
+<li> <a href="./class-24-storage.html">24: Storage Systems</a>
+<li> <a href="./class-25-tom-pinckney.html">25: Scaling eBay</a>
+<li> <a href="./class-26-invent-the-future.html">26: Invent the Future</a>
+<li> <a href="./class-27-project-presentations.html">27: Project Demos</a>
+</ul>
+	  <div class="separator"></div>
+<ul>
+<li>
+<a href="./pages/using-materials.html">Using These Materials</a>
+</ul>
+
+	</section>
+</section>
+
+<section id="mainbody">
+
+<div class="phighlight">This is the archived Fall 2013 version of the course.  For the most recent version, see <a href="//rust-class.org">//rust-class.org</a>.</div>
+
+
+                
+        <div class="article">
+                <h1><a href="/0/class-23-authentication-pitfalls.html">Class 23: Authentication Pitfalls</a></h1>
+                <div class="well small"><footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-11-19T00:00:00">
+    Tue 19 November 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/yuchen-zhou.html">Yuchen Zhou</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/authentication-protocols.html">authentication protocols</a>
+	<a href="/0/tag/single-sign-on.html">single sign-on</a>
+	<a href="/0/tag/vulnerabilities.html">vulnerabilities</a>
+	<a href="/0/tag/security.html">security</a>
+</footer><!-- /.post-info --></div>
+                 
+                   <div class="content"><p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/28461688" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe><br>
+Guest Lecture by <b><a href="//chromium.cs.virginia.edu">Yuchen Zhou</a></b>
+</center></p>
+<h2>Links</h2>
+<p>Try your favorite (or least favorite) site with Facebook Sign-On: <a href="//www.ssoscan.com">SSOScan.com</a></p></div>
+                                        </div>
+        <hr />
+        
+                                <section id="content" class="body">
+                <h1>Pages</h1>
+
+                                        <li><a href="/0/pages/challenges.html">Challenges</a></li>
+                                        <li><a href="/0/pages/course-wrapup.html">Course Wrapup</a></li>
+                                        <li><a href="/0/pages/final-projects.html">Final Projects</a></li>
+                                        <li><a href="/0/pages/final-survey.html">Final Survey</a></li>
+                                        <li><a href="/0/pages/github.html">Getting Started with Github</a></li>
+                                        <li><a href="/0/pages/irc.html">IRC</a></li>
+                                        <li><a href="/0/pages/problem-set-3-zhtta-server-benchmarking.html">Problem Set 3 - Zhtta Server - Benchmarking</a></li>
+                                        <li><a href="/0/pages/project.html">Project</a></li>
+                                        <li><a href="/0/pages/project-ideas.html">Project Ideas</a></li>
+                                        <li><a href="/0/pages/ps1.html">Problem Set 1 - zhttpto Web Server</a></li>
+                                        <li><a href="/0/pages/ps1-comments-comments.html">Comments on PS1 Comments</a></li>
+                                        <li><a href="/0/pages/ps1-reference.html">Problem Set 1 Reference Solution</a></li>
+                                        <li><a href="/0/pages/ps2.html">Problem Set 2 - The Good Auld Shell</a></li>
+                                        <li><a href="/0/pages/ps3.html">Problem Set 3 - Zhtta Server</a></li>
+                                        <li><a href="/0/pages/removed.html">Page Removed</a></li>
+                                        <li><a href="/0/pages/schedule.html">Schedule</a></li>
+                                        <li><a href="/0/pages/spring2014.html">Enrolling for Spring 2014</a></li>
+                                        <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                        <li><a href="/0/pages/using-materials.html">Using Materials</a></li>
+                                        <li><a href="/0/pages/using-rust-for-an-undergraduate-os-course.html">Using Rust for an Undergraduate OS Course</a></li>
+                                        <li><a href="/0/pages/virtualbox.html">VirtualBox</a></li>
+                                        <li><a href="/0/pages/working-on-github-in-cs4414.html">Working on Github in cs4414</a></li>
+                                </section>
+              <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

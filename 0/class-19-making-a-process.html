@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 19: Making a Process
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This is the archived Fall 2013 version of the course.<br>For the most recent version,
+  see <a href="/class-19-making-a-process.html">/class-19-making-a-process.html</a>.</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 19: Making a Process">
+                                        Class 19: Making a Process
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-11-04T00:00:00">
+    Mon 04 November 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/processes.html">processes</a>
+	<a href="/0/tag/context-switch.html">context switch</a>
+	<a href="/0/tag/registers.html">registers</a>
+	<a href="/0/tag/fork.html">fork</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center></p>
+<iframe src="//www.slideshare.net/slideshow/embed_code/27934579"
+width="476" height="400" frameborder="0" marginwidth="0"
+marginheight="0" scrolling="no"></iframe>
+
+<p></center></p>
+<h1>Making a Process</h1>
+<div class="highlight"><pre><span class="n">let</span> <span class="n">mut</span> <span class="n">prog</span> <span class="o">=</span> <span class="nn">run::Process::</span><span class="n">new</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">argv</span><span class="p">,</span> <span class="n">options</span><span class="p">);</span>
+</pre></div>
+
+
+<p>What needs to happen for this code to create a new process?
+<div class="gap"></p>
+</div>
+
+<p><a href="https://github.com/mozilla/rust/blob/fed48cc861fd858762c1e9b498675bfa4dee2d38/src/libstd/run.rs">src/libstd/run.rs</a></p>
+<div class="highlight"><pre><span class="n">impl</span> <span class="n">Process</span> <span class="p">{</span>
+    <span class="o">/**</span>
+     <span class="o">*</span> <span class="n">Spawns</span> <span class="n">a</span> <span class="k">new</span> <span class="n">Process</span><span class="o">.</span>
+     <span class="o">*</span>
+     <span class="o">*</span> <span class="c1"># Arguments</span>
+     <span class="o">*</span>
+     <span class="o">*</span> <span class="o">*</span> <span class="n">prog</span> <span class="o">-</span> <span class="n">The</span> <span class="n">path</span> <span class="n">to</span> <span class="n">an</span> <span class="n">executable</span><span class="o">.</span>
+     <span class="o">*</span> <span class="o">*</span> <span class="n">args</span> <span class="o">-</span> <span class="n">Vector</span> <span class="n">of</span> <span class="n">arguments</span> <span class="n">to</span> <span class="n">pass</span> <span class="n">to</span> <span class="n">the</span> <span class="n">child</span> <span class="n">process</span><span class="o">.</span>
+     <span class="o">*</span> <span class="o">*</span> <span class="n">options</span> <span class="o">-</span> <span class="n">Options</span> <span class="n">to</span> <span class="n">configure</span> <span class="n">the</span> <span class="n">environment</span> <span class="n">of</span> <span class="n">the</span> <span class="n">process</span><span class="p">,</span>
+     <span class="o">*</span>             <span class="n">the</span> <span class="n">working</span> <span class="n">directory</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">standard</span> <span class="n">IO</span> <span class="n">streams</span><span class="o">.</span>
+     <span class="o">*/</span>
+    <span class="n">pub</span> <span class="n">fn</span> <span class="k">new</span><span class="p">(</span><span class="n">prog:</span> <span class="o">&amp;</span><span class="n">str</span><span class="p">,</span> <span class="n">args:</span> <span class="o">&amp;</span><span class="p">[</span><span class="o">~</span><span class="n">str</span><span class="p">],</span> <span class="n">options:</span> <span class="n">ProcessOptions</span><span class="p">)</span> <span class="o">-&gt;</span>
+    <span class="n">Process</span> <span class="p">{</span>
+        <span class="n">let</span> <span class="n">ProcessOptions</span> <span class="p">{</span> <span class="n">env</span><span class="p">,</span> <span class="n">dir</span><span class="p">,</span> <span class="n">in_fd</span><span class="p">,</span> <span class="n">out_fd</span><span class="p">,</span> <span class="n">err_fd</span> <span class="p">}</span> <span class="o">=</span>
+    <span class="n">options</span><span class="p">;</span>
+        <span class="n">let</span> <span class="n">env</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">as_ref</span><span class="p">()</span><span class="o">.</span><span class="nb">map</span><span class="p">(</span><span class="o">|</span><span class="n">a</span><span class="o">|</span> <span class="n">a</span><span class="o">.</span><span class="n">as_slice</span><span class="p">());</span>
+        <span class="n">let</span> <span class="n">cwd</span> <span class="o">=</span> <span class="n">dir</span><span class="o">.</span><span class="n">as_ref</span><span class="p">()</span><span class="o">.</span><span class="nb">map</span><span class="p">(</span><span class="o">|</span><span class="n">a</span><span class="o">|</span> <span class="n">a</span><span class="o">.</span><span class="n">as_str</span><span class="p">()</span><span class="o">.</span><span class="n">unwrap</span><span class="p">());</span>
+        <span class="n">fn</span> <span class="n">rtify</span><span class="p">(</span><span class="n">fd:</span> <span class="n">Option</span><span class="sr">&lt;c_int&gt;</span><span class="p">,</span> <span class="n">input:</span> <span class="n">bool</span><span class="p">)</span> <span class="o">-&gt;</span>
+    <span class="nn">process::</span><span class="n">StdioContainer</span> <span class="p">{</span>
+            <span class="n">match</span> <span class="n">fd</span> <span class="p">{</span>
+                <span class="n">Some</span><span class="p">(</span><span class="n">fd</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nn">process::</span><span class="n">InheritFd</span><span class="p">(</span><span class="n">fd</span><span class="p">),</span>
+                <span class="n">None</span> <span class="o">=&gt;</span> <span class="nn">process::</span><span class="n">CreatePipe</span><span class="p">(</span><span class="n">input</span><span class="p">,</span> <span class="o">!</span><span class="n">input</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="n">let</span> <span class="n">rtio</span> <span class="o">=</span> <span class="p">[</span><span class="n">rtify</span><span class="p">(</span><span class="n">in_fd</span><span class="p">,</span> <span class="n">true</span><span class="p">),</span> <span class="n">rtify</span><span class="p">(</span><span class="n">out_fd</span><span class="p">,</span> <span class="n">false</span><span class="p">),</span>
+                    <span class="n">rtify</span><span class="p">(</span><span class="n">err_fd</span><span class="p">,</span> <span class="n">false</span><span class="p">)];</span>
+        <span class="n">let</span> <span class="n">rtconfig</span> <span class="o">=</span> <span class="nn">process::</span><span class="n">ProcessConfig</span> <span class="p">{</span>
+            <span class="n">program:</span> <span class="n">prog</span><span class="p">,</span>
+            <span class="n">args:</span> <span class="n">args</span><span class="p">,</span>
+            <span class="n">env:</span> <span class="n">env</span><span class="p">,</span>
+            <span class="n">cwd:</span> <span class="n">cwd</span><span class="p">,</span>
+            <span class="n">io:</span> <span class="n">rtio</span><span class="p">,</span>
+        <span class="p">};</span>
+        <span class="n">let</span> <span class="n">inner</span> <span class="o">=</span> <span class="nn">process::Process::</span><span class="n">new</span><span class="p">(</span><span class="n">rtconfig</span><span class="p">)</span><span class="o">.</span><span class="n">unwrap</span><span class="p">();</span>
+        <span class="n">Process</span> <span class="p">{</span> <span class="n">inner:</span> <span class="n">inner</span> <span class="p">}</span>
+    <span class="p">}</span>
+</pre></div>
+
+
+<p><a href="https://github.com/mozilla/rust/blob/f73a48e9fd6c214976888d8583fb87de55dd05d8/src/libstd/task/mod.rs">src/libstd/task/mod.rs</a></p>
+<div class="highlight"><pre>    <span class="o">/**</span>
+     <span class="o">*</span> <span class="n">Creates</span> <span class="ow">and</span> <span class="n">executes</span> <span class="n">a</span> <span class="k">new</span> <span class="n">child</span> <span class="n">task</span>
+     <span class="o">*</span>
+     <span class="o">*</span> <span class="n">Sets</span> <span class="n">up</span> <span class="n">a</span> <span class="k">new</span> <span class="n">task</span> <span class="n">with</span> <span class="n">its</span> <span class="n">own</span> <span class="n">call</span> <span class="n">stack</span> <span class="ow">and</span> <span class="n">schedules</span> <span class="n">it</span> <span class="n">to</span>
+    <span class="n">run</span>
+     <span class="o">*</span> <span class="n">the</span> <span class="n">provided</span> <span class="n">unique</span> <span class="n">closure</span><span class="o">.</span> <span class="n">The</span> <span class="n">task</span> <span class="n">has</span> <span class="n">the</span> <span class="n">properties</span> <span class="ow">and</span>
+    <span class="n">behavior</span>
+     <span class="o">*</span> <span class="n">specified</span> <span class="n">by</span> <span class="n">the</span> <span class="n">task_builder</span><span class="o">.</span>
+     <span class="o">*</span>
+     <span class="o">*</span> <span class="c1"># Failure</span>
+     <span class="o">*</span>
+     <span class="o">*</span> <span class="n">When</span> <span class="n">spawning</span> <span class="n">into</span> <span class="n">a</span> <span class="k">new</span> <span class="n">scheduler</span><span class="p">,</span> <span class="n">the</span> <span class="n">number</span> <span class="n">of</span> <span class="n">threads</span>
+    <span class="n">requested</span>
+     <span class="o">*</span> <span class="n">must</span> <span class="n">be</span> <span class="n">greater</span> <span class="n">than</span> <span class="n">zero</span><span class="o">.</span>
+     <span class="o">*/</span>
+    <span class="n">pub</span> <span class="n">fn</span> <span class="n">spawn</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mut</span> <span class="n">self</span><span class="p">,</span> <span class="n">f:</span> <span class="o">~</span><span class="n">fn</span><span class="p">())</span> <span class="p">{</span>
+        <span class="n">let</span> <span class="n">gen_body</span> <span class="o">=</span> <span class="n">self</span><span class="o">.</span><span class="n">gen_body</span><span class="o">.</span><span class="n">take</span><span class="p">();</span>
+        <span class="n">let</span> <span class="n">notify_chan</span> <span class="o">=</span> <span class="n">self</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">notify_chan</span><span class="o">.</span><span class="n">take</span><span class="p">();</span>
+        <span class="n">let</span> <span class="n">name</span> <span class="o">=</span> <span class="n">self</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">take</span><span class="p">();</span>
+        <span class="n">let</span> <span class="n">x</span> <span class="o">=</span> <span class="n">self</span><span class="o">.</span><span class="n">consume</span><span class="p">();</span>
+        <span class="n">let</span> <span class="n">opts</span> <span class="o">=</span> <span class="n">TaskOpts</span> <span class="p">{</span>
+            <span class="n">linked:</span> <span class="n">x</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">linked</span><span class="p">,</span>
+            <span class="n">supervised:</span> <span class="n">x</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">supervised</span><span class="p">,</span>
+            <span class="n">watched:</span> <span class="n">x</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">watched</span><span class="p">,</span>
+            <span class="n">indestructible:</span> <span class="n">x</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">indestructible</span><span class="p">,</span>
+            <span class="n">notify_chan:</span> <span class="n">notify_chan</span><span class="p">,</span>
+            <span class="n">name:</span> <span class="n">name</span><span class="p">,</span>
+            <span class="n">sched:</span> <span class="n">x</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">sched</span><span class="p">,</span>
+            <span class="n">stack_size:</span> <span class="n">x</span><span class="o">.</span><span class="n">opts</span><span class="o">.</span><span class="n">stack_size</span>
+        <span class="p">};</span>
+        <span class="n">let</span> <span class="n">f</span> <span class="o">=</span> <span class="n">match</span> <span class="n">gen_body</span> <span class="p">{</span>
+            <span class="n">Some</span><span class="p">(</span><span class="n">gen</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+                <span class="n">gen</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+            <span class="p">}</span>
+            <span class="n">None</span> <span class="o">=&gt;</span> <span class="p">{</span>
+                <span class="n">f</span>
+            <span class="p">}</span>
+        <span class="p">};</span>
+        <span class="nn">spawn::</span><span class="n">spawn_raw</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">f</span><span class="p">);</span>
+    <span class="p">}</span>
+</pre></div>
+
+
+<p>What is a GreenTask?
+<div class="gap"></p>
+</div>
+
+<div class="highlight"><pre>    // The primary function for changing contexts. In the current
+    // design the scheduler is just a slightly modified GreenTask, so
+    // all context swaps are from Task to Task. The only difference
+    // between the various cases is where the inputs come from, and
+    // what is done with the resulting task. That is specified by the
+    // cleanup function f, which takes the scheduler and the
+    // old task as inputs.
+
+    pub fn change_task_context(mut ~self,
+                               next_task: ~Task,
+                               f: <span class="err">&amp;</span>fn(<span class="err">&amp;</span>mut Scheduler, ~Task)) {
+        // The current task is grabbed from TLS, not taken as an input.
+        // Doing an unsafe_take to avoid writing back a null pointer -
+        // We&#39;re going to call `put` later to do that.
+        let current_task: ~Task = unsafe { Local::unsafe_take() };
+
+        // Check that the task is not in an atomically() section (e.g.,
+        // holding a pthread mutex, which could deadlock the scheduler).
+        current_task.death.assert_may_sleep();
+
+        // These transmutes do something fishy with a closure.
+        let f_fake_region = unsafe {
+            transmute::<span class="err">&lt;&amp;</span>fn(<span class="err">&amp;</span>mut Scheduler, ~Task),
+                        <span class="err">&amp;</span>fn(<span class="err">&amp;</span>mut Scheduler, ~Task)&gt;(f)
+        };
+        let f_opaque = ClosureConverter::from_fn(f_fake_region);
+
+        // The current task is placed inside an enum with the cleanup
+        // function. This enum is then placed inside the scheduler.
+        self.cleanup_job = Some(CleanupJob::new(current_task,
+        f_opaque));
+
+        // The scheduler is then placed inside the next task.
+        let mut next_task = next_task;
+        next_task.sched = Some(self);
+
+        // However we still need an internal mutable pointer to the
+        // original task. The strategy here was &quot;arrange memory, then
+        // get pointers&quot;, so we crawl back up the chain using
+        // transmute to eliminate borrowck errors.
+        unsafe {
+
+            let sched: <span class="err">&amp;</span>mut Scheduler =
+                transmute_mut_region(*next_task.sched.get_mut_ref());
+
+            let current_task: <span class="err">&amp;</span>mut Task = match sched.cleanup_job {
+                Some(CleanupJob { task: ref task, _ }) =&gt; {
+                    let task_ptr: *~Task = task;
+                    transmute_mut_region(*transmute_mut_unsafe(task_ptr))
+                }
+                None =&gt; {
+                    rtabort!(&quot;no cleanup job&quot;);
+                }
+            };
+
+            let (current_task_context, next_task_context) =
+                Scheduler::get_contexts(current_task, next_task);
+
+            // Done with everything - put the next task in TLS. This
+            // works because due to transmute the borrow checker
+            // believes that we have no internal pointers to
+            // next_task.
+            Local::put(next_task);
+
+            // The raw context swap operation. The next action taken
+            // will be running the cleanup job from the context of the
+            // next task.
+            Context::swap(current_task_context, next_task_context);
+        }
+
+        // When the context swaps back to this task we immediately
+        // run the cleanup job, as expected by the previously called
+        // swap_contexts function.
+        unsafe {
+            let task: *mut Task = Local::unsafe_borrow();
+            (*task).sched.get_mut_ref().run_cleanup_job();
+
+            // Must happen after running the cleanup job (of course).
+            (*task).death.check_killed((*task).unwinder.unwinding);
+        }
+    }
+</pre></div>
+
+
+<p>What is the point of <code>current_task.death.assert_may_sleep()</code>?
+<div class="gap"></p>
+</div>
+
+<p><a href="https://github.com/mozilla/rust/blob/8c97c5ebfd64de87b3868fc8dbfd79a74c4be3cb/src/libstd/rt/context.rs">src/libstd/rt/context.rs</a></p>
+<div class="highlight"><pre><span class="o">/*</span> <span class="n">Switch</span> <span class="n">contexts</span>
+
+    <span class="n">Suspend</span> <span class="n">the</span> <span class="n">current</span> <span class="n">execution</span> <span class="n">context</span> <span class="ow">and</span> <span class="n">resume</span> <span class="n">another</span> <span class="n">by</span>
+    <span class="n">saving</span> <span class="n">the</span> <span class="n">registers</span> <span class="nb">values</span> <span class="n">of</span> <span class="n">the</span> <span class="n">executing</span> <span class="n">thread</span> <span class="n">to</span> <span class="n">a</span> <span class="n">Context</span>
+    <span class="k">then</span> <span class="n">loading</span> <span class="n">the</span> <span class="n">registers</span> <span class="n">from</span> <span class="n">a</span> <span class="n">previously</span> <span class="n">saved</span> <span class="n">Context</span><span class="o">.</span>
+    <span class="o">*/</span>
+    <span class="n">pub</span> <span class="n">fn</span> <span class="n">swap</span><span class="p">(</span><span class="n">out_context:</span> <span class="o">&amp;</span><span class="n">mut</span> <span class="n">Context</span><span class="p">,</span> <span class="n">in_context:</span> <span class="o">&amp;</span><span class="n">Context</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">rtdebug</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;swapping contexts&quot;</span><span class="p">);</span>
+        <span class="n">let</span> <span class="n">out_regs:</span> <span class="o">&amp;</span><span class="n">mut</span> <span class="n">Registers</span> <span class="o">=</span> <span class="n">match</span> <span class="n">out_context</span> <span class="p">{</span>
+            <span class="o">&amp;</span><span class="n">Context</span> <span class="p">{</span> <span class="n">regs:</span> <span class="o">~</span><span class="nb">ref</span> <span class="n">mut</span> <span class="n">r</span><span class="p">,</span> <span class="n">_</span> <span class="p">}</span> <span class="o">=&gt;</span> <span class="n">r</span>
+        <span class="p">};</span>
+        <span class="n">let</span> <span class="n">in_regs:</span> <span class="o">&amp;</span><span class="n">Registers</span> <span class="o">=</span> <span class="n">match</span> <span class="n">in_context</span> <span class="p">{</span>
+            <span class="o">&amp;</span><span class="n">Context</span> <span class="p">{</span> <span class="n">regs:</span> <span class="o">~</span><span class="nb">ref</span> <span class="n">r</span><span class="p">,</span> <span class="n">_</span> <span class="p">}</span> <span class="o">=&gt;</span> <span class="n">r</span>
+        <span class="p">};</span>
+
+        <span class="n">rtdebug</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;noting the stack limit and doing raw swap&quot;</span><span class="p">);</span>
+
+        <span class="n">unsafe</span> <span class="p">{</span>
+            <span class="sr">//</span> <span class="n">Right</span> <span class="n">before</span> <span class="n">we</span> <span class="n">switch</span> <span class="n">to</span> <span class="n">the</span> <span class="k">new</span> <span class="n">context</span><span class="p">,</span> <span class="n">set</span> <span class="n">the</span> <span class="k">new</span> <span class="n">context</span><span class="s">&#39;s</span>
+<span class="s">            // stack limit in the OS-specified TLS slot. This also  means that</span>
+<span class="s">            // we cannot call any more rust functions after record_stack_bounds</span>
+<span class="s">            // returns because they would all likely fail due to the limit being</span>
+<span class="s">            // invalid for the current task. Lucky for us `swap_registers` is a</span>
+<span class="s">            // C function so we don&#39;</span><span class="n">t</span> <span class="n">have</span> <span class="n">to</span> <span class="n">worry</span> <span class="n">about</span> <span class="n">that</span><span class="o">!</span>
+            <span class="n">match</span> <span class="n">in_context</span><span class="o">.</span><span class="n">stack_bounds</span> <span class="p">{</span>
+                <span class="n">Some</span><span class="p">((</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">))</span> <span class="o">=&gt;</span> <span class="n">record_stack_bounds</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">),</span>
+                <span class="sr">//</span> <span class="n">If</span> <span class="n">we</span><span class="s">&#39;re going back to one of the original contexts or</span>
+<span class="s">                // something that&#39;</span><span class="n">s</span> <span class="n">possibly</span> <span class="ow">not</span> <span class="n">a</span> <span class="s">&quot;normal task&quot;</span><span class="p">,</span> <span class="k">then</span> <span class="k">reset</span>
+                <span class="sr">//</span> <span class="n">the</span> <span class="n">stack</span> <span class="n">limit</span> <span class="n">to</span> <span class="mi">0</span> <span class="n">to</span> <span class="n">make</span> <span class="n">morestack</span> <span class="n">never</span> <span class="n">fail</span>
+                <span class="n">None</span> <span class="o">=&gt;</span> <span class="n">record_stack_bounds</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nn">uint::</span><span class="n">max_value</span><span class="p">),</span>
+            <span class="p">}</span>
+            <span class="n">swap_registers</span><span class="p">(</span><span class="n">out_regs</span><span class="p">,</span> <span class="n">in_regs</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+</pre></div>
+
+
+<div class="highlight"><pre><span class="c1">#[inline(always)]</span>
+<span class="n">pub</span> <span class="n">unsafe</span> <span class="n">fn</span> <span class="n">record_stack_bounds</span><span class="p">(</span><span class="n">stack_lo:</span> <span class="n">uint</span><span class="p">,</span> <span class="n">stack_hi:</span> <span class="n">uint</span><span class="p">)</span> <span class="p">{</span>
+    <span class="sr">//</span> <span class="n">When</span> <span class="n">the</span> <span class="n">old</span> <span class="n">runtime</span> <span class="n">had</span> <span class="n">segmented</span> <span class="n">stacks</span><span class="p">,</span> <span class="n">it</span> <span class="n">used</span> <span class="n">a</span> <span class="n">calculation</span> <span class="n">that</span> <span class="n">was</span>
+    <span class="sr">//</span> <span class="s">&quot;limit + RED_ZONE + FUDGE&quot;</span><span class="o">.</span> <span class="n">The</span> <span class="n">red</span> <span class="n">zone</span> <span class="n">was</span> <span class="k">for</span> <span class="n">things</span> <span class="n">like</span> <span class="n">dynamic</span>
+    <span class="sr">//</span> <span class="n">symbol</span> <span class="n">resolution</span><span class="p">,</span> <span class="n">llvm</span> <span class="n">function</span> <span class="n">calls</span><span class="p">,</span> <span class="n">etc</span><span class="o">.</span> <span class="n">In</span> <span class="n">theory</span> <span class="n">this</span> <span class="n">red</span> <span class="n">zone</span>
+    <span class="sr">//</span> <span class="n">value</span> <span class="n">is</span> <span class="mi">0</span><span class="p">,</span> <span class="n">but</span> <span class="n">it</span> <span class="n">matters</span> <span class="n">far</span> <span class="n">less</span> <span class="n">when</span> <span class="n">we</span> <span class="n">have</span> <span class="n">gigantic</span> <span class="n">stacks</span> <span class="n">because</span>
+    <span class="sr">//</span> <span class="n">we</span> <span class="n">don</span><span class="s">&#39;t need to be so exact about our stack budget. The &quot;fudge factor&quot;</span>
+<span class="s">    // was because LLVM doesn&#39;</span><span class="n">t</span> <span class="n">emit</span> <span class="n">a</span> <span class="n">stack</span> <span class="n">check</span> <span class="k">for</span> <span class="n">functions</span> <span class="o">&lt;</span> <span class="mi">256</span> <span class="n">bytes</span> <span class="n">in</span>
+    <span class="sr">//</span> <span class="n">size</span><span class="o">.</span> <span class="n">Again</span> <span class="n">though</span><span class="p">,</span> <span class="n">we</span> <span class="n">have</span> <span class="n">giant</span> <span class="n">stacks</span><span class="p">,</span> <span class="n">so</span> <span class="n">we</span> <span class="n">round</span> <span class="n">all</span> <span class="n">these</span>
+    <span class="sr">//</span> <span class="n">calculations</span> <span class="n">up</span> <span class="n">to</span> <span class="n">the</span> <span class="n">nice</span> <span class="n">round</span> <span class="n">number</span> <span class="n">of</span> <span class="mi">20</span><span class="n">k</span><span class="o">.</span>
+    <span class="n">record_sp_limit</span><span class="p">(</span><span class="n">stack_lo</span> <span class="o">+</span> <span class="n">RED_ZONE</span><span class="p">);</span>
+
+    <span class="k">return</span> <span class="n">target_record_stack_bounds</span><span class="p">(</span><span class="n">stack_lo</span><span class="p">,</span> <span class="n">stack_hi</span><span class="p">);</span>
+
+    <span class="c1">#[cfg(not(windows))] #[cfg(not(target_arch = &quot;x86_64&quot;))] #[inline(always)]</span>
+    <span class="n">unsafe</span> <span class="n">fn</span> <span class="n">target_record_stack_bounds</span><span class="p">(</span><span class="n">_stack_lo:</span> <span class="n">uint</span><span class="p">,</span> <span class="n">_stack_hi:</span> <span class="n">uint</span><span class="p">)</span> <span class="p">{}</span>
+    <span class="c1">#[cfg(windows, target_arch = &quot;x86_64&quot;)] #[inline(always)]</span>
+    <span class="n">unsafe</span> <span class="n">fn</span> <span class="n">target_record_stack_bounds</span><span class="p">(</span><span class="n">stack_lo:</span> <span class="n">uint</span><span class="p">,</span> <span class="n">stack_hi:</span> <span class="n">uint</span><span class="p">)</span> <span class="p">{</span>
+        <span class="sr">//</span> <span class="n">Windows</span> <span class="n">compiles</span> <span class="n">C</span> <span class="n">functions</span> <span class="n">which</span> <span class="n">may</span> <span class="n">check</span> <span class="n">the</span> <span class="n">stack</span> <span class="n">bounds</span><span class="o">.</span> <span class="n">This</span>
+        <span class="sr">//</span> <span class="n">means</span> <span class="n">that</span> <span class="k">if</span> <span class="n">we</span> <span class="n">want</span> <span class="n">to</span> <span class="n">perform</span> <span class="n">valid</span> <span class="n">FFI</span> <span class="n">on</span> <span class="n">windows</span><span class="p">,</span> <span class="k">then</span> <span class="n">we</span> <span class="n">need</span>
+        <span class="sr">//</span> <span class="n">to</span> <span class="n">ensure</span> <span class="n">that</span> <span class="n">the</span> <span class="n">stack</span> <span class="n">bounds</span> <span class="n">are</span> <span class="n">what</span> <span class="n">they</span> <span class="n">truly</span> <span class="n">are</span> <span class="k">for</span> <span class="n">this</span>
+        <span class="sr">//</span> <span class="n">task</span><span class="o">.</span> <span class="n">More</span> <span class="n">info</span> <span class="n">can</span> <span class="n">be</span> <span class="n">found</span> <span class="n">at:</span>
+        <span class="sr">//</span>   <span class="n">https:</span><span class="sr">//gi</span><span class="n">thub</span><span class="o">.</span><span class="n">com</span><span class="sr">/mozilla/</span><span class="n">rust</span><span class="sr">/issues/</span><span class="mi">3445</span><span class="c1">#issuecomment-26114839</span>
+        <span class="sr">//</span>
+        <span class="sr">//</span> <span class="n">stack</span> <span class="n">range</span> <span class="n">is</span> <span class="n">at</span> <span class="n">TIB:</span> <span class="nv">%gs:0x08</span> <span class="p">(</span><span class="n">top</span><span class="p">)</span> <span class="ow">and</span> <span class="nv">%gs:0x10</span> <span class="p">(</span><span class="n">bottom</span><span class="p">)</span>
+        <span class="n">asm</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;mov $0, %gs:0x08&quot;</span> <span class="o">::</span> <span class="s">&quot;r&quot;</span><span class="p">(</span><span class="n">stack_lo</span><span class="p">)</span> <span class="o">::</span> <span class="s">&quot;volatile&quot;</span><span class="p">);</span>
+        <span class="n">asm</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;mov $0, %gs:0x10&quot;</span> <span class="o">::</span> <span class="s">&quot;r&quot;</span><span class="p">(</span><span class="n">stack_hi</span><span class="p">)</span> <span class="o">::</span> <span class="s">&quot;volatile&quot;</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<p>Why does this code need <code>#[inline(always)]</code>?
+<div class="gap"></p>
+</div>
+
+<div class="highlight"><pre><span class="n">Ltmp4:</span>
+        <span class="o">.</span><span class="n">cfi_def_cfa_register</span> <span class="nv">%rbp</span>
+    <span class="n">movl</span>    <span class="nv">$3405691582</span><span class="p">,</span> <span class="nv">%eax</span>
+    <span class="c1">## InlineAsm Start</span>
+        <span class="n">movq</span> <span class="nv">$0x60</span><span class="o">+</span><span class="mi">90</span><span class="o">*</span><span class="mi">8</span><span class="p">,</span> <span class="nv">%rsi</span>
+        <span class="n">movq</span> <span class="nv">%rax</span><span class="p">,</span> <span class="nv">%gs:</span><span class="p">(</span><span class="nv">%rsi</span><span class="p">)</span>
+        <span class="c1">## InlineAsm End</span>
+        <span class="n">popq</span>    <span class="nv">%rbp</span>
+        <span class="n">ret</span>
+        <span class="o">.</span><span class="n">cfi_endproc</span>
+</pre></div>
+
+
+<p><a href="https://github.com/mozilla/rust/blob/31a209ca4251126dc03cfbb9f4bbb54f9d296d5d/src/rt/arch/x86_64/_context.S">src/rt/arch/x86_64/_context.S</a></p>
+<div class="highlight"><pre><span class="sr">//</span> <span class="n">swap_registers</span><span class="p">(</span><span class="n">registers_t</span> <span class="o">*</span><span class="n">oregs</span><span class="p">,</span> <span class="n">registers_t</span> <span class="o">*</span><span class="n">regs</span><span class="p">)</span>
+<span class="o">.</span><span class="n">globl</span> <span class="n">SWAP_REGISTERS</span>
+<span class="n">SWAP_REGISTERS:</span>
+        <span class="sr">//</span> <span class="n">n</span><span class="o">.</span><span class="n">b</span><span class="o">.</span> <span class="n">when</span> <span class="n">we</span> <span class="n">enter</span><span class="p">,</span> <span class="n">the</span> <span class="k">return</span> <span class="n">address</span> <span class="n">is</span> <span class="n">at</span> <span class="n">the</span> <span class="n">top</span> <span class="n">of</span>
+        <span class="sr">//</span> <span class="n">the</span> <span class="n">stack</span> <span class="p">(</span><span class="n">i</span><span class="o">.</span><span class="n">e</span><span class="o">.</span><span class="p">,</span> <span class="mi">0</span><span class="p">(</span><span class="nv">%RSP</span><span class="p">))</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">argument</span> <span class="n">is</span> <span class="n">in</span>
+        <span class="sr">//</span> <span class="n">RUSTRT_ARG0_S</span><span class="o">.</span>  <span class="n">We</span>
+        <span class="sr">//</span> <span class="n">simply</span> <span class="n">save</span> <span class="n">all</span> <span class="n">NV</span> <span class="n">registers</span> <span class="n">into</span> <span class="n">oregs</span><span class="o">.</span>
+        <span class="sr">//</span> <span class="n">We</span> <span class="k">then</span> <span class="n">restore</span> <span class="n">all</span> <span class="n">NV</span> <span class="n">registers</span> <span class="n">from</span> <span class="n">regs</span><span class="o">.</span>  <span class="n">This</span> <span class="n">restores</span>
+        <span class="sr">//</span> <span class="n">the</span> <span class="n">old</span> <span class="n">stack</span> <span class="n">pointer</span><span class="p">,</span> <span class="n">which</span> <span class="n">should</span> <span class="n">include</span> <span class="n">the</span> <span class="n">proper</span>
+        <span class="sr">//</span> <span class="k">return</span> <span class="n">address</span><span class="o">.</span> <span class="n">We</span> <span class="n">can</span> <span class="n">therefore</span> <span class="n">just</span> <span class="k">return</span> <span class="n">normally</span> <span class="n">to</span>
+        <span class="sr">//</span> <span class="n">jump</span> <span class="n">back</span> <span class="n">into</span> <span class="n">the</span> <span class="n">old</span> <span class="n">code</span><span class="o">.</span>
+
+        <span class="sr">//</span> <span class="n">Save</span> <span class="n">instruction</span> <span class="n">pointer:</span>
+        <span class="nb">pop</span> <span class="nv">%rax</span>
+        <span class="n">mov</span> <span class="nv">%rax</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_IP</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">RUSTRT_ARG0_S</span><span class="p">)</span>
+
+        <span class="sr">//</span> <span class="n">Save</span> <span class="n">non</span><span class="o">-</span><span class="n">volatile</span> <span class="n">integer</span> <span class="n">registers:</span>
+        <span class="sr">//</span>   <span class="p">(</span><span class="n">including</span> <span class="n">RSP</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%rbx</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_RBX</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%rsp</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_RSP</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%rbp</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_RBP</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%r12</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_R12</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%r13</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_R13</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%r14</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_R14</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%r15</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_R15</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+
+<span class="c1">#if defined(__MINGW32__) || defined(_WINDOWS)</span>
+        <span class="n">mov</span> <span class="nv">%rdi</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_RDI</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="nv">%rsi</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_RSI</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+<span class="c1">#endif</span>
+
+        <span class="sr">//</span> <span class="n">Save</span> <span class="mi">0</span><span class="n">th</span> <span class="n">argument</span> <span class="n">register:</span>
+        <span class="n">mov</span> <span class="n">ARG0</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_ARG0</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+
+        <span class="sr">//</span> <span class="n">Save</span> <span class="n">non</span><span class="o">-</span><span class="n">volatile</span> <span class="n">XMM</span> <span class="n">registers:</span>
+<span class="c1">#if defined(__MINGW32__) || defined(_WINDOWS)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm6</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM6</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm7</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM7</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm8</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM8</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm9</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM9</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm10</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM10</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm11</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM11</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm12</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM12</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm13</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM13</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm14</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM14</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm15</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM15</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+<span class="c1">#else</span>
+        <span class="n">movapd</span> <span class="nv">%xmm0</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM0</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm1</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM1</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm2</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM2</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm3</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM3</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm4</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM4</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+        <span class="n">movapd</span> <span class="nv">%xmm5</span><span class="p">,</span> <span class="p">(</span><span class="n">RUSTRT_XMM5</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG0</span><span class="p">)</span>
+<span class="c1">#endif</span>
+
+        <span class="sr">//</span> <span class="n">Restore</span> <span class="n">non</span><span class="o">-</span><span class="n">volatile</span> <span class="n">integer</span> <span class="n">registers:</span>
+        <span class="sr">//</span>   <span class="p">(</span><span class="n">including</span> <span class="n">RSP</span><span class="p">)</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_RBX</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%rbx</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_RSP</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%rsp</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_RBP</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%rbp</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_R12</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%r12</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_R13</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%r13</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_R14</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%r14</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_R15</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%r15</span>
+
+<span class="c1">#if defined(__MINGW32__) || defined(_WINDOWS)</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_RDI</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%rdi</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_RSI</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%rsi</span>
+<span class="c1">#endif</span>
+
+        <span class="sr">//</span> <span class="n">Restore</span> <span class="mi">0</span><span class="n">th</span> <span class="n">argument</span> <span class="n">register:</span>
+        <span class="n">mov</span> <span class="p">(</span><span class="n">RUSTRT_ARG0</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="n">ARG0</span>
+
+        <span class="sr">//</span> <span class="n">Restore</span> <span class="n">non</span><span class="o">-</span><span class="n">volatile</span> <span class="n">XMM</span> <span class="n">registers:</span>
+<span class="c1">#if defined(__MINGW32__) || defined(_WINDOWS)</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM6</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm6</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM7</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm7</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM8</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm8</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM9</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm9</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM10</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm10</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM11</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm11</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM12</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm12</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM13</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm13</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM14</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm14</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM15</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm15</span>
+<span class="c1">#else</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM0</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm0</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM1</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm1</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM2</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm2</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM3</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm3</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM4</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm4</span>
+        <span class="n">movapd</span> <span class="p">(</span><span class="n">RUSTRT_XMM5</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">),</span> <span class="nv">%xmm5</span>
+<span class="c1">#endif</span>
+
+        <span class="sr">//</span> <span class="n">Jump</span> <span class="n">to</span> <span class="n">the</span> <span class="n">instruction</span> <span class="n">pointer</span>
+        <span class="sr">//</span> <span class="n">found</span> <span class="n">in</span> <span class="n">regs:</span>
+        <span class="n">jmp</span> <span class="o">*</span><span class="p">(</span><span class="n">RUSTRT_IP</span><span class="o">*</span><span class="mi">8</span><span class="p">)(</span><span class="n">ARG1</span><span class="p">)</span>
+</pre></div>
+
+
+<p>Does the <code>jmp</code> instruction create a new process?
+<div class="gap"></p>
+</div>
+
+<p><a href="https://github.com/mozilla/rust/blob/fed48cc861fd858762c1e9b498675bfa4dee2d38/src/libstd/rt/io/native/process.rs">src/libstd/rt/io/native/process.rs</a></p>
+<div class="highlight"><pre><span class="c">#[cfg(unix)]</span>
+fn spawn_process_os(prog: <span class="err">&amp;</span>str, args: <span class="err">&amp;</span>[~str],
+                    env: Option<span class="err">&lt;</span>~[(~str, ~str)]&gt;,
+                    dir: Option<span class="err">&lt;&amp;</span>Path&gt;,
+                    in_fd: c_int, out_fd: c_int, err_fd: c_int) -&gt; SpawnProcessResult {
+    #[fixed_stack_segment]; #[inline(never)];
+
+    use libc::funcs::posix88::unistd::{fork, dup2, close, chdir, execvp};
+    use libc::funcs::bsd44::getdtablesize;
+
+    mod rustrt {
+        #[abi = &quot;cdecl&quot;]
+        extern {
+            pub fn rust_unset_sigprocmask();
+        }
+    }
+
+    #[cfg(windows)]
+    unsafe fn set_environ(_envp: *c_void) {}
+    #[cfg(target_os = &quot;macos&quot;)]
+    unsafe fn set_environ(envp: *c_void) {
+        externfn!(fn _NSGetEnviron() -&gt; *mut *c_void);
+
+        *_NSGetEnviron() = envp;
+    }
+    #[cfg(not(target_os = &quot;macos&quot;), not(windows))]
+    unsafe fn set_environ(envp: *c_void) {
+        extern {
+            static mut environ: *c_void;
+        }
+        environ = envp;
+    }
+
+    unsafe {
+
+        let pid = fork();
+        if pid <span class="nt">&lt; 0</span> <span class="err">{</span>
+            <span class="na">fail</span><span class="err">!(&quot;</span><span class="na">failure</span> <span class="na">in</span> <span class="na">fork:</span> <span class="err">{}&quot;,</span> <span class="na">os::last_os_error</span><span class="err">());</span>
+        <span class="err">}</span> <span class="na">else</span> <span class="na">if</span> <span class="na">pid</span> <span class="nt">&gt;</span> 0 {
+            return SpawnProcessResult {pid: pid, handle: ptr::null()};
+        }
+
+        rustrt::rust_unset_sigprocmask();
+
+        if dup2(in_fd, 0) == -1 {
+            fail!(&quot;failure in dup2(in_fd, 0): {}&quot;, os::last_os_error());
+        }
+        if dup2(out_fd, 1) == -1 {
+            fail!(&quot;failure in dup2(out_fd, 1): {}&quot;, os::last_os_error());
+        }
+        if dup2(err_fd, 2) == -1 {
+            fail!(&quot;failure in dup3(err_fd, 2): {}&quot;, os::last_os_error());
+        }
+        // close all other fds
+        for fd in range(3, getdtablesize()).invert() {
+            close(fd as c_int);
+        }
+
+        do with_dirp(dir) |dirp| {
+            if !dirp.is_null() <span class="err">&amp;&amp;</span> chdir(dirp) == -1 {
+                fail!(&quot;failure in chdir: {}&quot;, os::last_os_error());
+            }
+        }
+
+        do with_envp(env) |envp| {
+            if !envp.is_null() {
+                set_environ(envp);
+            }
+            do with_argv(prog, args) |argv| {
+                execvp(*argv, argv);
+                // execvp only returns if an error occurred
+                fail!(&quot;failure in execvp: {}&quot;, os::last_os_error());
+            }
+        }
+    }
+}
+</pre></div>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 13: The Internet
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/index.html">cs4414: Operating Systems </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/pages/forum.html"><b>Forum</b></a></li>
+                                <li><a href="/">&middot</a></li>
+                                <li><a href="/pages/ps0.html">PS0</a></li>
+                                <li><a href="/pages/ps1.html">PS1</a></li>
+                                <li><a href="/pages/ps2.html">PS2</a></li>
+                                <li><a href="/pages/ps3.html">PS3</a></li>
+                                <li><a href="/pages/ps4.html"><b>PS4</b></a></li>
+                                <li><a href="/">&middot</a></li>
+                                <li><a href="/pages/pages.html"><b>Pages</b></a></li>
+                                <li><a href="/pages/classes.html"><b>Classes</b></a></li>
+                                <li><a href="https://www.google.com/calendar/embed?src=7ibtm6lnt88vl00h7a0e8n0bc4%40group.calendar.google.com&ctz=America/New_York"><b>Calendar</b></a></li>
+                                <li><a href="//aml3.github.io/RustTutorial/">Tutorial</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 13: The Internet">
+                                        Class 13: The Internet
+                                </a>
+                                                        </h1>
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted: </span>
+<abbr class="published" title="2014-03-06T00:00:00">
+    Thu 06 March 2014
+</abbr>
+<!-- <span class="quietlabel">by</span>
+<a href="/author/david-evans.html">David Evans</a>
+-->
+<!--
+<span class="label">Category</span>
+<a href="/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+<!--
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/tag/operating-systems.html">operating systems</a>
+	<a href="/tag/scheduling.html">scheduling</a>
+	<a href="/tag/mutual-exclusion.html">mutual exclusion</a>
+-->
+</footer><!-- /.post-info -->                </div>
+                <p><div class="todo">
+<b>Enjoy your break!</b>
+</div></p>
+<p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/32006892" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe><br>
+<a href="//www.youtube.com/playlist?list=PLvpsxlEF9cP3xjzQ8Qo2JI3LTCkwA4f09">Videos</a>
+</center></p>
+<h2>Projects</h2>
+<p><center>
+<iframe width="640" height="360" src="//www.youtube-nocookie.com/embed/hELYWgAsYH0?list=PLvpsxlEF9cP3xjzQ8Qo2JI3LTCkwA4f09" frameborder="2" allowfullscreen></iframe>
+</center></p>
+<p>Start thinking about what you want to do for your final project.  The
+only requirement is that your project be <em>fun</em>, <em>relevant</em>, <em>technically
+interesting</em>, and <em>useful</em> (or at least very strong on two of these).
+You can work with any size team you want.  If you have a good idea for a
+project and prefer to work on it instead of PS4, you can arrange to do
+this by convincing me your project is worthwhile by 19 March.</p>
+<p>For inspiration, see <a href="/0/pages/final-projects.html">Last Semester's cs4414 Projects</a>.</p>
+<h1>Some Spring Break Reading</h1>
+<p>Here are some (optional but highly recommended!) readings to get you in the mood for post-Spring Break kernel hacking:</p>
+<ul>
+<li>
+<p><a href="//www.computerhistory.org/atchm/gary-kildall-40th-anniversary-of-the-birth-of-the-pc-operating-system/">Gary Kildall and the 40th Anniversary of the Birth of the PC Operating System</a> (David Laws, Computer History Museum)</p>
+</li>
+<li>
+<p><a href="//www.zdnet.com/servo-inside-mozillas-mission-to-reinvent-the-web-browser-for-the-multi-core-age-7000026606/">Servo: Inside Mozilla's mission to reinvent the web browser for the
+  multi-core
+  age</a>
+  (ZDNet, 24 February 2014)</p>
+</li>
+<li>
+<p>Sandvine's <a href="https://www.sandvine.com/downloads/general/global-internet-phenomena/2013/2h-2013-global-internet-phenomena-report.pdf">Global Internet Phenomena Report</a></p>
+</li>
+</ul>
+<h1>Benchmarking for Customers</h1>
+<p><center>
+<iframe width="640" height="360" src="//www.youtube-nocookie.com/embed/SvWwozIOMbI?list=PLvpsxlEF9cP3xjzQ8Qo2JI3LTCkwA4f09" frameborder="0" allowfullscreen></iframe>
+</center></p>
+<p>What does it mean to <em>cheat</em> on a benchmark?
+<div class="gap">
+</div></p>
+<p>How should competitive benchmarks be designed to prevent cheating?
+<div class="gap"></p>
+</div>
+
+<h1>Networks</h1>
+<p><center>
+<iframe width="640" height="360" src="//www.youtube-nocookie.com/embed/Qw0ZNFMYfvs?list=PLvpsxlEF9cP3xjzQ8Qo2JI3LTCkwA4f09" frameborder="0" allowfullscreen></iframe>
+</center></p>
+<p>What should you do if you want to reduce the <em>latency</em> of your web
+server for important clients in Charlottesville?</p>
+<div class="gap">
+
+</div>
+
+<p>What should you do if you want to increase the <em>bandwidth</em> of your web
+server for important clients in Charlottesville?
+<div class="gap"></p>
+</div>
+
+<p>Why is it useful to have different protocol layers in a network?</p>
+<div class="gap">
+
+</div>
+
+<p>What are the drawbacks of having different protocol layers?
+<div class="gap"></p>
+</div>
+
+<p><center>
+<iframe width="640" height="360" src="//www.youtube-nocookie.com/embed/fc8Zt_rHnAA?list=PLvpsxlEF9cP3xjzQ8Qo2JI3LTCkwA4f09" frameborder="0" allowfullscreen></iframe>
+</center></p>
+<p>How does the Internet prevent <em>zombie packets</em>?</p>
+<div class="gap">
+
+</div>
+
+<p>For your zhtta server, which protocol layer is most inefficient?</p>
+<div class="gap">
+
+</div>
+
+<p><strong>Challenge.</strong> Find a host on the Internet whose latency from
+  Charlottesville is higher than the latency to reach Bussleton,
+  Australia.  (Post in comments below.)</p>
+<h1>Bandwidth</h1>
+<p><center>
+<iframe width="640" height="360" src="//www.youtube-nocookie.com/embed/j5SYaURMhHI?list=PLvpsxlEF9cP3xjzQ8Qo2JI3LTCkwA4f09" frameborder="0" allowfullscreen></iframe>
+</center></p>
+<p>What has higher bandwidth, a fiber-optic cable or an ocean liner?
+<div class="gap"></p>
+</div>
+
+<p>What can you do to improve bandwidth?
+<div class="gap">
+</div></p>
+<h1>Switching</h1>
+<p><center>
+<iframe width="640" height="360" src="//www.youtube-nocookie.com/embed/rFEszV6Uw94?list=PLvpsxlEF9cP3xjzQ8Qo2JI3LTCkwA4f09" frameborder="0" allowfullscreen></iframe>
+</center></p>
+<p>What are the advantages and disadvantages of packet switching compared to circuit switching?
+<div class="gap">
+</div></p>
+<p>What is an internetwork?
+<div class="gap">
+</div></p>
+<p>Who "invented" the "Internet"?
+<div class="gap">
+</div></p>
+<h1>Links</h1>
+<p><a href="//packets.robbiehott.com">History of Packets</a> by Robbie Hott</p>
+<p>Tim Berners-Lee's <a href="//www.w3.org/People/Berners-Lee/Kids.html"><em>Answers for Young
+People</em></a>:</p>
+<blockquote>
+<p><strong>So do you think the Web is basically been a good idea or a bad one?</strong></p>
+</blockquote>
+<p><em>Some people point out that the Web can be used for all the wrong
+things. For downloading pictures of horrible, gruesome, violent or
+obscene things, or ways of making bombs which terrorists could use.</em></p>
+<p><em>Other people say how their lives have been saved because they found out
+about the disease they had on the Web, and figured out how to cure it.</em></p>
+<p><em>I think the main thing to remember is that any really powerful thing can
+be used for good or evil. Dynamite can be used to build tunnels or to
+make missiles. Engines can be put in ambulances or tanks. Nuclear power
+can be used for bombs or for electrical power.</em></p>
+<p><em>So what is made of the Web is up to us. You, me, and everyone else.</em></p>
+<p><em>Here is my hope.</em></p>
+<p><em>The Web is a tool for communicating.</em></p>
+<p><em>With the Web, you can find out what other people mean. You can find out
+where they are coming from.</em></p>
+<p><em>The Web can help people understand each other.</em></p>
+<p><em>Think about most of the bad things that have happened between people in
+your life. Maybe most of them come down to one person not understanding
+another. Even wars.</em></p>
+<p><em>Let's use the web to create neat new exciting things.</em></p>
+<p><em>Let's use the Web to help people understand each other.</em></p>
+<div id="disqus_thread"></div>
+
+<script type="text/javascript">
+        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+        var disqus_shortname = 'rust-class'; // required: replace example with your forum shortname
+    var disqus_url = '/class-13-the-internet.html';
+
+        /* * * DON'T EDIT BELOW THIS LINE * * */
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+</script>
+
+<noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
+<p><a href="//disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a></p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Spring 2014<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

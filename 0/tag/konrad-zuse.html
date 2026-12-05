@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>cs4414: Operating Systems / Fall 2013 - Konrad Zuse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      	<section id="sidebar">
+          <p>
+	    <a href="//www.virginia.edu"><b>University&nbsp;of&nbsp;Virginia</b></a>
+	    Fall&nbsp;2013<br>
+	    <a href="//www.cs.virginia.edu/evans/">David&nbsp;Evans</a>
+	  </p>
+	  <p>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/spring2014.html"><b>Spring 2014 Course</b></a></h3>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/syllabus.html">Syllabus</a> &middot; <a href="https://piazza.com/virginia/fall2013/cs4414">Forum</a></h3>
+<h3><a href="./pages/course-wrapup.html">Fall 2013 Wrapup</a></h3>
+	  <div class="separator"></div>
+	  <h3>Problem Sets</h3>
+<ul>
+<li>	  <a href="./pages/ps1.html">1:&nbsp;zhttpo&nbsp;web&nbsp;server</a>
+	<li>  <a href="./pages/ps2.html">2:&nbsp;gash&nbsp;shell</a>
+<li>	  <a href="./pages/ps3.html">3:&nbsp;Zhtta&nbsp;web&nbsp;server</a>  
+<li>	  <a href="./pages/project.html">4: Project</a> &middot; <a href="./pages/final-projects.html">Results</a>
+</ul>
+<ul>
+<li> <a href="./pages/challenges.html">Challenges</a>
+</ul>
+
+	  <div class="separator"></div>
+	  <h3><A href="./pages/schedule.html">Classes</a></h3>
+<ul>
+<li> <a href="./class-1-what-is-an-operating-system.html">1: OS</a>
+<li> <a href="./class-2-getting-started-with-rust.html">2: Rust</a>
+<li> <a href="./class-3-zero-to-a-billion-in-486-years.html">3: First Billion</a>
+<li> <a href="./class4.html">4: Processes</a> 
+<li> <a href="./class5.html">5: Shells</a>
+<li> <a href="./class-7-what-the-pointers-in-rust.html">7: Memory Management</a>
+<li> <a href="./class-8-git-yer-pointers-here.html">8: Rust Pointers</a> 
+<li> <a href="./class-9-multi-tasking-map.html">9: Multi-Tasking</a>
+<li> <a href="./class-10-scheduling.html">10: Scheduling</a>
+<li> <a href="./class-11-smarter-scheduling.html">11: Smarter Scheduling</a> 
+<li> <a href="./class-12-synchronization.html">12: Synchronization</a>
+<li> <a href="./class-13-reflections-on-rusting-rust.html">13: Trust</a>
+<li> <a href="./class-14-web-server-scheduling.html">14: Server Scheduling</a> 
+<li> <a href="./class-15-benchmarking.html">15: Benchmarking</a> 
+<li> <a href="./class-16-applefanning.html">16: Access Control</a>
+<li> <a href="./class-17-trick-or-treat-protocols.html">17: Trick-or-Treat</a>
+<li> <a href="./class-18-sim-card-exploitation.html">18: Nohl on SIM Cards</a>
+<li> <a href="./class-19-making-a-process.html">19: Making a Process</a>
+<li> <a href="./class-20-crossing-into-kernel-space.html">20: System Calls</a>
+<li> <a href="./class-21-virtual-memory.html">21: Virtual Memory</a>
+<li> <a href="./class-22-putting-a-fork-in-fork.html">22: Fork in Depth</a>
+<li> <a href="./class-23-authentication-pitfalls.html">23: Zhou on SSO</a>
+<li> <a href="./class-24-storage.html">24: Storage Systems</a>
+<li> <a href="./class-25-tom-pinckney.html">25: Scaling eBay</a>
+<li> <a href="./class-26-invent-the-future.html">26: Invent the Future</a>
+<li> <a href="./class-27-project-presentations.html">27: Project Demos</a>
+</ul>
+	  <div class="separator"></div>
+<ul>
+<li>
+<a href="./pages/using-materials.html">Using These Materials</a>
+</ul>
+
+	</section>
+</section>
+
+<section id="mainbody">
+
+<div class="phighlight">This is the archived Fall 2013 version of the course.  For the most recent version, see <a href="//rust-class.org">//rust-class.org</a>.</div>
+
+
+                
+        <div class="article">
+                <h1><a href="/0/class-3-zero-to-a-billion-in-486-years.html">Class 3: Zero to a Billion in 4.86 Years</a></h1>
+                <div class="well small"><footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-09-04T00:00:00">
+    Wed 04 September 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/operating-systems.html">operating systems</a>
+	<a href="/0/tag/processes.html">processes</a>
+	<a href="/0/tag/abstractions.html">abstractions</a>
+	<a href="/0/tag/android.html">Android</a>
+	<a href="/0/tag/microsoft.html">Microsoft</a>
+	<a href="/0/tag/linus-torvalds.html">Linus Torvalds</a>
+	<a href="/0/tag/linux.html">Linux</a>
+	<a href="/0/tag/leibniz.html">Leibniz</a>
+	<a href="/0/tag/foxp2.html">FOXP2</a>
+	<a href="/0/tag/konrad-zuse.html">Konrad Zuse</a>
+	<a href="/0/tag/bletchley-park.html">Bletchley Park</a>
+	<a href="/0/tag/winston-churchill.html">Winston Churchill</a>
+	<a href="/0/tag/alan-turing.html">Alan Turing</a>
+	<a href="/0/tag/colossus.html">Colossus</a>
+	<a href="/0/tag/grace-hopper.html">Grace Hopper</a>
+	<a href="/0/tag/david-letterman.html">David Letterman</a>
+	<a href="/0/tag/sage.html">SAGE</a>
+	<a href="/0/tag/peter-norvig.html">Peter Norvig</a>
+	<a href="/0/tag/multiprogramming.html">Multiprogramming</a>
+	<a href="/0/tag/multics.html">MULTICS</a>
+	<a href="/0/tag/fernando-corbato.html">Fernando Corbato</a>
+	<a href="/0/tag/unix.html">UNIX</a>
+	<a href="/0/tag/minix.html">Minix</a>
+	<a href="/0/tag/john-lions.html">John Lions</a>
+	<a href="/0/tag/andy-tanenbaum.html">Andy Tanenbaum</a>
+	<a href="/0/tag/peter-neumann.html">Peter Neumann</a>
+</footer><!-- /.post-info --></div>
+                 
+                   <div class="content"><p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/26142351"
+width="476" height="400" frameborder="0" marginwidth="0"
+marginheight="0" scrolling="no"></iframe></p>
+<p></center></p>
+<h3>This Week</h3>
+<p>Two momentous events in operating systems happened this week:</p>
+<ul>
+<li><strong>Billionth</strong> Android device was activated.</li>
+<li>Microsoft bought Nokia's phone business (for a relative pittance).</li>
+</ul>
+<h3>How did we get here?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide03.png"></td>
+<td><em>The long-awaited HTC Dream, the first commercial handset running Google’s Android operating system, will be coming to T-Mobile as the G1 for $179 on October 22nd. Featuring a 3-inch touchscreen, internet navigation buttons and a full QWERTY keypad, the smartphone market has finally broken free of Symbian, Windows Mobile and the sweet clutches of fruit companies.</em><br></br>Mark Wilson, <a href="//gizmodo.com/5053264/t+mobile-g1-full-details-of-the-htc-dream-android-phone"><em>Gizmondo</em></a>, 23 Sept 2008</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide04.png"></td>
+<td>Data from <a href="//www.mobilephonedevelopment.com/archives/507">Symbian Market Round-Up</a> (Symbian was a partnership of several companies, dominated by Nokia.)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide05.png"></td>
+<td><a href="//www.businessinsider.com/google-hit-1-billion-android-activations-2013-9">Google Just Passed 1 Billion Android Activations</a><br></br><a href="https://plus.google.com/+SundarPichai/posts/NeBW7AjT1QM">Sundar Pichai's announcements</a><br></br>Microsoft paid $7.2B (<a href="https://www.google.com/finance?chdnp=1&amp;chdd=1&amp;chds=1&amp;chdv=1&amp;chvs=maximized&amp;chdeh=0&amp;chfdeh=0&amp;chdet=1378411200000&amp;chddm=563314&amp;chls=IntervalBasedLine&amp;q=NYSE:NOK&amp;ntsp=1&amp;ei=a88oUqiNE8LF0gHvgwE">(all of) Nokia was worth about $40B five years ago</a>) and lost $15B in market value on the news.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide06.png"></td>
+<td>One Billion Android activations in less than five years!<br></br>That's one for every seven humans.  (I have about 8, so obviously they are not fairly distributed.)</td>
+</tr>
+</tbody>
+</table>
+<p><em>How did we get to the first one?</em></p>
+<h3>Operating Systems Pre-History</h3>
+<p><em>How far back do we need to go to understand it?</em></p>
+<p><center><img class="bigslide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide07.png"></center></p>
+<p>Nearly everything that happens is the result of things that happened in the past.  Let's start at the very beginning...</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide08.png"></td>
+<td>Tools <em>amplify</em> our natural abilities.  Tools go back long before humans: <a href="//news.softpedia.com/news/Humans-and-Chimpanzees-Learned-to-Use-Tools-From-a-Common-Ancestor-46941.shtml">Humans and Chimpanzees Learned to Use Tools from a Common Ancestor</a><br></br>Android grew from open tools that were developed primarily for altruistic reasons.  Our ancestors have been altruistic for some time: <a href="//www.plosbiology.org/article/info:doi/10.1371/journal.pbio.0050184">Spontaneous Altruism by Chimpanzees and Young Children</a> <br></br>Buildling complex systems requires working in large teams.  Insects figured that out long before primates evolved.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide09.png"></td>
+<td>Homanids evolved really powerful brains.  Speculatively, the most important step was a mutation to the FOXP2 gene that enabled the ability to use recursive languages.  Unlike the finite languages, non-human primates are able to learn, recursive languages allow infinitely many things to be expressed and understood from a small number of rules.  As a computer scientist, I really hope this is true, but the science is very shaky and like most things in biology, the real story is probably much more complex. <a href="//www.sciencedirect.com/science/article/pii/S0960982207020659"><em>The Derived FOXP2 Variant of Modern Humans Was Shared with Neandertals</em></a>, <a href="//genome.wellcome.ac.uk/doc_wtd020797.html"><em>The FOXP2 Story</em></a></td>
+</tr>
+</tbody>
+</table>
+<p>Bigger brains and language enabled us to communicate and share knowledge
+and operate in larger groups, and get better at dominating our
+environment.  Eventually, we got so good at it to develop cooking so we
+didn't need to spend most of our time chewing, and agriculture so we
+didn't need to spend most of our time chasing food around and could
+invest in permanent settlements, growing to civilizations large enough
+to require complex taxation systems (and motivating the development of
+the mathematics needed to implement them).  </p>
+<p>By a few thousand years ago, we had gotten so absurdly and unimaginably
+efficient as a species that we could afford to have a handful of members
+who were completely unproductive - not producing a single calorie of food,
+or even ruling over others who did.  So rich, by the 1500s, in fact, to
+be able to support people with the two most unproductive roles
+imaginable: <em>professors</em> and <em>lawyers</em>!  Our next major advance was done by
+someone who was both: <a href="//en.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz">Gottfried Wilhelm von Leibniz</a>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide10.png"></td>
+<td>By the 1600s, humans had started to make significant computing machines. Leibniz built machines that could do encryption and perform all the basic arithmetic operations.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide11.png"></td>
+<td>A few other computing machines were built around this time (e.g., <a href="//en.wikipedia.org/wiki/Pascal%27s_calculator">Blaise Pascal's</a> and <a href="//en.wikipedia.org/wiki/Wilhelm_Schickard]">Wilhelm Schickard's</a>, but it was Gottfried Leibniz who made the huge intellectual and pragmatic leap to see the computing machines could be <em>universal</em>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide12.png"></td>
+<td>Although 1679 seems like a long time ago, its only 15 academic generations (which happen much more quickly than biological ones).  I'm honored to have Leibniz as my <a href="//www.cs.virginia.edu/~evans/academic-roots.html">academic great<sup>14</sup>-grandparent</a>!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide13.png"></td>
+<td>At this point, we're intellectually 99.9999% of the way there to the first Android activation.  (Okay, I'm counting getting from the origin of the universe to human language as about 99.99% of the way.)  Actually achieving Leibniz' vision of universal computing machines, though, will take a few hundred more years of advances in physics, machinery, and mathematics.</td>
+</tr>
+</tbody>
+</table>
+<h2>The Path to Practical Computers</h2>
+<p>Big engineering projects require big resources.  War is a great way to
+advance technology, especially war that puts a cultures very survival at
+stake.  Its too bad it requires so much death, suffering and destruction
+to provide the focus, motivation, and concerted resources to do really
+big things.  (Some have <a href="//www.ted.com/talks/andrew_mcafee_are_droids_taking_our_jobs.html#385170">argued more
+compellingly</a>
+that the only real important development in human history was the
+invention of the steam engine and the industrialization it led to.)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide14.png"></td>
+<td>By 1941, Konrad Zuse had built a working "Turing-complete" computer.  (Of course, we can't really talk about any <em>physical machine</em> as being truly universal, since its capabilities are limited by finite memory and operating time.  But, extrapolating Zuse's design to a machine with unlimited memory and time, it would be a universal computing machine.)   Zuse was not an overt Nazi, but was working in Berlin funded by the Nazi government.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide15.png"></td>
+<td>For context, this is what the world looked like in 1941. Other than that little spec of blue in the North Atlantic, pretty much the rest of the then-industrialized world was either controlled by the Axis, in a pact with them (Soviet Union), or at best neutral (USA). A few thousand people were working at a small manor and dozen hastily built huts at Bletchley Park, midway between Oxford and Cambridge, building machines that could do operations useful for cryptanalysis, but nothing close to the capabilities of the Z3.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide16.png"></td>
+<td>This is Bletchley Park, now a <a href="//www.bletchleypark.org.uk/">wonderful museum</a>. <a href="//www.cs.virginia.edu/~evans/pictures/bletchley/">See more pictures from my 2004 visit.</a></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide17.png"></td>
+<td>A group of four people working there, including most famously Alan Turing, circumvented the chain of command and wrote a letter directly to Prime Minister Churchill.  The letter explained some of the impediments to their effective work and asked for help with resources (e.g., "We are intercepting quite a substantial proportion of wireless traffic in the Middle East which cannot be picked up by our intercepting stations here... Owing to shortage of trained typists, however, and the fatigue of our present decoding staff, we cannot get all this traffic decoded. This has been the state of affairs since May. Yet all that we need to put matters right is about twenty trained typists.").  Anyone who wants to see how to write an effective funding proposal should stop now, and <a href="//www.maths.ed.ac.uk/~aar/turingletter.pdf">go read the entire two page letter</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide18.png"></td>
+<td>I'll keep you in suspense as to how Churchill responded to the letter (although I'm guessing even non-history majors among you have some idea how the overall story turns out!), to get back to Zuse's efforts in Germany.  Requests for support to develop a successor to the Z3 were denied as "strategically unimportant".  (Despite the picture on the slide, it is unlikely that these requests ever reached the level of the F&uuml;hrer.)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide19.png"></td>
+<td>Churchill's response to Turing's letter: <em>ACTION THIS DAY</em>.  Turing and colleagues got everything they needed.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide20.png"></td>
+<td>By 1943, Bletchly Park had built Colossus, a (somewhat) programmable computing machine used to break the Lorenz cipher the Nazi's used to communicate between their major conqured capitols across Europe.  For more on the amazing story of Colossus, see <a href="https://www.udacity.com/course/viewer#!/c-cs387/l-48735205/m-48730169">this segment from my Applied Cryptography class</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide21.png"></td>
+<td>By the end of World War II, a number of programmable computing machines were under development, including the <a href="//en.wikipedia.org/wiki/ENIAC">ENIAC</a>, designed by John Mauchly and J. Presper Eckert at the University of Pennsylvania to calculate artillery tables for the US Army.</td>
+</tr>
+</tbody>
+</table>
+<h2>The First Operating Systems</h2>
+<p>Although there are many possible definitions of an operating system, <a href="/0/class-1-what-is-an-operating-system.html">we defined</a> an <em>operating system</em> (strictly) as a system that both (1) provides abstractions to hardware resources, and (2) manages how programs use those resources.  </p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide22.png"></td>
+<td>To decide if the ENIAC had an <em>operating system</em>, we need to understand how it was <em>programmed</em>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide23.png"></td>
+<td>Here's how to assign the value <tt>6</tt> to a memory location in the ENIAC.  Whether or not something provides an abstraction is a fairly fuzzy question, but you can be pretty confident that if programming the hardware requires the operator to <em>stand back</em>, it does not provide an abstraction to hardware resources.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide24.png"></td>
+<td>The "great Hop forward" in programming abstractions, was the idea that instead of controlling the hardware directly, we could write programs (that is, <em>compilers</em>) that produce the machine-level programs for us given programs written in a higher-level language.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide25.png"></td>
+<td>Admiral Grace Hopper was amazing. Check out <a href="//www.youtube.com/watch?v=1-vcErOPofQ">her showing David Letterman what a nanosecond is</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide26.png"></td>
+<td>Definitely making progress, but not quite ready to activate Android.  In particular, we don't yet have an operating system by our definition: need to manage resource use, not just provide abstractions.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide27.png"></td>
+<td>It took one more imminent threat to survival to accelerate the progress toward our first Android activation.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide28.png"></td>
+<td>In the days before ICBMs, the military's main fear was that a single bomber could fly over the Arctic to reach a US city and obliterate it with an atomic bomb. Attempting to prevent this required radar far more sophisticated than anything developed during WWII, including the ability to track a single incoming bomber across multiple radar stations.  This required really powerful computing, where speed was of the essence.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide29.png"></td>
+<td>Here's the program for SAGE.  Hopefully none of the cards have hanging chads. (For comparison, the 1.0 version of the Linux kernel was 4.7MB.)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide30.png"></td>
+<td>Batch processing runs one program at a time.  An operator sets up the program in the computer and starts the program, which has full control over all the machine hardware until it finishes.  The operator collects the result, and sets up the computer to run the next program.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide31.png"></td>
+<td>For the things people wanted to do with computers in the 1950s, batch processing really isn't as bad as it sounds. People were cheap, relative to the cost of the computer, so it wasn't a big deal to have lots of people wasting time.  But computers were really really expensive!  When the program needed to do something slow, like read some data from a tape, it was a huge waste of an expensive resource for the computer to be sitting around waiting.  (Some people around this time were crazy enough to start thinking about <a href="//www.youtube.com/watch?v=USyoT_Ha_bA">interactive computing</a>...but that's another story.)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide32.png"></td>
+<td>I'm not sure what the relative numbers were like for these machines, but probably not that different from what they are today.  Getting data from slow memory isn't just a bit of a waste of the processor - each disk read is about 8 million wasted instructions: <a href="//norvig.com/21-days.html">Peter Norvig's numbers every programmer should know</a>.  (These are from 2001, and selected from the full list.  You'll come up with an updated list later in the course. <a href="https://www.youtube.com/watch?v=PI8Fo1vzUPM">Only a fool would go all-in against Peter Norvig, though.</a>)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide33.png"></td>
+<td>So, we need a way to stop wasting all those valuable computers sitting around waiting for tapes to spin.  The solution is to run another program instead of just waiting.</td>
+</tr>
+</tbody>
+</table>
+<h2>Real Operating Systems</h2>
+<p>To do this we need a <em>real operating system</em>.  We need a way to allow
+multiple programs to share one expensive computer, but provide each
+program with the <em>process abstraction</em>, that it owns the whole computer,
+and is running on it just like it would be if it were running as a batch
+process.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide34.png"></td>
+<td>If we are going to run multiple programs on one computer without them interfering with each other, we need one special program that can control how the other programs run.  This <em>kernel</em> has special access to the hardware and must be able to do some things the other programs cannot do.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide35.png"></td>
+<td>The first really significant operating system to provide a real process abstraction was MULTICS, developed starting in 1964 at MIT (with lots of partners).</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide36.png"></td>
+<td>In many ways, MULTICS was arguably better than the operating system you are running today to view this page.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide37.png"></td>
+<td>So, why did it take forty more years before the first Android activation?</td>
+</tr>
+</tbody>
+</table>
+<h2>Computing for Everyone</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide38.png"></td>
+<td>If you wanted to run MULTICS in 1969, you needed a truly astounding amount of memory!  We're talking scores of kilobytes (nearly half as much memory as the picture of this slide!)  In 1969, this cost about $3.5M (that was back when a million dollars was still a lot of money).</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide39.png"></td>
+<td>Smaller computers, though, were starting to get cheap enough that big enough companies with national monopolies could even afford to have ones just for engineers to play with.  At Bell Labs, Dennis Ritchie and Ken Thompson got access to a PDP-7 and wanted to play a space game they had played on MULTICS (Bell Labs had been a partner for the MULTICS project from 1964-1969) on it.  Unfortunately, it only had about 4K of memory, so there was no way to run any of the MULTICS code on it.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide40.png"></td>
+<td>So, they had to build something much simpler. <br></br>"My guess is that some AT&amp;T lawyers eventually decided that the punned name (Unics) did not reflect well on the corporate image, and insisted that it be changed it to Unix. But that's only a guess." - <a href="//www.csl.sri.com/users/neumann/">Peter Neumann</a></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide41.png"></td>
+<td>Unix basically gave up almost everything good about MULTICS to fit into the available memory.  They couldn't even fit the B language on it, so had to invent a simpler language, C, and built a compiler for it (saving space by doing things like changing the assignment operator from the sensible <tt>:=</tt> to the mathematically confusing <tt>=</tt>, saving hundreds of bytes of storage at the bane of millions of future CS students).<br></br>But, Unix could run on machines that organizations other than just the Department of Defense could afford!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide42.png"></td>
+<td>It was even better than that: AT&amp;T was subject to a consent decree to resolve anti-trust issues with their telephony monopoly.  They were barred from entering the computer market, and required the license anything they developed to anyone who wanted it.  Unix spread like kitkats through academic computer science departments.  John Lions, an Austrailian professor, wrote a book that explained the Unix source code.  <a href="//pdos.csail.mit.edu/6.828/2012/overview.html">MIT's graduate operating systems engineering course</a> still basically uses it today!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide43.png"></td>
+<td>By the end of the 1970s, AT&amp;T's legal and business situation had changed, and they decided it was time to try and make some money off Unix.  They disallowed using the Unix source code in classes, and blocked the use of Lions' book.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide44.png"></td>
+<td>People still wanted to teach about operating systems by using actual implementations. <a href="//www.cs.vu.nl/~ast/">Andrew Tanenbaum</a> wrote a tiny operating system, MINIX, and a textbook including its (copyrighted) source code.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide45.png"></td>
+<td>A few years later, a student in Finland got an IBM PC and decided to start writing a new OS as a hobby.  He decided to avoid using any MINIX code, so his hobby system wouldn't be encumbered by any copyrights.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide46.png"></td>
+<td>Despite some flaws in his design, Linus persisted.  We'll talk more about different OS designs in later classes, but the main issue is how much code should be in the kernel, running with the special privileges.  Linux' monolithic kernel runs the entire operating system in supervisor mode, increasing the risk of bugs in code with supervisor privileges.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide47.png"></td>
+<td>Linux 1.0 was released in 1994 (176,000 lines of C code). It was licensed under an open source license that allows anyone to use and modify the code, including for commercial purposes, so long as they continue to distribute the modified source code.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide48.png"></td>
+<td>Many developers built systems based on the Linux kernel.   Andy Rubin and colleagues started building an operating system targeted for mobile devices on the Linux kernel starting in 2003, with the goal of building a smartphone OS to compete with Symbian.  Google acquired Android in 2005.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide49.png"></td>
+<td>Its been an amazing 13.8 Billion years!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide50.png"></td>
+<td>From nothing, to a world where an operating system can be on a billion devices in in five years, and a senator can play on-line poker instead of having to listen to <a href="//www.theguardian.com/world/2013/sep/04/john-mccain-poker-iphone-syria-debate">boring discussions about whether or not to bomb other countries</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class3/slides/Slide52.png"></td>
+<td>Evolution is often mispresented as an inevitable path of progress leading to the ultimate goal of humanity.  Lots of things about our current computing ecosystem seem inevitable and unchangable, but the actual story is much more meandering and serendipitious.  Science and engineering play a large and important role, but so do politics, law, marketing, and individual acts of wisdom, kindness, and foolishness.</td>
+</tr>
+</tbody>
+</table>
+<h2><center>The Moral?</center></h2>
+<p><strong>War and scarity are powerful motivators, but in the long run, <em>openness</em> and <em>altruism</em> always win.</strong></p>
+<p>Its a really exciting time in computing!  The next new platform to reach
+a billion devices should take much less than five years, and we probably
+haven't yet heard of it.</p>
+<div class="discussion">
+
+<em>Am I too optimistic?  Too pesimistic?  Did I miss some important events in this story?  Will the next billion-install
+platform be built by Mozilla, Samsung, or some 19-year old Mumbaikar?  Will it be based on an emasculated
+version of a 1960s system and programmed in a language designed to fit
+in 4K?</em>
+</div>
+
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p>Do <em>at least three</em> of these six choices by Monday:</p>
+<ul>
+<li>Vote in the <a href="https://piazza.com/virginia/fall2013/cs4414">poll about the playing poker in the Senate
+picture</a>.  </li>
+<li>Watch Bret Victor's <a href="//worrydream.com/dbx/">The Future of
+Programming</a> (talk at DBX conference, 30
+July 2013)</li>
+<li>Watch <a href="//www.youtube.com/watch?v=1-vcErOPofQ">Grace Hopper on the David Letterman
+show</a> (2 October 1986)</li>
+<li>Read Fernando J. Corbató's Turing Award Talk, <a href="//larch-www.lcs.mit.edu:8001/~corbato/turing91/"><em>On Building Systems
+that Will Fail</em></a></li>
+<li>Read some <a href="//www.multicians.org/multics-stories.html">Multicians' stories</a></li>
+<li>Watch Andrew McAfee's talk on <a href="//www.ted.com/talks/andrew_mcafee_are_droids_taking_our_jobs.html"><em>Are Droids Taking our jobs?</em></a> (its really about the big history of human innovation and progress)</li>
+</ul>
+<p>Assignments due: <a href="/0/pages/ps1.html"><strong>Problem Set 1</strong></a> is due on Tuesday, September 10 (11:59pm).</p>
+<div class="endaction"></div></div>
+                                        </div>
+        <hr />
+        
+                                <section id="content" class="body">
+                <h1>Pages</h1>
+
+                                        <li><a href="/0/pages/challenges.html">Challenges</a></li>
+                                        <li><a href="/0/pages/course-wrapup.html">Course Wrapup</a></li>
+                                        <li><a href="/0/pages/final-projects.html">Final Projects</a></li>
+                                        <li><a href="/0/pages/final-survey.html">Final Survey</a></li>
+                                        <li><a href="/0/pages/github.html">Getting Started with Github</a></li>
+                                        <li><a href="/0/pages/irc.html">IRC</a></li>
+                                        <li><a href="/0/pages/problem-set-3-zhtta-server-benchmarking.html">Problem Set 3 - Zhtta Server - Benchmarking</a></li>
+                                        <li><a href="/0/pages/project.html">Project</a></li>
+                                        <li><a href="/0/pages/project-ideas.html">Project Ideas</a></li>
+                                        <li><a href="/0/pages/ps1.html">Problem Set 1 - zhttpto Web Server</a></li>
+                                        <li><a href="/0/pages/ps1-comments-comments.html">Comments on PS1 Comments</a></li>
+                                        <li><a href="/0/pages/ps1-reference.html">Problem Set 1 Reference Solution</a></li>
+                                        <li><a href="/0/pages/ps2.html">Problem Set 2 - The Good Auld Shell</a></li>
+                                        <li><a href="/0/pages/ps3.html">Problem Set 3 - Zhtta Server</a></li>
+                                        <li><a href="/0/pages/removed.html">Page Removed</a></li>
+                                        <li><a href="/0/pages/schedule.html">Schedule</a></li>
+                                        <li><a href="/0/pages/spring2014.html">Enrolling for Spring 2014</a></li>
+                                        <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                        <li><a href="/0/pages/using-materials.html">Using Materials</a></li>
+                                        <li><a href="/0/pages/using-rust-for-an-undergraduate-os-course.html">Using Rust for an Undergraduate OS Course</a></li>
+                                        <li><a href="/0/pages/virtualbox.html">VirtualBox</a></li>
+                                        <li><a href="/0/pages/working-on-github-in-cs4414.html">Working on Github in cs4414</a></li>
+                                </section>
+              <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

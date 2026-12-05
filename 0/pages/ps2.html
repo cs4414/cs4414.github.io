@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Problem Set 2 - The Good Auld Shell</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content" class="body">
+      <div class="phighlight">This is from the Fall 2013 version of the course.  For the most recent version,
+      try <a href="/pages/ps2.html">/pages/ps2.html</a>.</div>
+        <h1 class="entry-title">Problem Set 2 - The Good Auld Shell</h1>
+                <div class="due">
+Due: 8:59pm on Monday, 30 September.  
+</div>
+
+<div class="poem">
+That good auld shell of Wah-<span class="shell">who</span>-wah,<br>
+We'll bash it o'er and o'er.<br>
+<br>
+It <span class="shell">touch es</span> our <span class="shell">head</span> and <span class="shell">greps</span> our <span class="shell">dirs</span>
+To <span class="shell">split</span> them <span class="shell">tee</span> and <span class="shell">tar</span>.
+<br>
+<span class="shell">test -d Virginia ; echo $?</span><br>
+<span class="shell">where more</span> is <A href="//www.gnu.org/software/bash/">Bourne-Again</a><br>
+<span class="shell">less</span> <span class="shell">su</span>  <span class="shell">join xargs |& cron aspell</span><br>
+<span class="shell">for</span> <span class="shell">ls -t | tail -1 > vi</span>.
+<br>
+Wha-<span class="shell">who</span>-wha</br>
+<span class="shell">!!</span><br> 
+<br>
+<span class="shell">traceroute 128.143.22.36</span><br>
+<span class="shell">id -p ray</span></br>
+<span class="shell">!!</span></br>
+<span class="shell">fsck; !mount -u VA!</span>
+</div>
+
+<p>Note the earlier deadline time to ensure you are well-rested for class
+the following morning.  In addition to the on-line submission, you will
+schedule a time to do a demo with Dave, Purnam, or Weilin.  </p>
+<p><a href="https://docs.google.com/forms/d/1LTwnXiA7RSy3yak6R98JMROLgVlIZIOGsZmkhBUbBXw/viewform">Submission
+Form</a><br />
+<a href="//cs4414.simplybook.me/sheduler/manage/event/1/">Scheduling Demos</a></p>
+<h2>Purpose</h2>
+<p>The goals of this assignment are to:</p>
+<ul>
+<li>
+<p>Learn about process abstractions provided by MULTICS and its
+  successors, and how they are used in Linux and its derivatives.</p>
+</li>
+<li>
+<p>Understand how to create and manage processes by implementing a simple shell.</p>
+</li>
+<li>
+<p>Do our part to help reduce the chances that <a href="//www.insidehighered.com/news/2007/11/15/virginia">homophobic
+  chants</a> will
+  occur at UVa football games (although it is not clear this assignment
+  will improve the overall quality or tastefullness of such chants).
+  (Note: if you can get the stadium to use this version of the lyrics on
+  the Jumbotron, you don't have to take the midterm.  Sorry, its harder
+  to earn credit at UVa than <a href="//www.nytimes.com/1984/01/04/sports/sports-people-prank-pays-off.html">at
+  Caltech</a>.)</p>
+</li>
+</ul>
+<p><strong>Collaboration Policy.</strong> For this problem set, you are expected to
+work with one other student in the class.  You may select your own
+partner (but will be required to work with someone else on the next
+assignment).  If you don't already have a partner, use the <a href="https://piazza.com/virginia/fall2013/cs4414">Piazza
+forum</a>.</p>
+<p>You and your partner should work together in a way that is efficient and
+collaborative, and ensures that both of you understand everything in the
+code you submit.  You could choose to use <a href="//en.wikipedia.org/wiki/Pair_programming">pair
+programing</a> if you want,
+but it is also fine to discuss together a plan for the assignment, work
+independently on different parts of the project, then explain and do
+code reviews on each others work after.</p>
+<p>As part of the grading for this assignment, you will be a short demo
+with one of the course staff, and both partners will be expected to be
+able to answer questions about how your code works.</p>
+<p>Please note that only one of you need to create the private repository
+for this problem set, the other member should work in the same
+repository as a collaborator.</p>
+<p>In addition to working directly with your partner, you should feel free
+to discuss the problems, provide coding help, and ask for help with any
+students in the class (or anyone else in the world, for that matter), so
+long as you don't to it in a way that is detrimental to your own or
+anyone else's learning.  You can do this in person, using the Piazza
+forum, using the <code>#cs4414</code> and <code>#rust</code> IRC channels, or any other
+communication medium you find most effective.</p>
+<h1>Getting Started</h1>
+<p>Before continuing with this assignment, you should find a teammate and 
+<strong>one of you</strong> should:</p>
+<ol>
+<li>Set up the private repository named 'cs4414-ps2'.</li>
+<li>Add your teammate and 'cs4414uva' as the collaborators.</li>
+<li>Clone the empty private repository to your working environment. Instead of <em>mygithubname</em> below, use your github username.</li>
+</ol>
+<div class="highlight"><pre>    git clone https://github.com/mygithubname/cs4414-ps2.git
+</pre></div>
+
+
+<ol>
+<li>Get the starting code for ps2.  </li>
+</ol>
+<div class="highlight"><pre>    git remote add course https://github.com/cs4414/ps2.git
+    git pull course master
+    git push --tags origin master
+</pre></div>
+
+
+<p>After finishing these steps, everyone in the team should have access to your own <code>cs4414-ps2</code> 
+repository that contains starting code for ps2.</p>
+<h2>Background</h2>
+<p>A <em>shell</em> is a program that provides an interface for users of an
+operating system to access the services of a kernel and launch other
+programs.</p>
+<p>In some documents, operating system shells may include both command-line
+shell (e.g., bash and what you will build for this assignment) and
+graphical shell (e.g. Windows Shell). However, you are just required to
+design and implement a simple interactive shell that provides a
+command-line interface (CLI) to the operating system.</p>
+<p>A simple interactive shell can just accept commands in interactive
+mode. Batch mode is not required even though it has become a common
+feature of modern OS shells.</p>
+<p>The most popular text-based shell today is Bourne-Again shell (bash),
+which can be found on most GNU/Linux and Mac OS X systems (this is the
+default shell that runs when you open a Terminal on a Mac).</p>
+<h2>Exploring Processes</h2>
+<p>For the short answer (prose) questions, you should create a file
+<code>answers.md</code> in your <code>cs4414-ps2</code> repository. The first lines of your
+<code>answers.md</code> file should be:</p>
+<div class="highlight"><pre>Title: Problem Set 2 Answers
+Authors: &lt;your names&gt;
+</pre></div>
+
+
+<p>Start a bash shell on your computer (if you are running Mac OS X or some
+other Unix variant natively, you should be able to do this directly; if
+you are using Windows, you may do this on Ubuntu inside VirtualBox, but
+the results will be less interesting).</p>
+<div class="exercise">
+
+<p><b>Exercise 1.</b> Run <tt>ps aux</tt> in the bash shell to see the processes that
+are running. Visit the Piazza forum and post something interesting you
+learn from this (that hasn't already been contributed by another student
+there) in the "Exercise 1: What you learned from ps aux" forum thread.</p>
+</div>
+
+<div class="exercise">
+
+<p><b>Exercise 2.</b> Use <tt>top</tt> (like I demoed in class) to examine how the
+resources are being used on your computer.  Try running some programs
+like a web browser, playing a video, and running a large system build
+(for example, you could get the latest version of the Rust sources from 
+<a
+href="https://github.com/mozilla/rust.git"><em>https://github.com/mozilla/rust.git)</em></a>
+and use that instead of the Rust 0.7 version for this assignment).
+While you do, watch which processes are getting to run and which are
+sleeping.  </p>
+<p>Is your operating system doing a good job allocating resources?
+Describe something interesting you observed or learned by doing the 
+"Exercise 2: What you learned from top" forum thread.</p>
+</div>
+
+<h2>The Good Auld Shell</h2>
+<p>For this assignment, we have provided starting code for a simple
+interactive shell in <code>gash.rs</code>.  It is enough to start processes
+running, but not much else.  The only internal command is 'exit', and it
+can only run external programs in foreground mode.  For this assignment,
+you will modify gash to include some common and useful shell features,
+similar to those provided by bash.</p>
+<p>Compile and run the shell. You should see the gash prompt on your screen:<br />
+<code>gash&gt;</code><br />
+Now try launching some programs using gash.  For example, try running <code>uname -a</code> to 
+view your system information.  You should see something like:</p>
+<div class="highlight"><pre>gash&gt; uname -a
+Linux xuweilin-530U3BI-530U4BI-530U4BH 3.2.0-52-generic #78-Ubuntu SMP Fri Jul 26 16:21:44 UTC 2013 x86_64 x86_64 x86_64 GNU/Linux
+</pre></div>
+
+
+<h2>Add internal commands</h2>
+<p>Before working on process management, warm up by adding some basic
+internal commands for gash. At this point, the only internal command of
+gash is <code>exit</code>, which is really not sufficient for an OS shell.</p>
+<p>For the next problem, you are required to implement two internal commands on gash:</p>
+<ul>
+<li><code>cd</code>: change the working directory of gash</li>
+<li><code>history</code>: list the commands you typed on gash</li>
+</ul>
+<p>If you are not familiar with these commands, try them in the bash shell
+to get a sense of what they do.  (The bash versions of these commands
+can take options that allow them to do more complex things, but it is
+not expected for you to implement any of those options.)</p>
+<div class="problem">
+
+<p><b>Problem 1.</b> (modify <span class="file">gash.rs</span>) 
+<br>
+Modify the gash code so it supports the internal <code>cd</code> and <code>history</code> commands.
+   </div></p>
+<h2>Running programs in the background</h2>
+<p>For the next problem, your goal is to enable the program launched by
+gash to run in background mode. This feature is very necessary in a
+multi-programming operating system.  For example, you can use
+gash to run a <em>zhttpto</em> server in the background, and continue to use the
+shell to run other programs.  This is very cool!  Without background
+processes, you could only have one program running at a time in a shell,
+and would need to run many shells to run many programs.</p>
+<p>The syntax for running a program in the background is to add an
+ampersand (&amp;) at the end of the command.  For example, </p>
+<div class="highlight"><pre><span class="n">gash</span><span class="o">&gt;</span> <span class="o">./</span><span class="n">zhttpto</span> <span class="o">&amp;</span>
+</pre></div>
+
+
+<p>starts a zhptto server running in the background.  Note that you get the
+gash prompt back after this and can run another command, but the zhttpto
+server is still running.  (Try this in the bash shell to see the desired
+behavior that you will implement in your shell.)</p>
+<div class="problem">
+
+<p><b>Problem 2.</b> (modify <span class="file">gash.rs</span>) 
+<br>
+Modify the gash code so it supports running programs in the background. </p>
+<p><strong>Warning/hint:</strong> This is a tough problem and you should think carefully
+about how to do it before starting to write code.  You may need to call
+glibc functions such as <code>fork()</code> and <code>execv()</code> in unsafe blocks in Rust
+(but its best if you can figure out a way to avoid this).</p>
+</div>
+
+<div class="discuss">
+
+<p><strong>Challenging ("optional") question:</strong> Suppose you are running a zhttpto server on a machine that is open to
+the rest of the Internet.  Is there anyway for someone with only an
+external connection to your host (that is, they can just send requests
+over the Internet to your zhttpto server) to determine if your server is
+running as a foreground or background process?  (If you have ideas on
+this, post them in the "Discussion 1: External Detection" Piazza post.)</p>
+</div>
+
+<h2>I/O Redirection and Pipes</h2>
+<p>One useful feature most shells provide is input/output (I/O) redirection
+which allows you to connect two programs (and iteratively, connect any
+number of programs).  For example, if you ask someone to run your simple
+zhttpto as a service, she might use this command to save all of the
+output as a log file while running it in the background: </p>
+<div class="highlight"><pre><span class="nv">$</span> <span class="err">./</span><span class="nv">zhttpto</span> <span class="o">&gt;</span> <span class="o">./</span><span class="n">zhttpto</span><span class="o">.</span><span class="nb">log</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span> <span class="o">&amp;</span>
+</pre></div>
+
+
+<p>The command redirects standard output (stdout) to <span class="filename">./zhttpto.log</span> and
+redirects the standard error (stderr) stream to standard output.  Thus,
+all of the output that you can see on the screen in foreground mode will
+be redirected to <span class="filename">./zhttpto.log</span>. </p>
+<p>You are not expected to spend much time on parsing arguments, so your
+gash does not have to handle complex arguments like <code>2&gt;&amp;1</code>, but I/O
+redirection using the basic <code>&lt;</code> and <code>&gt;</code> operators should work.</p>
+<div class="problem">
+
+<p><b>Problem 3.</b> Modify your gash code to support I/O redirection for the standard output
+and standard input streams using <code>&lt;</code> and <code>&gt;</code>.</p>
+</div>
+
+<p>A similar feature is a pipe, which, like the I/O redirects is useful for
+connecting multiple programs, allows us to do it without needing to go
+through files.  </p>
+<p>Unix is designed to allow users to perform many complex operations by
+combining lots of simple programs using pipes.  For example, we used <code>ps
+aux | wc -l</code> to count the number of processes running.  This connects
+the output produced by <code>ps aux</code> to the input to <code>wc -l</code>.
+You can use pipes to connect multiple programs.  For example, 
+<code>./zhttpto | grep User-Agent | uniq | wc -l</code> should count the number of
+unique user agent strings seen by your server.  (Aside: if you are
+wondering why you might care, see
+<a href="https://panopticlick.eff.org/">https://panopticlick.eff.org/</a> to get a
+sense of how many browsers share your User Agent string.)</p>
+<div class="problem">
+<b>Problem 4.</b> Modify the gash code so it supports piping using `|`.
+</div>
+
+<div class="exercise">
+<b>Exercise 3.</b> Now that you have both pipes and redirects working,
+you should be able to make some creative shell commands.  Come up with
+an interesting way to combine small programs to accomplish something
+useful or interesting, and post it in the Piazza forum for Exercise 3:
+Fun With Pipes and Redirects.
+</div>
+
+<h2>Signal Handling</h2>
+<p>At this point, gash can now run your zhttpto program well in either the
+foreground or background. However, when you try to close zhttpto by
+pressing <code>Ctrl-C</code> or <code>Ctrl-Z</code>, you will find that not only zhttpto exits
+as expected, gash also exits! In order to solve this problem, you need
+to add signal handling in gash code.</p>
+<p>Figure out what happens (in the bash shell) when you press <code>Ctrl-C</code> and
+<code>Ctrl-Z</code>.  What's the difference between these two signals?  For all
+signals in Unix, which is the most powerful one to stop process? And how
+can you do that?  (You don't need to write up answers to these, but
+should think about them and discuss them with your teammate.  Feel free
+to also discuss in the forums.)</p>
+<div class="problem">
+
+<p><b>Problem 5.</b> [Optional Challenge: <em>we have not
+figured out a reasonable way to do this in Rust, so you should consider
+this problem an "optional challenge" problem.  But, we hope some
+students will come up with good solutions to it.</em>]</p>
+<p>Modify the gash code to support signal handling for
+<code>Ctrl-C</code> to have the behavior that it kills the current process, but
+does not exit the gash shell.  If this is done correctly, you should be
+able to start a zhttpto server in the background, then run a command
+like <code>tail -f gash.rs</code> (which never completes).  When you use <code>Ctrl-C</code>
+to kill the tail process, the zhttpo server running in the background
+should continue running, and you should get a new gash prompt and be
+able to run more commands.  </p>
+</div>
+
+<h2>Extra Features</h2>
+<div class="problem">
+
+<p><b>Problem 6.</b> Popular shells like bash provide many other features
+(e.g., command completion, but not very well), but there are also many
+features I would like in a shell that bash doesn't provide.  For this
+question, its up to you to decide what you would like to add to your
+shell and to add it.  It could be something that other shells already
+provide, or something more creative and interesting.  The most obvious
+thing would be to add support for <code>Ctrl-Z</code> behavior and other commands
+to make it useful, but I'm hoping most teams will come up with more
+interesting ideas than that!</p>
+</div>
+
+<h3>Submission and Demos</h3>
+<p>Once you decide to submit your project for grading after commiting some
+code and documents, you should add a tag on your code repository with a
+version number, and submit your assignment by providing the
+corresponding URL using the form (not yet posted) for PS2.  </p>
+<p>In addition to submitting using the form, you will also schedule a demo
+at which you will present your (hopefully working!) gash shell to one of
+the course staff and answer questions about how you did it.  Both team
+members are expected to be able to answer questions about how you
+implemented your shell at the demos.</p>
+<p><a href="https://docs.google.com/forms/d/1LTwnXiA7RSy3yak6R98JMROLgVlIZIOGsZmkhBUbBXw/viewform">Submission Form</a><br />
+<a href="//cs4414.simplybook.me/sheduler/manage/event/1/">Scheduling Demos</a></p>
+<h3>Teaser</h3>
+<p>We will use both web server and shell in Problem Set 3 to build the ztta
+server (which, among other things, will include functionality similar to
+Apache server-side-includes that can run shell commands).</p>
+<p><div class="credits">
+This assignment was created by Weilin Xu, Purnam Jantrania, and David Evans for University&nbsp;of&nbsp;Virginia cs4414 Fall 2013.
+   </div></p>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

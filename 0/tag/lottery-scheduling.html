@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>cs4414: Operating Systems / Fall 2013 - lottery scheduling</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      	<section id="sidebar">
+          <p>
+	    <a href="//www.virginia.edu"><b>University&nbsp;of&nbsp;Virginia</b></a>
+	    Fall&nbsp;2013<br>
+	    <a href="//www.cs.virginia.edu/evans/">David&nbsp;Evans</a>
+	  </p>
+	  <p>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/spring2014.html"><b>Spring 2014 Course</b></a></h3>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/syllabus.html">Syllabus</a> &middot; <a href="https://piazza.com/virginia/fall2013/cs4414">Forum</a></h3>
+<h3><a href="./pages/course-wrapup.html">Fall 2013 Wrapup</a></h3>
+	  <div class="separator"></div>
+	  <h3>Problem Sets</h3>
+<ul>
+<li>	  <a href="./pages/ps1.html">1:&nbsp;zhttpo&nbsp;web&nbsp;server</a>
+	<li>  <a href="./pages/ps2.html">2:&nbsp;gash&nbsp;shell</a>
+<li>	  <a href="./pages/ps3.html">3:&nbsp;Zhtta&nbsp;web&nbsp;server</a>  
+<li>	  <a href="./pages/project.html">4: Project</a> &middot; <a href="./pages/final-projects.html">Results</a>
+</ul>
+<ul>
+<li> <a href="./pages/challenges.html">Challenges</a>
+</ul>
+
+	  <div class="separator"></div>
+	  <h3><A href="./pages/schedule.html">Classes</a></h3>
+<ul>
+<li> <a href="./class-1-what-is-an-operating-system.html">1: OS</a>
+<li> <a href="./class-2-getting-started-with-rust.html">2: Rust</a>
+<li> <a href="./class-3-zero-to-a-billion-in-486-years.html">3: First Billion</a>
+<li> <a href="./class4.html">4: Processes</a> 
+<li> <a href="./class5.html">5: Shells</a>
+<li> <a href="./class-7-what-the-pointers-in-rust.html">7: Memory Management</a>
+<li> <a href="./class-8-git-yer-pointers-here.html">8: Rust Pointers</a> 
+<li> <a href="./class-9-multi-tasking-map.html">9: Multi-Tasking</a>
+<li> <a href="./class-10-scheduling.html">10: Scheduling</a>
+<li> <a href="./class-11-smarter-scheduling.html">11: Smarter Scheduling</a> 
+<li> <a href="./class-12-synchronization.html">12: Synchronization</a>
+<li> <a href="./class-13-reflections-on-rusting-rust.html">13: Trust</a>
+<li> <a href="./class-14-web-server-scheduling.html">14: Server Scheduling</a> 
+<li> <a href="./class-15-benchmarking.html">15: Benchmarking</a> 
+<li> <a href="./class-16-applefanning.html">16: Access Control</a>
+<li> <a href="./class-17-trick-or-treat-protocols.html">17: Trick-or-Treat</a>
+<li> <a href="./class-18-sim-card-exploitation.html">18: Nohl on SIM Cards</a>
+<li> <a href="./class-19-making-a-process.html">19: Making a Process</a>
+<li> <a href="./class-20-crossing-into-kernel-space.html">20: System Calls</a>
+<li> <a href="./class-21-virtual-memory.html">21: Virtual Memory</a>
+<li> <a href="./class-22-putting-a-fork-in-fork.html">22: Fork in Depth</a>
+<li> <a href="./class-23-authentication-pitfalls.html">23: Zhou on SSO</a>
+<li> <a href="./class-24-storage.html">24: Storage Systems</a>
+<li> <a href="./class-25-tom-pinckney.html">25: Scaling eBay</a>
+<li> <a href="./class-26-invent-the-future.html">26: Invent the Future</a>
+<li> <a href="./class-27-project-presentations.html">27: Project Demos</a>
+</ul>
+	  <div class="separator"></div>
+<ul>
+<li>
+<a href="./pages/using-materials.html">Using These Materials</a>
+</ul>
+
+	</section>
+</section>
+
+<section id="mainbody">
+
+<div class="phighlight">This is the archived Fall 2013 version of the course.  For the most recent version, see <a href="//rust-class.org">//rust-class.org</a>.</div>
+
+
+                
+        <div class="article">
+                <h1><a href="/0/class-11-smarter-scheduling.html">Class 11: Smarter Scheduling</a></h1>
+                <div class="well small"><footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-10-03T00:00:00">
+    Thu 03 October 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/scheduling.html">scheduling</a>
+	<a href="/0/tag/operating-systems.html">operating systems</a>
+	<a href="/0/tag/linux.html">linux</a>
+	<a href="/0/tag/priority-inversion.html">priority inversion</a>
+	<a href="/0/tag/stride-scheduling.html">stride scheduling</a>
+	<a href="/0/tag/lottery-scheduling.html">lottery scheduling</a>
+</footer><!-- /.post-info --></div>
+                 
+                   <div class="content"><p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/26835562" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe><br>
+  (Sorry, my laptop malfunctioned today, so there are no scribbles on the slides which may not fully make sense without them.)
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p>For your PS2 demo, your team <strong>should be ready with your shell running
+on one of your laptops at the appointed demo time</strong>.  If there is
+another team scheduled after you and you wasted time by not having
+things ready to go at your appointed start time, we will cut your demo
+short so the next team does not need to wait.  If your demo is scheduled
+with Dave, you should come to my office, Rice 507.  Thursday and Friday
+morning demos with Weilin will be held in Rice 514.  Friday afternoon
+demos with Purnam will be in Rice 204.</p>
+<p>Start making contributions to the <b><em>Norvig Numbers</em></b>.  You
+should claim the number you want to work on by <a
+href="https://piazza.com/virginia/fall2013/cs4414">posting in the
+forum</a>, but your contribution should be a link to a github repository
+containing your code and a README file that explains why the number is
+important and how your code estimates it.  Everyone should have made
+some meaningful contribution to this by the end of Thanksgiving break,
+but if you use a sensible scheduling algorithm you will do it sooner!</p>
+<p>The midterm exam will be posted on Thursday, 10 October and due on
+Monday, 14 October.  It will be open resources (except for other humans)
+and untimed.  You should not be surprised if questions from the notes
+appear on the midterm.  It is fine (and encouraged!) to discuss those
+questions in the course forum before the midterm is posted (but not
+during the midterm).</p>
+<div class="endaction"></div>
+
+<h2>Revised Course Schedule</h2>
+<p>PS3 (zhtta) will be due by 8:59pm on Monday, 28 October (not 10 October
+as originally scheduled).</p>
+<p>There is no PS4.  After PS3, you will work on an open ended project due
+the last day of class (5 December).  <strong>Note:</strong> if you already have a
+great idea for a project that will be more worthwhile for you than PS3,
+you can make a case for doing that instead of PS3 also.</p>
+<h2>Peter Norvig's Numbers Every Programmer Should Know</h2>
+<p>Original essay: <a href="//norvig.com/21-days.html">Teach Yourself Programming in Ten
+Years</a> (from 2001)</p>
+<blockquote>
+<p><em>So it may be that 10,000 hours, not 10 years, is the magic
+  number. (Henri Cartier-Bresson (1908-2004) said "Your first 10,000
+  photographs are your worst," but he shot more than one an hour.)
+  Samuel Johnson (1709-1784) thought it took even longer: "Excellence in
+  any department can be attained only by the labor of a lifetime; it is
+  not to be purchased at a lesser price." And Chaucer (1340-1400)
+  complained "the lyf so short, the craft so long to lerne." Hippocrates
+  (c. 400BC) is known for the excerpt "ars longa, vita brevis", which is
+  part of the longer quotation "Ars longa, vita brevis, occasio
+  praeceps, experimentum periculosum, iudicium difficile", which in
+  English renders as "Life is short, [the] craft long, opportunity
+  fleeting, experiment treacherous, judgment difficult." Although in
+  Latin, ars can mean either art or craft, in the original Greek the
+  word "techne" can only mean "skill", not "art".</em></p>
+</blockquote>
+<p>Approximate timing for various operations on a typical PC:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>execute typical instruction</td>
+<td>1/1,000,000,000 sec = 1 ns</td>
+</tr>
+<tr>
+<td>fetch from L1 cache memory</td>
+<td>0.5 ns</td>
+</tr>
+<tr>
+<td>branch misprediction</td>
+<td>5 ns</td>
+</tr>
+<tr>
+<td>fetch from L2 cache memory</td>
+<td>7 ns</td>
+</tr>
+<tr>
+<td>Mutex lock/unlock</td>
+<td>25 ns</td>
+</tr>
+<tr>
+<td>fetch from main memory</td>
+<td>100 ns</td>
+</tr>
+<tr>
+<td>send 2K bytes over 1Gbps network</td>
+<td>20,000 ns</td>
+</tr>
+<tr>
+<td>read 1MB sequentially from memory</td>
+<td>250,000 ns</td>
+</tr>
+<tr>
+<td>fetch from new disk location (seek)</td>
+<td>8,000,000 ns</td>
+</tr>
+<tr>
+<td>read 1MB sequentially from disk</td>
+<td>20,000,000 ns</td>
+</tr>
+<tr>
+<td>send packet US to Europe and back</td>
+<td>150 ms = 150,000,000 ns</td>
+</tr>
+</tbody>
+</table>
+<h1></h1>
+<p>To make a continually updated and useful list:</p>
+<ul>
+<li><strong>Define and justify a number that you think it is important for
+  programmers to know</strong>.</li>
+<li><strong>Write a program</strong> that can estimate that number (e.g., Wil's <em>Kernel
+  Timer Interval</em> program)</li>
+</ul>
+<p>You may work alone, or in teams as large as you want (so long as the
+value of what you do scales with at least the square root of the team
+size).  To avoid duplication and encourage sharing, post in the Piazza
+forum thread the number you want to work on.</p>
+<h2>Premptive Priority Scheduling</h2>
+<ul>
+<li>Always run the <em>highest priority process</em> that is ready to run</li>
+<li><em>Round-robin</em> schedule among equally high, ready to run, highest-priority
+processes</li>
+</ul>
+<p>What are the advantages and disadvantages of preemptive priority
+scheduling?</p>
+<div class="gap">
+
+</div>
+
+<p>What really happened on Mars?  <a href="//research.microsoft.com/en-us/um/people/mbj/mars_pathfinder/authoritative_account.html">Glen Reeve's account</a></p>
+<div class="gap">
+
+</div>
+
+<p>Is priority inheritance a good solution?</p>
+<div class="gap">
+
+</div>
+
+<h2>Lottery Scheduling</h2>
+<p>Carl Waldspurger's PhD dissertation: <a href="//www.waldspurger.org/carl/papers/phd-mit-tr667.pdf"><em>Lottery and Stride Scheduling:
+Flexible Proportional-Share Resource
+Management</em></a>
+(If you are considering going to grad school and want a good model of
+what a PhD involves, this is the best example I know of a dissertation
+worth reading.)</p>
+<blockquote>
+<p><em>Number one will be your dissertation. Almost everyone hates their
+dissertation by the time they're done with it. The process inherently
+tends to produce an unpleasant result, like a cake made out of whole
+wheat flour and baked for twelve hours. Few dissertations are read with
+pleasure, especially by their authors.  But thousands before you have suffered through writing a
+dissertation. And aside from that, grad school is close to
+paradise. Many people remember it as the happiest time of their
+lives. And nearly all the rest, including me, remember it as a period
+that would have been, if they hadn't had to write a dissertation.</em></p>
+<p>Paul Graham,
+  <a href="//www.paulgraham.com/college.html"><em>Undergraduation</em></a>.  </p>
+</blockquote>
+<h2>Stride Scheduling</h2>
+<p>What are the advantages of stride scheduling over lottery scheduling?</p>
+<div class="gap">
+
+</div>
+
+<h2>Linux Scheduler</h2>
+<p>What were the problems with the Linux <em>O</em>(<em>N</em>) scheduler?</p>
+<div class="gap">
+
+</div>
+
+<p>What were the problems with the Linux <em>O</em>(1) scheduler?
+<div class="gap"></p>
+</div>
+
+<p><a href="//www.ibm.com/developerworks/linux/library/l-completely-fair-scheduler/">Inside the Linux 2.6 Completely Fair Scheduler: Providing fair access to CPUs since 2.6.23</a><br />
+<a href="//people.redhat.com/mingo/cfs-scheduler/sched-design-CFS.txt">CFS Scheduler Design</a> and <a href="//lwn.net/Articles/230501/">Announcement</a></p></div>
+                                        </div>
+        <hr />
+        
+                                <section id="content" class="body">
+                <h1>Pages</h1>
+
+                                        <li><a href="/0/pages/challenges.html">Challenges</a></li>
+                                        <li><a href="/0/pages/course-wrapup.html">Course Wrapup</a></li>
+                                        <li><a href="/0/pages/final-projects.html">Final Projects</a></li>
+                                        <li><a href="/0/pages/final-survey.html">Final Survey</a></li>
+                                        <li><a href="/0/pages/github.html">Getting Started with Github</a></li>
+                                        <li><a href="/0/pages/irc.html">IRC</a></li>
+                                        <li><a href="/0/pages/problem-set-3-zhtta-server-benchmarking.html">Problem Set 3 - Zhtta Server - Benchmarking</a></li>
+                                        <li><a href="/0/pages/project.html">Project</a></li>
+                                        <li><a href="/0/pages/project-ideas.html">Project Ideas</a></li>
+                                        <li><a href="/0/pages/ps1.html">Problem Set 1 - zhttpto Web Server</a></li>
+                                        <li><a href="/0/pages/ps1-comments-comments.html">Comments on PS1 Comments</a></li>
+                                        <li><a href="/0/pages/ps1-reference.html">Problem Set 1 Reference Solution</a></li>
+                                        <li><a href="/0/pages/ps2.html">Problem Set 2 - The Good Auld Shell</a></li>
+                                        <li><a href="/0/pages/ps3.html">Problem Set 3 - Zhtta Server</a></li>
+                                        <li><a href="/0/pages/removed.html">Page Removed</a></li>
+                                        <li><a href="/0/pages/schedule.html">Schedule</a></li>
+                                        <li><a href="/0/pages/spring2014.html">Enrolling for Spring 2014</a></li>
+                                        <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                        <li><a href="/0/pages/using-materials.html">Using Materials</a></li>
+                                        <li><a href="/0/pages/using-rust-for-an-undergraduate-os-course.html">Using Rust for an Undergraduate OS Course</a></li>
+                                        <li><a href="/0/pages/virtualbox.html">VirtualBox</a></li>
+                                        <li><a href="/0/pages/working-on-github-in-cs4414.html">Working on Github in cs4414</a></li>
+                                </section>
+              <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

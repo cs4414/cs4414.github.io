@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 16: AppleFanning
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This is the archived Fall 2013 version of the course.<br>For the most recent version,
+  see <a href="/class-16-applefanning.html">/class-16-applefanning.html</a>.</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 16: AppleFanning">
+                                        Class 16: AppleFanning
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-10-24T00:00:00">
+    Thu 24 October 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/security.html">security</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/27539143"
+width="476" height="400" frameborder="0" marginwidth="0"
+marginheight="0" scrolling="no"></iframe>
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p><a
+href="/pages/ps3.html">Problem Set 3</a> is due
+<strike>Monday, 28 October</strike>.  (As students noted in class today,
+England qualified for the world cup during the PS3 assignment, so the
+class holiday extends the deadline for PS3 to <strong>Tuesday, 29 October at
+11:59pm.</strong>)</p>
+<p>Everyone should have received an email with their midterm results (and
+other recorded grades so far).  If you didn't get it, send me email
+(<em>evans@cs.virginia.edu</em>).  If you already sent me email but
+didn't get a response yet, please let me know after class today.</p>
+<div class="endaction"></div>
+
+<h2>Project</h2>
+<p><strong>4 Nov</strong>: Project Proposals (more details posted soon)</p>
+<p><strong>18 Nov</strong>: Project Design Reviews</p>
+<p><strong>5 Dec</strong>: Project Demos</p>
+<p>Do something that is <strong>fun</strong> (for you to do, and others to see),
+<strong>relevant</strong> (to the class), <strong>technically interesting</strong> (to you and
+me), and <strong>useful</strong> (at least to you, hopefully to many).  You probably
+can’t maximize all of these!  It is okay to sacrifice one or two of them
+to increase others.  A good project should be strong on at least 2 of
+these, which is much better than being mediocre of all four.</p>
+<h3>Examples</h3>
+<p>The examples are provided to hopefully give you some ideas for the kinds
+of things that might be possible, but you should not view them as
+guidelines or suggestions.  Also, note that you have a lot more time
+(almost six weeks compared to 2-3) and background than these students,
+so should be able to do something much better.</p>
+<p><a href="//www.cs.virginia.edu/~evans/cs3102/?page_id=324"><strong>Conveying Complexity Highlights from
+CS3102</strong></a>
+including:</p>
+<p><center><br />
+<p>
+<object width="480" height="385"><param name="movie"
+value="//www.youtube.com/v/GSIodz9GWxc&#038;hl=en_US&#038;fs=1&#038;rel=0"></param><param
+name="allowFullScreen" value="true"></param><param
+name="allowscriptaccess" value="always"></param><embed
+src="//www.youtube.com/v/GSIodz9GWxc&#038;hl=en_US&#038;fs=1&#038;rel=0"
+type="application/x-shockwave-flash" allowscriptaccess="always"
+allowfullscreen="true" width="480" height="385"></embed></object><br />
+<a href="//www.youtube.com/watch?v=GSIodz9GWxc">A Downfall Parody:
+P = NP</a> [Video]<br />
+by Arthur Gordon, Allison Gurlitz, Stephen Lam, Eugene Moy<br />
+<b>Note:</b> Definitely worth clicking the <a href="//www.youtube.com/watch?v=GSIodz9GWxc">YouTube link</a> to see the comments.
+</p>
+<object width="480" height="385"><param name="movie"
+value="//www.youtube.com/v/PeRRF3jrHbQ&#038;hl=en_US&#038;fs=1&#038;"></param><param
+name="allowFullScreen" value="true"></param><param
+name="allowscriptaccess" value="always"></param><embed
+src="//www.youtube.com/v/PeRRF3jrHbQ&#038;hl=en_US&#038;fs=1&#038;"
+type="application/x-shockwave-flash" allowscriptaccess="always"
+allowfullscreen="true" width="480" height="385"></embed></object><br />
+<a href="//www.youtube.com/watch?v=PeRRF3jrHbQ">Mario &#8211;
+Determinism vs. Nondeterminism</a> [video]<br />
+by Navid Hosseini, John Koelling, Trung Tran, and Ben Powell
+</p>
+</center></p>
+<p><a href="//blog.udacity.com/2012/05/winners-of-udacitys-cs101-contest.html"><strong>Winners of Udacity CS101
+  Contest</strong></a>
+  including <a href="//youdacity.appspot.com/">In-Video Word Search</a> and
+  <a href="//davedavefind.appspot.com/">DaveDaveFind</a>
+  <a href="//davedavefind.tumblr.com/">(Documentation)</a>.</p>
+<h2>AppleFandumb?</h2>
+<p>From
+<a href="//opensource.apple.com/source/AppleFan/AppleFan-110.3.1/AppleFan.cpp">//opensource.apple.com/source/AppleFan/AppleFan-110.3.1/AppleFan.cpp</a>:</p>
+<div class="highlight"><pre><span class="n">AppleFan</span><span class="p">.</span><span class="n">cpp</span>   <span class="p">[</span><span class="n">plain</span> <span class="n">text</span><span class="p">]</span>
+ <span class="cm">/*</span>
+<span class="cm">  * Copyright (c) 1998-2000 Apple Computer, Inc. All rights reserved.</span>
+<span class="cm">  *</span>
+<span class="cm">  * @APPLE_LICENSE_HEADER_START@</span>
+<span class="cm">  * </span>
+<span class="cm">  * The contents of this file constitute Original Code as defined in and</span>
+<span class="cm">  * are subject to the Apple Public Source License Version 1.1 (the</span>
+<span class="cm">  * &quot;License&quot;).  You may not use this file except in compliance with the</span>
+<span class="cm">  * License.  Please obtain a copy of the License at</span>
+<span class="cm">  * //www.apple.com/publicsource and read it before using this file.</span>
+<span class="cm">  * </span>
+<span class="cm">  * This Original Code and all software distributed under the License are</span>
+<span class="cm">  * distributed on an &quot;AS IS&quot; basis, WITHOUT WARRANTY OF ANY KIND, EITHER</span>
+<span class="cm">  * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,</span>
+<span class="cm">  * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,</span>
+<span class="cm">  * FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.  Please see the</span>
+<span class="cm">  * License for the specific language governing rights and limitations</span>
+<span class="cm">  * under the License.</span>
+<span class="cm">  * </span>
+<span class="cm">  * @APPLE_LICENSE_HEADER_END@</span>
+<span class="cm">  */</span>
+ <span class="cm">/*</span>
+<span class="cm">  * Copyright (c) 2002 Apple Computer, Inc.  All rights reserved.</span>
+<span class="cm">  *</span>
+<span class="cm">  */</span>
+
+<span class="cp">#include &lt;IOKit/pwr_mgt/RootDomain.h&gt;</span>
+<span class="cp">#include &lt;IOKit/IOMessage.h&gt;</span>
+<span class="cp">#include &lt;mach/clock_types.h&gt;</span>
+<span class="cp">#include &quot;AppleFan.h&quot;</span>
+
+ <span class="cm">/*</span>
+<span class="cm">  * Default Parameters</span>
+<span class="cm">  *</span>
+<span class="cm">  * First look for defaults in the personality, otherwise we fall back to these</span>
+<span class="cm">  * hard coded ones.</span>
+<span class="cm">  *</span>
+<span class="cm">  * Speed Table: Linear Ramp, Minimum 57C, Maximum 62C</span>
+<span class="cm">  *</span>
+<span class="cm">  * Note: These temperatures are expressed in 8.8 fixed point values.</span>
+<span class="cm">  */</span>
+<span class="k">static</span> <span class="n">fan_speed_table_t</span> <span class="n">gDefaultSpeedTable</span> <span class="o">=</span>
+  <span class="p">{</span> <span class="mh">0x3900</span><span class="p">,</span> <span class="mh">0x3A4A</span><span class="p">,</span> <span class="mh">0x3Ad3</span><span class="p">,</span> <span class="mh">0x3B3C</span><span class="p">,</span>
+    <span class="mh">0x3B94</span><span class="p">,</span> <span class="mh">0x3BE3</span><span class="p">,</span> <span class="mh">0x3C29</span><span class="p">,</span> <span class="mh">0x3C6A</span><span class="p">,</span>
+    <span class="mh">0x3CA6</span><span class="p">,</span> <span class="mh">0x3CD7</span><span class="p">,</span> <span class="mh">0x3D15</span><span class="p">,</span> <span class="mh">0x3D48</span><span class="p">,</span>
+    <span class="mh">0x3D78</span><span class="p">,</span> <span class="mh">0x3DA7</span><span class="p">,</span> <span class="mh">0x3DD4</span><span class="p">,</span> <span class="mh">0x3E00</span> <span class="p">};</span>
+
+ <span class="cm">/*</span>
+<span class="cm">  * Hysteresis Temperature 55 C</span>
+<span class="cm">  */</span>
+ <span class="k">static</span> <span class="n">SInt16</span> <span class="n">gDefaultHysteresisTemp</span> <span class="o">=</span> <span class="mh">0x3700</span><span class="p">;</span>
+
+<span class="p">...</span> <span class="c1">// ~200 lines removed - see link for full code</span>
+
+<span class="cm">/*************************************************************************************</span>
+<span class="cm">doUpdate() is where we read the CPU temp and look it up in the speed table to</span>
+<span class="cm">choose a fan speed.  Also here is the timer callback routine which repeatedly</span>
+<span class="cm">calls doUpdate().</span>
+<span class="cm">*************************************************************************************/</span>
+
+ <span class="kt">void</span> <span class="n">AppleFan</span><span class="o">::</span><span class="n">doUpdate</span><span class="p">(</span><span class="n">bool</span> <span class="n">first</span><span class="p">)</span>
+ <span class="p">{</span>
+   <span class="n">AbsoluteTime</span> <span class="n">interval</span><span class="p">;</span>
+   <span class="n">UInt8</span> <span class="n">newSpeed</span><span class="p">;</span>
+   <span class="n">SInt16</span> <span class="n">cpu_temp</span><span class="p">;</span>
+
+   <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;+AppleFan::doUpdate</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+
+   <span class="c1">// Get temperature data</span>
+   <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">getCPUTemp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cpu_temp</span><span class="p">))</span>
+     <span class="p">{</span>
+       <span class="n">IOLog</span><span class="p">(</span><span class="s">&quot;AppleFan::doUpdate ERROR FETCHING CPU TEMP!!!</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+       <span class="n">restoreADM1030State</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fSavedRegs</span><span class="p">);</span>
+       <span class="n">terminate</span><span class="p">();</span>
+       <span class="k">return</span><span class="p">;</span>
+     <span class="p">}</span>
+
+   <span class="c1">// look up the fan speed</span>
+   <span class="n">newSpeed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+   <span class="k">while</span> <span class="p">((</span><span class="n">cpu_temp</span> <span class="o">&gt;=</span> <span class="n">fSpeedTable</span><span class="p">[</span><span class="n">newSpeed</span><span class="p">])</span> <span class="o">&amp;&amp;</span> <span class="p">(</span><span class="n">newSpeed</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">kNumFanSpeeds</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
+     <span class="n">newSpeed</span><span class="o">++</span><span class="p">;</span>
+
+   <span class="c1">// set fan speed cfg register</span>
+   <span class="n">setFanSpeed</span><span class="p">(</span><span class="n">newSpeed</span><span class="p">,</span> <span class="n">cpu_temp</span><span class="p">,</span> <span class="n">first</span><span class="p">);</span>
+
+   <span class="c1">// implement a periodic timer</span>
+   <span class="k">if</span> <span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="n">clock_get_uptime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fWakeTime</span><span class="p">);</span>
+
+   <span class="n">nanoseconds_to_absolutetime</span><span class="p">(</span><span class="n">fPollingPeriod</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">interval</span><span class="p">);</span>
+   <span class="n">ADD_ABSOLUTETIME</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fWakeTime</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">interval</span><span class="p">);</span>
+
+   <span class="n">thread_call_enter_delayed</span><span class="p">(</span> <span class="n">timerCallout</span><span class="p">,</span> <span class="n">fWakeTime</span> <span class="p">);</span>
+
+   <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;-AppleFan::doUpdate</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+ <span class="p">}</span>
+
+ <span class="cm">/*************************************************************************************</span>
+<span class="cm">Routines which take a fan speed as input and program the ADM1030 to run at the</span>
+<span class="cm">desired speed.  Some nasty tricks are in this code, but it is pretty well</span>
+<span class="cm">encapsulated and explained in comments...</span>
+
+<span class="cm">The routines are setFanSpeed and setADM1030SpeedMagically (lots of comments in</span>
+<span class="cm">the latter for obvious reasons...)</span>
+<span class="cm"> *************************************************************************************/</span>
+ <span class="kt">void</span> <span class="n">AppleFan</span><span class="o">::</span><span class="n">setFanSpeed</span><span class="p">(</span><span class="n">UInt8</span> <span class="n">speed</span><span class="p">,</span> <span class="n">SInt16</span> <span class="n">cpu_temp</span><span class="p">,</span> <span class="n">bool</span> <span class="n">first</span><span class="p">)</span>
+ <span class="p">{</span>
+   <span class="n">UInt8</span> <span class="n">desiredSpeed</span><span class="p">;</span>
+   <span class="n">SInt16</span> <span class="n">rmt_temp</span><span class="p">;</span>
+   <span class="n">AbsoluteTime</span> <span class="n">ticksPassed</span><span class="p">;</span>
+   <span class="n">UInt64</span> <span class="n">nsecPassed</span><span class="p">;</span>
+
+   <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">getRemoteTemp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rmt_temp</span><span class="p">))</span>
+     <span class="p">{</span>
+       <span class="n">IOLog</span><span class="p">(</span><span class="s">&quot;AppleFan::setFanSpeed FATAL ERROR FETCHING REMOTE CHANNEL TEMP!!!</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+       <span class="n">restoreADM1030State</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fSavedRegs</span><span class="p">);</span>
+       <span class="n">terminate</span><span class="p">();</span>
+       <span class="k">return</span><span class="p">;</span>
+     <span class="p">}</span>
+
+   <span class="k">if</span> <span class="p">(</span><span class="n">first</span><span class="p">)</span>
+     <span class="p">{</span>
+       <span class="c1">// If this is the first run, don&#39;t apply any of the hysteresis mechanisms,</span>
+       <span class="c1">// just program the chip with the speed that was produced from the table</span>
+       <span class="c1">// lookup</span>
+       <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed initial speed is %u</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="n">speed</span><span class="p">);</span>
+       <span class="n">setADM1030SpeedMagically</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span> <span class="n">rmt_temp</span><span class="p">);</span>
+       <span class="n">clock_get_uptime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fLastTransition</span><span class="p">);</span>
+     <span class="p">}</span>
+   <span class="k">else</span>
+     <span class="p">{</span>
+       <span class="k">if</span> <span class="p">(</span><span class="n">speed</span> <span class="o">==</span> <span class="n">fLastFanSpeed</span><span class="p">)</span>
+     <span class="p">{</span>
+       <span class="k">if</span> <span class="p">(</span><span class="n">rmt_temp</span> <span class="o">!=</span> <span class="n">fLastRmtTemp</span><span class="p">)</span>
+         <span class="p">{</span>
+           <span class="c1">// need to update the remote temp limit register</span>
+           <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed environmental update</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+           <span class="n">setADM1030SpeedMagically</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span> <span class="n">rmt_temp</span><span class="p">);</span>
+           <span class="k">return</span><span class="p">;</span>
+         <span class="p">}</span>
+
+       <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed no update needed</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+     <span class="p">}</span>
+       <span class="k">else</span> 
+     <span class="p">{</span>
+       <span class="c1">// calculate nanoseconds since last speed change</span>
+       <span class="n">clock_get_uptime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ticksPassed</span><span class="p">);</span>
+       <span class="n">SUB_ABSOLUTETIME</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ticksPassed</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">fLastTransition</span><span class="p">);</span>
+       <span class="n">absolutetime_to_nanoseconds</span><span class="p">(</span><span class="n">ticksPassed</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">nsecPassed</span><span class="p">);</span>
+
+       <span class="k">if</span> <span class="p">(</span><span class="n">speed</span> <span class="o">&lt;</span> <span class="n">fLastFanSpeed</span><span class="p">)</span>
+         <span class="p">{</span>
+           <span class="c1">// Hysteresis mechanism - don&#39;t turn off the fan unless we&#39;ve reached</span>
+           <span class="c1">// the hysteresis temp</span>
+           <span class="k">if</span> <span class="p">(</span><span class="n">speed</span> <span class="o">==</span> <span class="n">kDutyCycleOff</span> <span class="o">&amp;&amp;</span> <span class="n">fLastFanSpeed</span> <span class="o">==</span> <span class="n">kDutyCycle07</span><span class="p">)</span>
+         <span class="p">{</span>
+           <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed hysteresis check cpu_temp 0x%04x fHysteresisTemp %04x</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">cpu_temp</span><span class="p">,</span> <span class="n">fHysteresisTemp</span><span class="p">);</span>
+
+           <span class="k">if</span> <span class="p">(</span><span class="n">cpu_temp</span> <span class="o">&gt;</span> <span class="n">fHysteresisTemp</span><span class="p">)</span>
+             <span class="p">{</span>
+               <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed hysteresis active</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+
+               <span class="c1">// do an environmental update if needed</span>
+               <span class="k">if</span> <span class="p">(</span><span class="n">rmt_temp</span> <span class="o">!=</span> <span class="n">fLastRmtTemp</span><span class="p">)</span>
+             <span class="n">setADM1030SpeedMagicall</span><span class="p">}</span>
+         <span class="p">}</span>
+           <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">speed</span> <span class="o">&gt;</span> <span class="n">fLastFanSpeed</span><span class="p">)</span>
+         <span class="p">{</span>
+           <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed upward check nsecPassed 0x%llX fSpeedupDelay 0x%llX</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">nsecPassed</span><span class="p">,</span> <span class="n">fSpeedupDelay</span><span class="p">);</span>
+
+           <span class="c1">// apply upward hysteresis</span>
+
+           <span class="k">if</span> <span class="p">(</span><span class="n">nsecPassed</span> <span class="o">&gt;</span> <span class="n">fSpeedupDelay</span><span class="p">)</span>
+             <span class="p">{</span>
+               <span class="n">desiredSpeed</span> <span class="o">=</span> <span class="n">fLastFanSpeed</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+               <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed speedup to %u</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="n">desiredSpeed</span><span class="p">);</span>
+               <span class="n">setADM1030SpeedMagically</span><span class="p">(</span><span class="n">desiredSpeed</span><span class="p">,</span> <span class="n">rmt_temp</span><span class="p">);</span>
+               <span class="n">clock_get_uptime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">fLastTransition</span><span class="p">);</span>
+             <span class="p">}</span>
+           <span class="k">else</span>
+             <span class="p">{</span>
+               <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setFanSpeed speedup delay active</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+
+               <span class="c1">// do an environmental update if needed</span>
+               <span class="k">if</span> <span class="p">(</span><span class="n">rmt_temp</span> <span class="o">!=</span> <span class="n">fLastRmtTemp</span><span class="p">)</span>
+             <span class="n">setADM1030SpeedMagically</span><span class="p">(</span><span class="n">fLastFanSpeed</span><span class="p">,</span> <span class="n">rmt_temp</span><span class="p">);</span>
+             <span class="p">}</span>
+         <span class="p">}</span>
+           <span class="k">else</span> <span class="p">{</span> <span class="cm">/* not reached */</span> <span class="p">}</span>
+         <span class="p">}</span>
+     <span class="p">}</span>
+     <span class="p">}</span>
+
+
+   <span class="kt">void</span> <span class="n">AppleFan</span><span class="o">::</span><span class="n">setADM1030SpeedMagically</span><span class="p">(</span><span class="n">UInt8</span> <span class="n">desiredSpeed</span><span class="p">,</span> <span class="n">SInt16</span> <span class="n">rmt_temp</span><span class="p">)</span>
+   <span class="p">{</span>
+     <span class="n">UInt8</span> <span class="n">TminTrange</span><span class="p">,</span> <span class="n">speed</span><span class="p">;</span>
+
+     <span class="c1">// shift rmt_temp(14:10) into TminTrange(7:3)</span>
+     <span class="n">TminTrange</span> <span class="o">=</span> <span class="p">(</span><span class="n">UInt8</span><span class="p">)(</span><span class="n">rmt_temp</span> <span class="o">&gt;&gt;</span> <span class="mi">7</span><span class="p">);</span>
+     <span class="n">TminTrange</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="n">kTrangeMask</span><span class="p">;</span><span class="c1">// clear out the 3 LSBs</span>
+     <span class="n">TminTrange</span> <span class="o">|=</span> <span class="mh">0x7</span><span class="p">;</span><span class="c1">// T_range = highest possible</span>
+
+     <span class="cm">/*</span>
+<span class="cm">      * setFanSpeed() calculates a speed between 0x0 and 0xF and passes it</span>
+<span class="cm">      * into this routine (in the variable named &quot;speed&quot;).  setFanSpeed</span>
+<span class="cm">      * is responsible for setting the remote T_min/T_range and the speed</span>
+<span class="cm">      * config register to make the PWM match the requested speed.</span>
+<span class="cm">      *</span>
+<span class="cm">      * If we want the PWM to be completely inactive, we have to set</span>
+<span class="cm">      * Tmin ABOVE the current remote temp.  We set the speed config</span>
+<span class="cm">      * register to zero in this case.</span>
+<span class="cm">      *</span>
+<span class="cm">      * For other PWM values, we program Tmin to a value just below the</span>
+<span class="cm">      * current remote temp.  This will instruct the ADM1030 to operate</span>
+<span class="cm">      * the PWM at a speed just above whatever speed is programmed into</span>
+<span class="cm">      * the speed config register (which, in automatic control mode,</span>
+<span class="cm">      * sets the minimum speed at which the fan runs when the current</span>
+<span class="cm">      * remote temp exceeds Tmin).  Then, we program the speed config</span>
+<span class="cm">      * register with speed - 1 ; that is, one less than the value that</span>
+<span class="cm">      * was passed in by doUpdate().  It may seem less than intuitive</span>
+<span class="cm">      * to program the speed config register with 0 when we want speed</span>
+<span class="cm">      * 1, just remember that the difference is made by Tmin -- is the</span>
+<span class="cm">      * fan operating below the linear range (PWM completely inactive),</span>
+<span class="cm">      * or just inside the linear range (PWM active)?</span>
+<span class="cm">      */</span>
+
+     <span class="c1">// The first &quot;if&quot; clause handles two cases:</span>
+     <span class="c1">//</span>
+     <span class="c1">// 1.  The fan is already set below the linear range.  This is</span>
+     <span class="c1">//     when speed=0 and fLastFanSpeed=0.  We program Tmin 8 degrees</span>
+     <span class="c1">//     above rmt_temp, and preserve the speed config reg at 0.</span>
+     <span class="c1">//</span>
+     <span class="c1">// 2.  The fan is currently in the linear range, but we are about</span>
+     <span class="c1">//     to shift below the linear range and shut off PWM entirely.</span>
+     <span class="c1">//     This is denoted by speed=0 and fLastFanSpeed=1.</span>
+     <span class="k">if</span> <span class="p">(</span><span class="n">desiredSpeed</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+       <span class="p">{</span>
+     <span class="c1">// Transition from 1 to 0 takes fan out of linear range</span>
+     <span class="n">TminTrange</span> <span class="o">+=</span> <span class="mh">0x10</span><span class="p">;</span><span class="c1">// raise Tmin above current rmt_temp</span>
+     <span class="n">speed</span> <span class="o">=</span> <span class="n">desiredSpeed</span><span class="p">;</span>
+     <span class="n">fLastFanSpeed</span> <span class="o">=</span> <span class="n">desiredSpeed</span><span class="p">;</span>
+       <span class="p">}</span>
+     <span class="c1">// Put the hw control loop into the linear range</span>
+     <span class="k">else</span>
+       <span class="p">{</span>
+     <span class="n">TminTrange</span> <span class="o">-=</span> <span class="mh">0x08</span><span class="p">;</span>
+     <span class="n">speed</span> <span class="o">=</span> <span class="n">desiredSpeed</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+     <span class="n">fLastFanSpeed</span> <span class="o">=</span> <span class="n">desiredSpeed</span><span class="p">;</span>
+       <span class="p">}</span>
+
+     <span class="c1">// Recored the rmt_temp at the time of this update</span>
+     <span class="n">fLastRmtTemp</span> <span class="o">=</span> <span class="n">rmt_temp</span><span class="p">;</span>
+
+<span class="cp">#ifdef APPLEFAN_DEBUG</span>
+     <span class="kt">char</span> <span class="n">debug</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
+     <span class="n">temp2str</span><span class="p">(</span><span class="n">rmt_temp</span><span class="p">,</span> <span class="n">debug</span><span class="p">);</span>
+<span class="cp">#endif</span>
+
+     <span class="n">DLOG</span><span class="p">(</span><span class="s">&quot;@AppleFan::setADM1030SpeedMagically speed=%u rmt_temp=%x (%sC) TminTrange=%x</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+      <span class="n">speed</span><span class="p">,</span> <span class="n">rmt_temp</span><span class="p">,</span> <span class="n">debug</span><span class="p">,</span> <span class="n">TminTrange</span><span class="p">);</span>
+
+     <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">doI2COpen</span><span class="p">())</span>
+       <span class="p">{</span>
+     <span class="n">IOLog</span><span class="p">(</span><span class="s">&quot;AppleFan failed to open bus for setting fan speed</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+     <span class="k">return</span><span class="p">;</span>
+       <span class="p">}</span>
+
+     <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">doI2CWrite</span><span class="p">(</span><span class="n">kRmtTminTrange</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">TminTrange</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+       <span class="p">{</span>
+     <span class="n">doI2CClose</span><span class="p">();</span>
+     <span class="n">IOLog</span><span class="p">(</span><span class="s">&quot;AppleFan failed to write to T_min/T_range register!</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+     <span class="k">return</span><span class="p">;</span>
+       <span class="p">}</span>
+
+     <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">doI2CWrite</span><span class="p">(</span><span class="n">kSpeedCfgReg</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">speed</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+       <span class="p">{</span>
+     <span class="n">doI2CClose</span><span class="p">();</span>
+     <span class="n">IOLog</span><span class="p">(</span><span class="s">&quot;AppleFan failed to write to fan speed register</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+     <span class="k">return</span><span class="p">;</span>
+       <span class="p">}</span>
+
+     <span class="n">doI2CClose</span><span class="p">();</span>
+   <span class="p">}</span>
+</pre></div>
+
+
+<p>Is the mapping between sensed temperature and fan level really linear?
+What code should replace the while loop to set the fan speed?
+<div class="gap"></p>
+</div>
+
+<h3>Security</h3>
+<p>Why is it hard for a web server to control access using pathnames?
+<div class="gap"></p>
+</div>
+
+<p>How does changing the effective uid to serve a web request follow the
+<em>principle of least priviledge</em>?
+<div class="gap"></p>
+</div>
+
+<p>Hao Chen, David Wagner, and Drew Dean.  <a href="//www.cs.berkeley.edu/~daw/papers/setuid-usenix02.pdf"><em>Setuid
+Demystified</em></a>
+(USENIX Security 2002).</p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

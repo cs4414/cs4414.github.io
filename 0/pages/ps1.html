@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Problem Set 1 - zhttpto Web Server</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content" class="body">
+      <div class="phighlight">This is from the Fall 2013 version of the course.  For the most recent version,
+      try <a href="/pages/ps1.html">/pages/ps1.html</a>.</div>
+        <h1 class="entry-title">Problem Set 1 - zhttpto Web Server</h1>
+                <div class="due">
+Due: 11:59pm on Tuesday, 10 September
+</div>
+
+<h2>Purpose</h2>
+<p>The goals of this assignment are to:</p>
+<ul>
+<li>
+<p>Get everyone in the class set up with the main tools we will use in
+  this course including <a href="/0/pages/virtualbox.html">rust</a> and <a href="/0/pages/github.html">using
+  github</a> to manage your code and
+  submit your assignments. </p>
+</li>
+<li>
+<p>Introduce the Rust programming language and get some experience
+  writing code in Rust.</p>
+</li>
+<li>
+<p>Preview several of the main concepts we will cover in this class
+  including: processes, threats, memory management, and network
+  protocols.  You are not expected to understand everything we use in
+  this assignment, but we hope this exposure will get you to start
+  considering more deeply what is going on in computer systems.</p>
+</li>
+</ul>
+<div class="collaboration">
+
+<b>Collaboration Policy.</b> For this problem set, everyone should
+submit their own assignment.  You should discuss the problems with
+others and are expected to help your classmates in ways that benefit
+their learning, but not provide answers thoughtlessly.  You should
+attempt every problem on your own first before seeking help and
+must fully understand everything you submit as your own work.
+
+</div>
+
+<h1>Getting Started</h1>
+<p>Before continuing with this assignment, you should:</p>
+<ol>
+<li>
+<p><a href="/0/pages/virtualbox.html">Set up your computing environment for this course including Rust.</a></p>
+</li>
+<li>
+<p><a href="/0/pages/github.html">Set up git and your github account.</a></p>
+</li>
+<li>
+<p><a href="/0/pages/working-on-github-in-cs4414.html">Set up the repository and get the starting code.</a></p>
+</li>
+</ol>
+<p>After finishing these steps, you should have a <code>ps1</code> directory that
+contains </p>
+<h2>Background</h2>
+<p>A web server is a program that responds to HTTP requests.  <a href="//tools.ietf.org/html/rfc2616">HTTP
+(Hypertext Transfer Protocol)</a> is
+the protocol that specifies how web clients and servers should
+communicate with each other.</p>
+<p>A simple web server can just open a socket to listen for requests, and
+send back a response when a request arrives.  Tim Berners-Lee led the
+development of the first web server, starting in 1990.</p>
+<p>The most popular web server today (and since 1996) is
+<a href="//httpd.apache.org">Apache</a>, which is about <a href="//www.ohloh.net/p/apache">2.2 million
+lines</a> of (mostly C) code.  Your web
+server will provide some of the same functionalities as Apache, but will
+be much simpler!</p>
+<h2>Warm-up</h2>
+<p>Before working on the web server code, let's get started programming in
+Rust with some warm-up exercises.  </p>
+<p>Make sure you have <a href="/0/pages/working-on-github-in-cs4414.html">set up the repository and starting
+code</a> correctly.
+For these problems, you should work in the (initially empty) <code>warmup</code>
+subdirectory in your <code>ps1</code> repository, and put all the code 
+in files in that directory.  </p>
+<p>Note that these exercises may require you to learn aspects of Rust that
+were not covered in class or in the notes.  You should be resourceful in
+searching for helpful documentation, but if you are stuck, use the <a href="/0/pages/irc.html">class
+IRC channel</a> and/or <a href="https://piazza.com/class/hiuvlqlyk4925d">discussion
+board</a> to get help. </p>
+<div class="exercise">
+
+<b>Exercise 1.</b> Create a Rust program, <span class="file">greete.rs</span>, that prints out a
+friendly (or not-so-friendly depending on your mood) greeting.  Compile
+and run the program.
+
+</div>
+
+<p>For the next exercise, you'll need to read arguments from the command
+line.  You can use the
+<a href="//dl.rust-lang.org/doc/core/os.html#function-args"><code>os::args()</code></a>
+function to obtain vector of strings containing the command line
+arguments:  </p>
+<div class="highlight"><pre><span class="k">use</span> <span class="nn">std::</span><span class="p">{</span><span class="n">os</span><span class="p">,</span> <span class="n">uint</span><span class="p">};</span>
+
+<span class="n">fn</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+  <span class="n">let</span> <span class="n">args:</span> <span class="o">~</span><span class="p">[</span><span class="o">~</span><span class="n">str</span><span class="p">]</span> <span class="o">=</span> <span class="nn">os::</span><span class="n">args</span><span class="p">();</span>
+  <span class="o">...</span>
+<span class="p">}</span>
+</pre></div>
+
+
+<p>(The <code>~str</code> type means a pointer to a string that is <em>owned</em> by this
+reference.  We will cover the different pointer types in Rust in class
+later, but if you are understandably curious now see the <a href="//static.rust-lang.org/doc/0.7/rust.html#pointer-types">Rust
+documentation</a>.)</p>
+<div class="exercise">
+
+<b>Exercise 2.</b> Write a Rust program, <span class="file">echo.rs</span> that behaves like the Unix <a
+href="//en.wikipedia.org/wiki/Echo_(command)">echo</a> command.
+Your program should print out its command line arguments, separated by
+spaces.
+
+</div>
+
+<p>For example,</p>
+<div class="highlight"><pre><span class="gp">$</span> ./echo hello
+<span class="go">hello</span>
+<span class="gp">$</span> ./echo 10 9 8 7 6 5 4 3 2 1 Blastoff! 
+<span class="go">10 9 8 7 6 5 4 3 2 1 Blastoff!</span>
+</pre></div>
+
+
+<p>(Note that the zeroth element of the array returned by <code>os::args()</code> is
+the name of the executed command, in this case <code>./echo</code>, which should
+not be echoed.)</p>
+<div class="exercise">
+
+<b>Exercise 3.</b> Write a Rust program, <span class="file">average.rs</span>, that takes in a list of one or more numbers on the command
+line and outputs the average value of the input numbers.  If any command
+line argument is not a valid number, your program should print out a
+warning about that input and skip it (but otherwise continue).
+
+</div>
+
+<p>For example,</p>
+<div class="highlight"><pre><span class="gp">$</span> ./average 4 4 1 4
+<span class="go">Average: 3.25</span>
+<span class="gp">$</span> ./average 4 4 one 4
+<span class="go">Bad input: one</span>
+<span class="go">Average: 4</span>
+</pre></div>
+
+
+<div class="discussion">
+
+Visit the <a href="https://piazza.com/class/hiuvlqlyk4925d?cid=6">PS1 |
+Exercise 3</a> discussion thread in the Piazza discussion board.  That
+thread has a "the students' answer" that should reflect the consensus of
+the class on the best way to solve this.  See if you can improve the
+solution posted there, and contribute to the followup discussions about
+interesting things you have discovered about Rust in solving this
+problem.
+
+</div>
+
+<p>Remember to add these files to your github repository, commit the
+changes, and push them to the main repository.  (You can check that
+everything worked as expected by visiting the repository through the
+github website.)</p>
+<h1>Making the Zhttpto Web Server</h1>
+<p>For this assignment, we have provided starting code for a miniscule web
+server in <code>zhttpto.rs</code> (pronounced "zepto").  Its so small, it doesn't
+yet even understand HTTP and responds to every request with the same web
+page response.  For this assignment, you will modify the web server code
+to serve simple static pages.</p>
+<p>Compile (<code>rustc zhttpto.rs</code>) and run (<code>./zhttpto</code> on Unix) the server.
+The server is listening on port 4414.  Open a web browser to
+<code>//localhost:4414</code>.  If the server is running correctly, you should
+see a welcoming response page.  (We will got more into how network
+sockets work and the design of network protocols like HTTP later in the
+class.)</p>
+<p>In the shell that is running the server, you should see text output
+showing the messages received by the server.  The most interesting line
+is the <em>User-Agent</em>, which is what your web browser is telling the
+server.  Typical <em>User-Agent</em> strings incorporate a history of web
+browser development.  For example, the request from my Firefox browser
+includes: <em>User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.7;
+rv:22.0) Gecko/20100101 Firefox/22.0</em>.</p>
+<p>For the short answer (prose) questions, you should create a file
+<code>answers.md</code> in your <code>ps1</code> repository.  The <code>.md</code> suffix is for
+<a href="//daringfireball.net/projects/markdown/">Markdown</a>, a convenient
+way of generating HTML content.  It is not necessary to do any fancy
+formatting, though, you can just use plain text for your answers unless
+more is necessary for clarity.  The first lines of your <code>answers.md</code>
+file should be:</p>
+<div class="highlight"><pre>Title: Problem Set 1 Answers
+Author: &lt;your name&gt;
+</pre></div>
+
+
+<div class="problem">
+
+<b>Problem 1</b> (write your answer in <span
+class="file">answers.md</span>, clearly marked as <tt>1.</tt>) 
+<br>
+Copy the <em>User-Agent</em> string reported by your browser.  Explain as many of
+the things in that string as you can.
+
+</div>
+
+<h2>Code Walkthrough</h2>
+<p>In class on September 3, I will go through the provided code and answer
+any questions about it.  You should look at the code yourself before
+then, and try and understand it on your own.</p>
+<!--
+The `main` function is called when the program starts executing:
+
+    :::rust
+    fn main() {
+        println("Starting zhttpto...");
+
+        let result = 
+                    net_tcp::listen(net_ip::v4::parse_addr(IPV4_LOOPBACK), PORT, BACKLOG,
+                                    &uv::global_loop::get(),
+                                    |chan| {
+                                        println(fmt!("on_establish_callback(%?)", chan));
+                                        println(fmt!("Listening on tcp port %u ...", PORT));
+                                    },
+                                   new_connection_callback);
+        println(fmt!("Result: %?", result));      
+   }
+-->
+
+<h2>Living Dangerously!</h2>
+<p>For the next problem, your goal is to add a counter to the server that
+increments with each request.  </p>
+<p>If you do this in a straightforward way, by declaring a mutable <a href="//static.rust-lang.org/doc/rust.html#static-items">static
+variable</a> you
+are likely to encounter a compile-time errors like this:</p>
+<div class="highlight"><pre>zhttpto.rs:50:27: 50:40 error: use of mutable static requires unsafe function or block
+zhttpto.rs:50                            visitor_count += 1;
+                                         ^~~~~~~~~~~~~
+zhttpto.rs:59:50: 59:63 error: use of mutable static requires unsafe function or block
+zhttpto.rs:59                              <span class="nt">&lt;/body&gt;&lt;/html&gt;</span>\r\n&quot;, visitor_count);
+                                                                ^~~~~~~~~~~~~
+</pre></div>
+
+
+<div class="problem"><b>Problem 2.</b> (2. in <span class="file">answers.md</span>) 
+<br>
+Speculate on why Rust thinks it is unsafe to modify a global variable like this.
+</div>
+
+<p>One of the major themes of this course is how to use concurrency safely,
+and we will study some of the potential problems caused by mutable
+shared memory as well as different strategies for solving them.  For
+now, you can just live dangerously and use an <a href="//static.rust-lang.org/doc/rust.html#unsafe-blocks">unsafe
+block</a> around
+the dangerous code.</p>
+<div class="problem"><b>Problem 3.</b> (modify <span class="file">zhttpto.rs</span>) 
+<br>
+Modify the server so it maintains a
+  count of the number of requests, and adds a message to the response
+  that includes a count of the number of requests.  You should see the
+  number increase each time your reload the page.
+
+</div>
+
+<h2>Serving Files</h2>
+<p>Even with the counter, our web server is not very useful!  For the rest
+of this assignment, your goal is to modify the web server to serve
+requested static pages.</p>
+<p>If the first line of the incoming request matches <code>GET /&lt;path&gt; HTTP/1.1</code>
+where <code>&lt;path&gt;</code> is a non-empty file system path.  Your server should
+respond by sending the contents of the file <code>&lt;cwd&gt;/&lt;path&gt;</code> where <code>&lt;cwd&gt;</code>
+is the current working directory (where you started the web server) in
+the response.</p>
+<p>If the incoming request contains an empty path, your server should
+respond as it did in the previous problem.</p>
+<div class="warning">
+<b>Warning!</b> Setting up a server that sends any requested file on your
+  machine to anyone on the Internet would normally be a <a href="https://encrypted.google.com/search?hl=en&q=allinurl%3Aauth_user_file.txt">very dangerous</a>
+  and <a href="https://duckduckgo.com/?q=wp-config.php+%22MySQL+database+password%22">reckless</a> thing to do!  This is only (hopefully) safe now since you
+  are running the server in the VM that does not contain any sensitive
+  files.  Nevertheless, it is recommended that you don't announce your IP address or leave your server running except while you are testing it. 
+</div>
+
+<div class="problem"><b>Problem 4.</b> (modify <span class="file">zhttpto.rs</span>) 
+<br>
+Modify the server to respond with requested files, as described above.
+</div>
+
+<h3>Submission</h3>
+<p><center></p>
+<p><a href="https://docs.google.com/forms/d/125g7TUV8puusPCTxj99CB_dSa9dFIZryOtc9Zs8rklM/viewform"><strong>Submission Form</strong></a></p>
+<p></center></p>
+<p>Once you decide to submit your project for grading after commiting some
+code and documents, you should add a tag on your code repository with a
+version number, and submit your assignment by providing the
+corresponding URL using the form.</p>
+<h3>Teaser</h3>
+<p>We will return to the web server in Problem Set 3, where you'll learn
+more about network protocols, threads, and managing resources to improve
+the functionality and performance of your web server.</p>
+<div class="credits">
+This assignment was created by David Evans and Weilin Xu for University&nbsp;of&nbsp;Virginia cs4414 Fall 2013.
+</div>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

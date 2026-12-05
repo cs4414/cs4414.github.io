@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 17: Trick-or-Treat Protocols
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/index.html">cs4414: Operating Systems </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/pages/ps1.html">PS1</a></li>
+                                <li><a href="/pages/ps2.html">PS2</a></li>
+                                <li><a href="/pages/ps3.html">PS3</a></li>
+                                <li><a href="/pages/final-projects.html">Project</a></li>
+                                <li><a href="/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This page is from the Fall 2013 course.<br>It
+  may be replaced with an updated version later this
+  semester. [<a href="/0/class-17-trick-or-treat-protocols.html">Permalink to this version</a>]</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 17: Trick-or-Treat Protocols">
+                                        Class 17: Trick-or-Treat Protocols
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-10-29T00:00:00">
+    Tue 29 October 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/tag/security.html">security</a>
+	<a href="/tag/protocols.html">protocols</a>
+	<a href="/tag/ssltls.html">SSL/TLS</a>
+	<a href="/tag/java-vm.html">Java VM</a>
+	<a href="/tag/secure-computing-base.html">Secure Computing Base</a>
+	<a href="/tag/hair-dryer-attacks.html">Hair-Dryer Attacks</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/27703754" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p><a
+href="/pages/ps3.html">Problem Set 3</a> is due
+<strong>Tuesday, 29 October at 11:59pm.</strong>  Submit using <a href="https://docs.google.com/forms/d/1xunAbab-Jlu600sn3UtxIY8tdg0WPk3Sqynno9IhW4A/viewform">this form</a>.</p>
+<p>You should be making progress on ideas for your project and forming your team.  The Project Proposals are due <strong>Monday, 4 November</strong> at 11:59pm.</p>
+<div class="endaction"></div>
+
+<h2>Trick-or-Treat Protocols</h2>
+<p>What's a protocol?
+<div class="gap"></p>
+</div>
+
+<p><em>f</em> is a <em>one-way fuction</em> if it is easy to computed <em>f(x)</em> for any
+input <em>x</em>, but given <em>y</em> it is hard to find <em>x</em> such that <em>f(x) = y</em>.</p>
+<p>Is factoring a <em>one-way function</em>?
+<div class="gap"></p>
+</div>
+
+<h3>RSA Cryptosystem</h3>
+<p><em>E<sub>e, n</sub></em>(<em>M</em>) = <em>M</em><sup><em>e</em></sup> mod <em>n</em><br />
+<em>D<sub>d, n</sub></em>(<em>C</em>) = <em>C</em><sup><em>d</em></sup> mod <em>n</em>  </p>
+<p><em>n</em> = <em>pq</em> (<em>p</em> and <em>q</em> are large, randomly-selected prime numbers)<br />
+<em>d</em> is <em>relatively prime</em> to (<em>p</em> - 1)(<em>q</em> - 1)<br />
+<em>ed</em> &equiv; 1 mod (<em>p</em> - 1)(<em>q</em> - 1)</p>
+<p>As long as factoring is hard, it is hard to compute <em>d</em> given <em>e</em> and <em>n</em>.  The public key is (<em>e</em>, <em>n</em>).  The private key is (<em>d</em>, <em>n</em>) where <em>d</em> must be kept secret.</p>
+<h3>SSL/TLS Protocol</h3>
+<ol>
+<li>Client &rarr; Server: "Hello"</li>
+<li>Server &rarr; Client: <em>S</em><sub>Certificate Authority</sub>("server.com", KU<sub>server</sub>).  The server sends the client a certificate signed by a trusted certificate authority that contains the server's identify and public key (<em>e</em> and <em>n</em> values).  The signature is signed using the private key of the certificate authority.</li>
+<li>The client verifies the certificate (checks the signature using the public key of the certificate authority, and checks the server identity matches the expected identity).  </li>
+<li>The client generates a new random session key, <em>k</em>.</li>
+<li>Client &rarr; Server: <em>E</em><sub>KU<sub>server</sub></sub>(<em>k</em>).</li>
+<li>The server decrypts this message using its private key, and the
+client and server use <em>k</em> as the key for a symmetric encryption
+algorithm (e.g., AES) to establish a secure, authenticated (in one
+direction) channel.</li>
+</ol>
+<p>When your browser gives an error when you connect to <a href="https://www.rust-class.org">https://www.rust-class.org</a> which step is failing?
+<div class="gap"></p>
+</div>
+
+<p>How did your browser obtain the public key of the certificate authority used to verify the certificate in step 3?
+<div class="gap"></p>
+</div>
+
+<h2>Passwords</h2>
+<p><a href="https://www.cylab.cmu.edu/files/pdfs/tech_reports/CMUCyLab13013.pdf"><em>Measuring Password Guessability for an Entire University</em></a> by Michelle L. Mazurek, Saranga Komanduri, Timothy Vidas, Lujo Bauer, 
+Nicolas Christin, Lorrie Faith Cranor, Patrick Gage Kelley, Richard Shay, and Blase Ur (22 October, 2013).</p>
+<p>Do their results really prove that Computer Science students (at least
+at CMU) are 800 times smarter than Business students?
+<div class="gap"></p>
+</div>
+
+<h1>Java VM Security</h1>
+<p>What is the <em>Trusted Computing Base</em>?
+<div class="gap"></p>
+</div>
+
+<p>What does it mean for your security if there is a flaw in the Trusted Computing Base?
+<div class="gap"></p>
+</div>
+
+<p><a href="//www.cs.utoronto.ca/~bianca/papers/sigmetrics09.pdf"><em>DRAM Errors in the Wild: A Large-Scale Field Study</em></a> by <a href="//www.cs.utoronto.ca/~bianca">Bianca Schroeder</a>, Eduardo Pinheiro, and Wolf-Dietrich Weber (SIGMETRICS 2009).</p>
+<p>How serious of a problem is it if an attacker can cause a bit in memory to flip?
+<div class="gap"></p>
+</div>
+
+<p><a href="//www.cs.princeton.edu/~sudhakar/papers/memerr.pdf"><em>Using Memory Errors to Attack a Virtual Machine</em></a> by Sudhakar Govindavajhala and Andrew W. Appel (IEEE Symposium on Security and Privacy (Oakland) 2003).  See Sudhakar's website for <a href="//www.cs.princeton.edu/~sudhakar/papers/memerr-slashdot-commentary.html">some discussion about questions about the paper</a>.</p>
+<h3>Moral</h3>
+<p><strong>Attacks break assumptions upon which security relies.</strong>  Very few assumptions are unbreakable.</p>
+<p>In Thursday's class, Karsten Nohl will talk about a more practical
+attack on SIM card virtual machines.</p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

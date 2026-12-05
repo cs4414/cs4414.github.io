@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Project Ideas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content" class="body">
+      <div class="phighlight">This is from the Fall 2013 version of the course.  For the most recent version,
+      try <a href="/pages/project-ideas.html">/pages/project-ideas.html</a>.</div>
+        <h1 class="entry-title">Project Ideas</h1>
+                <p>This page collects some ideas for possible projects.  You should view
+this only as a starting point to get you thinking about interesting
+things you might do.  As discussed in <a href="/0/class-16-applefanning.html">Class
+16</a>, there are no requirements
+for the project, other than it should satisfy well at least two of these
+desired properties: </p>
+<blockquote>
+<p>Do something that is <strong>fun</strong> (for you to do, and others to see), <strong>relevant</strong>
+(to the class), <strong>technically interesting</strong> (to you and me), and <strong>useful</strong> (at
+least to you, hopefully to many). You probably can’t maximize all of
+these! It is okay to sacrifice one or two of them to increase others. A
+good project should be strong on at least 2 of these, which is much
+better than being mediocre of all four.</p>
+</blockquote>
+<p>Although these suggestions focus on Rust-related projects, it it not
+required to use Rust, although it will be easier to make a case for your
+project being <em>relevant</em> if it does (but merely using Rust is not enough
+to argue that your project is <em>relevant</em>).</p>
+<h1>Lists of Ideas</h1>
+<p><a href="https://github.com/mozilla/rust/wiki/Note-wanted-libraries">Wanted Libraries for Rust</a></p>
+<p><a href="https://github.com/mozilla/rust/issues?labels=A-an-interesting-project">Rust Issues List</a></p>
+<p><a href="https://github.com/mozilla/rust/wiki/Computer-Graphics-and-Game-Development">Rust Computer Graphics and Game Development</a></p>
+<h1>Ideas from Class</h1>
+<p><strong>Trusting Trust</strong> (from <a href="/0/class-13-reflections-on-rusting-rust.html">Class
+  13</a>) - consider how easy it
+  would be to insert a backdoor into the Rust compiler or runtime
+  system, and to exploit that to compromise an otherwise-secure system.</p>
+<p><strong>Background Gashing</strong> (from <a href="/0/pages/ps3.html">PS3</a>) - A more
+ambitious way to incorporate shell commands would support running the
+shell commands in the background, and send the results without them back
+to the client but with a hook to incorporate those results in the page
+later. Then, when the shell command responds, the results would be sent
+to the client and incorporated into the client-side DOM later. This
+would make it easy to build sites the provide clients with quick partial
+responses (to expensive requests) which would encourage them to wait for
+the rest of the response rather than leaving for a competitor's
+site. This requires some familiarity with client-side web programming,
+but it seems like a feature that a zhtta server should support.</p>
+<p><strong>App Server</strong> (from <a href="/0/pages/ps3.html">PS3</a>) Many web frameworks exists that make it easy to build
+  web services that instead of just serving static files will run
+  application code in response to requests to provide dynamic behavior.
+  A simple example is <a href="//webpy.org/">web.py</a> (this was originally
+  developed by <a href="//en.wikipedia.org/wiki/Aaron_Swartz">Aaron Swartz</a>
+  to run <a href="//reddit.com">reddit</a>).  A simple web app framework built
+  in Rust would have many advantages including safety, high performance,
+  and easy concurrency over existing web app frameworks.</p>
+<p><strong>Open Piazza</strong> (from <a href="/0/pages/ps3.html">PS3</a>) - I believe one
+  team is planning to work on this already.</p>
+<h1>Memory Management</h1>
+<p><strong>Garbage Collection</strong> - study how automatic memory management is done
+  in Rust and develop techniques to improve it.</p>
+<h1>GPU</h1>
+<p><a href="//www.cs.indiana.edu/~eholk/papers/hips2013.pdf">GPU Programming in Rust</a></p>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

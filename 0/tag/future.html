@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>cs4414: Operating Systems / Fall 2013 - future</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      	<section id="sidebar">
+          <p>
+	    <a href="//www.virginia.edu"><b>University&nbsp;of&nbsp;Virginia</b></a>
+	    Fall&nbsp;2013<br>
+	    <a href="//www.cs.virginia.edu/evans/">David&nbsp;Evans</a>
+	  </p>
+	  <p>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/spring2014.html"><b>Spring 2014 Course</b></a></h3>
+	  <div class="separator"></div>
+	  <h3><a href="./pages/syllabus.html">Syllabus</a> &middot; <a href="https://piazza.com/virginia/fall2013/cs4414">Forum</a></h3>
+<h3><a href="./pages/course-wrapup.html">Fall 2013 Wrapup</a></h3>
+	  <div class="separator"></div>
+	  <h3>Problem Sets</h3>
+<ul>
+<li>	  <a href="./pages/ps1.html">1:&nbsp;zhttpo&nbsp;web&nbsp;server</a>
+	<li>  <a href="./pages/ps2.html">2:&nbsp;gash&nbsp;shell</a>
+<li>	  <a href="./pages/ps3.html">3:&nbsp;Zhtta&nbsp;web&nbsp;server</a>  
+<li>	  <a href="./pages/project.html">4: Project</a> &middot; <a href="./pages/final-projects.html">Results</a>
+</ul>
+<ul>
+<li> <a href="./pages/challenges.html">Challenges</a>
+</ul>
+
+	  <div class="separator"></div>
+	  <h3><A href="./pages/schedule.html">Classes</a></h3>
+<ul>
+<li> <a href="./class-1-what-is-an-operating-system.html">1: OS</a>
+<li> <a href="./class-2-getting-started-with-rust.html">2: Rust</a>
+<li> <a href="./class-3-zero-to-a-billion-in-486-years.html">3: First Billion</a>
+<li> <a href="./class4.html">4: Processes</a> 
+<li> <a href="./class5.html">5: Shells</a>
+<li> <a href="./class-7-what-the-pointers-in-rust.html">7: Memory Management</a>
+<li> <a href="./class-8-git-yer-pointers-here.html">8: Rust Pointers</a> 
+<li> <a href="./class-9-multi-tasking-map.html">9: Multi-Tasking</a>
+<li> <a href="./class-10-scheduling.html">10: Scheduling</a>
+<li> <a href="./class-11-smarter-scheduling.html">11: Smarter Scheduling</a> 
+<li> <a href="./class-12-synchronization.html">12: Synchronization</a>
+<li> <a href="./class-13-reflections-on-rusting-rust.html">13: Trust</a>
+<li> <a href="./class-14-web-server-scheduling.html">14: Server Scheduling</a> 
+<li> <a href="./class-15-benchmarking.html">15: Benchmarking</a> 
+<li> <a href="./class-16-applefanning.html">16: Access Control</a>
+<li> <a href="./class-17-trick-or-treat-protocols.html">17: Trick-or-Treat</a>
+<li> <a href="./class-18-sim-card-exploitation.html">18: Nohl on SIM Cards</a>
+<li> <a href="./class-19-making-a-process.html">19: Making a Process</a>
+<li> <a href="./class-20-crossing-into-kernel-space.html">20: System Calls</a>
+<li> <a href="./class-21-virtual-memory.html">21: Virtual Memory</a>
+<li> <a href="./class-22-putting-a-fork-in-fork.html">22: Fork in Depth</a>
+<li> <a href="./class-23-authentication-pitfalls.html">23: Zhou on SSO</a>
+<li> <a href="./class-24-storage.html">24: Storage Systems</a>
+<li> <a href="./class-25-tom-pinckney.html">25: Scaling eBay</a>
+<li> <a href="./class-26-invent-the-future.html">26: Invent the Future</a>
+<li> <a href="./class-27-project-presentations.html">27: Project Demos</a>
+</ul>
+	  <div class="separator"></div>
+<ul>
+<li>
+<a href="./pages/using-materials.html">Using These Materials</a>
+</ul>
+
+	</section>
+</section>
+
+<section id="mainbody">
+
+<div class="phighlight">This is the archived Fall 2013 version of the course.  For the most recent version, see <a href="//rust-class.org">//rust-class.org</a>.</div>
+
+
+                
+        <div class="article">
+                <h1><a href="/0/concluding-fall-2013.html">Concluding Fall 2013</a></h1>
+                <div class="well small"><footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2014-01-03T00:00:00">
+    Fri 03 January 2014
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/future.html">future</a>
+	<a href="/0/tag/progress.html">progress</a>
+	<a href="/0/tag/invention.html">invention</a>
+	<a href="/0/tag/demos.html">demos</a>
+	<a href="/0/tag/project.html">project</a>
+</footer><!-- /.post-info --></div>
+                 
+                   <div class="content"><p><div class="mhighlight">
+<a href="/0/pages/final-projects.html">Final Projects</a> &middot; 
+<a href="/0/pages/course-wrapup.html">Course Wrapup</a> &middot;
+<a href="/0/pages/using-rust-for-an-undergraduate-os-course.html">Using Rust</a> &middot;
+<a href="/0/pages/final-survey.html">Evaluations</a>
+   </div></p>
+<p>The final projects are <a href="/0/pages/final-projects.html">now posted</a>.</p>
+<p>I've written up my <a href="/0/pages/course-wrapup.html">thoughts on the
+course</a>, as well as a more extended
+discussion about <a href="/0/pages/using-rust-for-an-undergraduate-os-course.html">using Rust</a>.  You
+can also see the submitted <a href="/0/pages/final-survey.html">surveys and course evaluations, along with
+my comments</a>.</p>
+<p>If you are interested in next semester's class, please visit <a href="/0/pages/spring2014.html">Spring
+2014</a> and submit either the <a href="https://docs.google.com/forms/d/11LN1lbbPdg9x1qitjpOnIXA81CY1f2qKGb626EhIvnw/viewform&quot;&gt;">UVa
+Student</a>
+or <a href="https://docs.google.com/forms/d/11fG3tJRsqc6bfg7Yzot1V9RTFQ70Sfe45OjSYOu9wG8/viewform">Open
+Student</a>
+form there. </p>
+<p><center>
+<a href="/static/images/graduates.jpg"><img src="/static/images/graduates.png" width=700></a><br>
+Congratulations to the <b>cs4414 Fall 2013 Graduates!</b><br>
+Peter Norvig's <a href="//norvig.com/speech.html"><em>Keynote Address</em> at the U.C. Berkeley Computer Science Commencement</a>, 21 May 2006. <a href="/0/static/classes/class27/class27.pdf">PDF</a>
+</center></p>
+<p><div class="mhighlight">
+<a href="/0/pages/spring2014.html">Sign-up for the open Spring 2014 Course</a>
+   </div></p>
+<!--
+# Projects
+
+See [all the final projects](|filename|../../pages/ps/project/results.md).
+
+## Action Items
+
+<div class="startaction"></div>
+
+- **Thursday’s class:** Project Demos
+- **Friday (11:49pm):** Individual Submissions Due (includes evaluation of your project teammates) 
+
+<div class="endaction"></div>
+
+<center>
+<iframe width="853" height="480" src="//www.youtube-nocookie.com/embed/KIWflL7xMpY?rel=0" frameborder="0" allowfullscreen></iframe>
+</center>
+
+--></div>
+                                        </div>
+        <hr />
+        
+        <div class="article">
+                <h1><a href="/0/class-26-invent-the-future.html">Class 26: Invent the Future</a></h1>
+                <div class="well small"><footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-12-03T00:00:00">
+    Tue 03 December 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/future.html">future</a>
+	<a href="/0/tag/progress.html">progress</a>
+	<a href="/0/tag/invention.html">invention</a>
+	<a href="/0/tag/poverty.html">poverty</a>
+	<a href="/0/tag/golden-ages.html">golden ages</a>
+</footer><!-- /.post-info --></div>
+                 
+                   <div class="content"><p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/28862093" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<ul>
+<li><strong>Tomorrow (4:59pm Wednesday):</strong> <a href="https://docs.google.com/forms/d/1bNCh3euyYb2bnkUUa9uf7S86cY7wU0QLR-pKEwARDKY/viewform">Team Project Submission Due</a> (see below)</li>
+<li><strong>Thursday’s class:</strong> Project Demos</li>
+<li><strong>Friday (11:49pm):</strong> Individual Submissions Due (includes evaluation of your project teammates) </li>
+</ul>
+<p><center>
+<iframe src="https://docs.google.com/forms/d/1bNCh3euyYb2bnkUUa9uf7S86cY7wU0QLR-pKEwARDKY/viewform?embedded=true" width="760" height="300" frameborder="4" marginheight="5" marginwidth="0">Loading...</iframe><br>
+<a href="https://docs.google.com/forms/d/1bNCh3euyYb2bnkUUa9uf7S86cY7wU0QLR-pKEwARDKY/viewform"><b>Team Submission Form</b></a>
+</center></p>
+<div class="endaction"></div>
+
+<h1>Making Predictions</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide03.png"></td>
+<td><em>&raquo;Det er sv&aelig;rt at sp&aring;, is&aelig;r om fremtiden&laquo;.</em><br>&nbsp;&nbsp;&nbsp;&mdash; Robert Storm Petersen<br><br></br><a href="//chaosbook.blogspot.com/2010/06/lundskovdk-citater.html"><em>Correct attribution is hard, especially for the past</em></a></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide04.png"></td>
+<td><a href="//translate.google.com/#auto/en/Det%20er%20sv%C3%A6rt%20at%20sp%C3%A5%2C%20is%C3%A6r%20om%20fremtiden">Google Translate</a> may not quite be ready for legal contracts, but it does impressively well on Danish!</td>
+</tr>
+</tbody>
+</table>
+<h1>You Will</h1>
+<p>(but the company that brought it to you won't be AT&amp;T)</p>
+<p><center>
+<iframe width="640" height="480" src="//www.youtube-nocookie.com/embed/5MnQ8EkwXJ0?rel=0" frameborder="0" allowfullscreen></iframe><br>
+<b>1993-1994 AT&amp;T Ad Campaign</b><br>
+<a href="https://piazza.com/class/hiuvlqlyk4925d?cid=119">Class Poll</a>
+</center></p>
+<p><center>
+<img class="bigslide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide08.png"> 
+</center></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide09.png"></td>
+<td>Before we make fun of AT&amp;T's commercials, let's not forget the momentous contributions Bell Labs made.<br><a href="//www.nytimes.com/2012/02/26/opinion/sunday/innovation-and-the-bell-labs-miracle.html?pagewanted=all&_r=0"><em>True Innovation</em>, New York Times, 25 Feb 2012<br></td>
+</tr>
+</tbody>
+</table>
+<p><center>
+<a href="//www.nytimes.com/imagepages/2012/02/26/sunday-review/26bell-gfx.html">
+<img width=750 src="//graphics8.nytimes.com/images/2012/02/26/sunday-review/26bell-gfx/26bell-gfx-popup-v2.png">
+</a>
+</center></p>
+<p><center>
+<img class="bigslide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide10.png"></center></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide11.png"></td>
+<td>Skype was created by three Estonians who were college students when the AT&amp;T ads ran.  It is now used <a href="//blogs.skype.com/2013/04/03/thanks-for-making-skype-a-part-of-your-daily-lives-2-billion-minutes-a-day/">2 Billion minutes a day</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide12.png"></td>
+<td>Sir Tim Berners-Lee envisioned the World Wide Web and built the first web server and browser in 1990.  In mid-1993, there were <a href="//royal.pingdom.com/2008/04/04/how-we-got-from-1-to-162-million-websites-on-the-internet/">130 websites in the world.</a>  Today, there are <a href="//news.netcraft.com/archives/category/web-server-survey/">over 785 million</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide13.png"></td>
+<td>The web really took off when the NCSA Mosaic browser was released. It was built by Marc Andreesen, then a student at the University of Illinois, and Eric Bina, a staff member at NCSA.  Andreesen went on to found Netscape and build the Netscape Navigator browser (but without using any source code from Mosaic).  Navigator evolved into Mozilla's open source Firefox browser, used by over 450 million people.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide14.png"></td>
+<td>GPS started as a military project to guide missiles, but quickly came to have civilian uses, and now is supported by billions of devices.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide15.png"></td>
+<td>Amazon launched in 1995.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide16.png"></td>
+<td>The 27% of you who think they haven't had a classmate from thousands of miles away have a very strict definition of "classmate".</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide17.png"></td>
+<td><a href="//huonw.github.io/">Huon Wilson</a> answering your questions from Australia!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide18.png"></td>
+<td><a href="//www.nytimes.com/2011/08/16/science/16stanford.html"><em>Virtual and Artificial, but 58,000 Want Course</em></a>, New York Times, 15 August 2011.  (The course ended up closing registration once it hit 160,000 students.)  <a href="//www.cs.virginia.edu/~evans/talks/smoochs/">Dave's story</a>.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide20.png"></td>
+<td>I don't carry my medical records in my wallet because my doctor is too primitive to have electronic records, but I do carry my genome (at least 1M markers of it) on my Android phone.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide21.png"></td>
+<td>Everything involving computation should be expected to improve at "Moore's Law" rates &mdash; halving cost every 18 months.  Genome sequencing is mostly about computation.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide22.png"></td>
+<td>The dramatically faster improvements, are due mostly to better algorithms (which are harder to predict).</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide23.png"></td>
+<td>Lots of people are working on this!   Not many things you buy have gone from costing $57M to ~~$1500 between 2007 and 2009.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide24.png"></td>
+<td><a href="https://api.23andme.com/">23andME</a> API</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide25.png"></td>
+<td>The last two are things I don't think people are frequently doing today, and we're not quite at the point where software can provide an assistant as good as a good executive assistant.  But, it shouldn't take too much longer.</td>
+</tr>
+</tbody>
+</table>
+<p><center><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide26.png"></center></p>
+<h1>Ending World Poverty</h1>
+<p><center>
+<script type="text/javascript" src="//s3.amazonaws.com/s3.www.universalsubtitles.org/embed.js">
+(
+  {"video_url": "//www.youtube.com/watch?v=jbkSRLYSojo"}
+)
+</script><br>
+Also see: <a href="//www.theguardian.com/global-development/quiz/2013/nov/07/development-data-population-quiz-hans-rosling">Hans Roslin's Quiz</a>
+</center></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide28.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide29.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide30.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide31.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide32.png"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h1>Pace of Progress</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide33.png"></td>
+<td><a href="//www.theatlantic.com/magazine/archive/2013/11/innovations-list/309536/"><em>The 50 Greatest Breakthroughs Since the Wheel</em></a>, The Atlantic, 23 October 2013.</td>
+</tr>
+</tbody>
+</table>
+<p><center>
+<iframe src="https://docs.google.com/spreadsheet/pub?key=0Au4I_91g4pu3dFZFOS1FbGR4NHJObG04QWVxRWFLZ3c&output=html" width=600 height="200" frameborder="1"></iframe><br>
+<a href="https://docs.google.com/spreadsheet/ccc?key=0Au4I_91g4pu3dFZFOS1FbGR4NHJObG04QWVxRWFLZ3c#gid=0">List of Breakthroughs</a>
+</center></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide34.png"></td>
+<td>There may be some bias because the survey was done today, but almost all the breakthroughs happened relatively recently!</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide35.png"></td>
+<td>Zooming in on the past 1000 years.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide36.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide37.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide38.png"></td>
+<td>Breakthroughs begat other breakthroughs.  The printine press enables rapid sharing and distribution of new knowledge.  Electricity enabled light which extended working hours, and enabled semiconductors, which enabled personal computers and the Internet.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide39.png"></td>
+<td>I can't predict which inventions will happen or have the biggest impact on our society, but I can predict there will be many that will have huge impacts.</td>
+</tr>
+</tbody>
+</table>
+<p>If you weren't impressed by <a href="//www.amazon.com/b?ie=UTF8&node=8037720011">Amazon's drone delivery</a>, check out the Matternet (it takes a while to get to the point):
+<center>
+<iframe src="//player.vimeo.com/video/28247681?title=0&amp;byline=0&amp;portrait=0&amp;color=ff9933" width="500" height="281" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe> <p><a href="//vimeo.com/28247681">The Matternet Vision</a></p>
+</center></p>
+<p>If you think the safety issues are insurmountable, check out <a href="//www.flyingmachinearena.org/videos/">//www.flyingmachinearena.org/videos/</a>.</p>
+<h1>Science's Endless Golden Age</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide40.png"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2></h2>
+<p><object data="//www.cs.virginia.edu/cs150/readings/tyson.pdf" type="application/pdf" width=1000 height=300 border=2>
+</object><br>
+Neil DeGrasse Tyson, <em>Science's Endless Golden Age</em> - <a href="//www.cs.virginia.edu/cs150/readings/tyson.pdf">[Download PDF]</a></p></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide41.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide42.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide43.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide44.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide45.png"></td>
+<td><em>There's an unwritten rule in astrophysics: your computer simulation must end before you die.</em></td>
+</tr>
+</tbody>
+</table>
+<p><center><img class="bigslide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide46.png"></center></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide47.png"></td>
+<td>Its not just astrophysics.  Any scientific or technological field where new results can build on old ones, and where there do not appear to be any real limits to what can be done, has an endless golden age.</td>
+</tr>
+</tbody>
+</table>
+<p>Being in a non-golden age field tends to make people <a href="//moreorlessbunk.wordpress.com/2013/09/06/why-coursera-and-udacity-are-the-worst-things-that-ever-happened-to-moocs/">bitter</a> and anti-progress:<br></p>
+<blockquote>
+<p><em>There follows this unforgettable observation: "Several university presidents and provosts have lamented to me that when a scientist comes into their office, it's to announce some exciting new research opportunity and demand the resources to pursue it. When a humanities scholar drops by, it’s to plead for respect for the way things have always been done.</em> &mdash; <a href="//www.newrepublic.com/article/114548/leon-wieseltier-responds-steven-pinkers-scientism">Crimes Against Humanities: Now science wants to invade the liberal arts. Don't let it happen</a>, Leon Wieseltier's response to Steven Pinker's <em><a href="//www.newrepublic.com/article/114127/science-not-enemy-humanities">Science is Not Your Enemy</a></em>.</p>
+</blockquote>
+<h3></h3>
+<blockquote>
+<p><em>In the end, we can’t lose, we have William Shakespeare.</em> &mdash; Mark Edmundson, quoted in <a href="//www.nytimes.com/2013/10/31/education/as-interest-fades-in-the-humanities-colleges-worry.html"><em>As Interest Fades in the Humanities, Colleges Worry</em></a>, New York Times, 30 October 2013.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide48.png"></td>
+<td>"Koomey's Law": <a href="//download.intel.com/pressroom/pdf/computertrendsrelease.pdf">Assessing Trends in the Electrical Efficiency of Computation Over Time</a></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide49.png"></td>
+<td></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide50.png"></td>
+<td><a href="//www.seas.virginia.edu/research/">SEAS Strategic Plan</a>: yes, the #1 goal of the School of Engineer's administration really is to not make progress!<br></br>(Note: the goal of not making progress does not apply to student tuition or the bloat of the Dean's office.  Those things should continue to increase exponentially, its just the rest of progress the School wants to halt!)</td>
+</tr>
+</tbody>
+</table>
+<p><center>
+<img class="bigslide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide51.png">
+</center></p>
+<h1>Golden Ages or Golden Catastrophes?</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide53.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide54.png"></td>
+</tr>
+</tbody>
+</table>
+<p><center><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide55.png"></center></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide56.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide57.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide58.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide59.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide60.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide61.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide62.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide63.png"></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide64.png"></td>
+<td><a href="//www.slate.com/articles/technology/future_tense/2013/01/world_population_may_actually_start_declining_not_exploding.html"><em>About That Overpopulation Problem</em></a>, Slate, 9 Jan 2013.<br></br></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide65.png"></td>
+<td>This looks pretty scary!  But remember, population was increasing over this time period also. <br></br>(If you are wondering where wind and solar are on this graph, what they produce is so insignificant it doesn't show up.)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide66.png"></td>
+<td>Per-capita looks a lot better, especially if you remember how much the quality of life has improved during the last 40 years, with fairly little increase in per-capita energy consumption.  This is a strong sign that efficiency has improved dramatically.</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide67.png"></td>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide68.png"></td>
+</tr>
+</tbody>
+</table>
+<p><center>
+<img class="bigslide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide69.png"><br></p>
+<p><em> And Chili’s is optimistic that the tablets will pay for themselves by bringing in extra revenue from impulse orders and at-the-table gaming. Not only will you not have to talk to a waiter when you want to order something, you won’t have to talk to your kids, either!</em> <Br>&mdash; <a href="//www.slate.com/blogs/future_tense/2013/12/03/tablets_at_restaurants_applebee_s_chili_s_race_to_eliminate_human_interaction.html"><em>Of Course Applebee's Is Going to Replace Waiters With Tablets</em></a>, Slate, 3 Dec 2013
+</center></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide70.png"></td>
+<td><em>If the ordinary wage-earner worked four hours a day, there would be enough for everybody and no unemployment -- assuming a certain very moderate amount of sensible organization. This idea shocks the well-to-do, because they are convinced that the poor would not know how to use so much leisure. In America men often work long hours even when they are well off; such men, naturally, are indignant at the idea of leisure for wage-earners, except as the grim punishment of unemployment; in fact, they dislike leisure even for their sons.</em><br>Bertrand Russell, <a href="//www.zpub.com/notes/idle.html"><em>In Praise of Idleness</em></a> (1932)</td>
+</tr>
+<tr>
+<td><img class="slide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide71.png"></td>
+<td>Hopefully, we'll figure out a model that works for society before all wealth is concentrated in a very small fraction of the population that is doing the productive, creative work.  Whether we will, and what it will be, is much harder to predict than the reality of technological progress automating nearly all tedious human work.</td>
+</tr>
+</tbody>
+</table>
+<p align="left">
+<em>Modern methods of production have given us the possibility of ease
+and security for all; we have chosen, instead, to have overwork for some
+and starvation for others. Hitherto we have continued to be as energetic
+as we were before there were machines; in this we have been foolish, but
+there is no reason to go on being foolish forever.</em><br>
+<p align="right">Bertrand Russell, <a href="//www.zpub.com/notes/idle.html"><em>In Praise of Idleness</em></a> (1932)<br>(Note: you should wait to adopt Russell's philosophy until after you finish your project and your other classes!)
+</p>
+
+<center><img class="bigslide" src="//www.cs.virginia.edu/evans/cs4414-fall2013/static/classes/class26/slides/Slide72.png"></center>
+
+<div class="endaction"></div>
+
+<h2>
+Addendum: What About Software Developers?
+</h2>
+<p>
+Students asked some questions about whether or not there would be any
+jobs left for programmers.  This is an important question, and not an
+easy one to answer.  I expect there will always be great jobs for the
+most talented computer scientists who can envision and develop new
+things and create the platforms that will be used to build most software
+(and, fortunately, most of the students in this class should be among
+them!)  But, there will be far fewer jobs for less creative and skilled
+software development, which will be increasingly automated to the point
+where most applications can be built in a few hours by people with
+minimal technical skills.  
+</p><p>
+These trends are already well underway.  To build a typical web
+application used to involve a large team with ~$10M in funding working
+for at least a year; something comparable can be built today by one or
+two people working over a weekend using open source tools.  The change
+is apparent in the tiny number of employees needed to build even huge
+companies, and how quickly this is decreasing:
+</p>
+<table cellpadding="2" border="1" cellspacing="5">
+<tr>
+<td align="center"><b>Company</b></td align="center"><td align="center"><b>Year Founded</b></td align="center"><td align="center"><b>Revenues</b></td align="center"><td align="center"><b>Employees</b></td align="center"><td align="center"><b>Revenue per Employee</b></td align="center"><td align="center"><b>Market Cap</b></td align="center"><td align="center"><b>Market Cap per Employee</b></td align="center"></tr>
+<tr>
+<td align="center">Instagram </td align="center"><td align="center">2010</td align="center"><td align="center">~$0</td align="center"><td align="center"><a href="//www.businessinsider.com/instagram-employees-and-investors-2012-4">13</a></td align="center"><td align="center">0</td align="center"><td align="center"> $1B </td align="center"><td align="center">$77M</td align="center"></tr>
+<tr>
+<td align="center">Twitter </td align="center"><td align="center"> 2006 </td align="center"><td align="center"> $317M </td align="center"><td align="center"> 2000 </td align="center"><td align="center"> 0.16M </td align="center"><td align="center"> $24B </td align="center"><td align="center"> $12M</td align="center"></tr>
+<tr><td align="center"> Facebook </td align="center"><td align="center"> 2004 </td align="center"><td align="center"> 1.2B  </td align="center"><td align="center"> $5.1B </td align="center"><td align="center"> 5800 </td align="center"><td align="center"> 0.88M </td align="center"><td align="center"> $20M </td align="center"></tr>
+<tr><td align="center"> Google </td align="center"><td align="center"> 1998 </td align="center"><td align="center"> $50B </td align="center"><td align="center"> 46000 </td align="center"><td align="center"> 1.09M </td align="center"><td align="center"> $7.7M </td align="center"></tr>
+<tr><td align="center"> eBay </td align="center"><td align="center"> 1995 </td align="center"><td align="center"> $14B </td align="center"><td align="center"> 27700 </td align="center"><td align="center"> 0.51M </td align="center"><td align="center"> $2.4M </td align="center"></tr>
+<tr><td align="center"> Microsoft </td align="center"><td align="center"> 1975 </td align="center"><td align="center"> $78B </td align="center"><td align="center"> 100518 </td align="center"><td align="center"> $0.78M </td align="center"><td align="center"> $3.2M </td align="center"></tr>
+<tr><td align="center"> Hewlett-Packard </td align="center"><td align="center"> 1939 </td align="center"><td align="center"> $120B </td align="center"><td align="center"> 331800 </td align="center"><td align="center"> $360,000 </td align="center"><td align="center"> $160,000 </td align="center"></tr>
+<tr><td align="center"> IBM </td align="center"><td align="center"> 1911 </td align="center"><td align="center"> $104B </td align="center"><td align="center"> 435000 </td align="center"><td align="center"> $240,000 </td align="center"><td align="center"> $0.4M </td align="center"></tr>
+</table></div>
+                                        </div>
+        <hr />
+        
+                                <section id="content" class="body">
+                <h1>Pages</h1>
+
+                                        <li><a href="/0/pages/challenges.html">Challenges</a></li>
+                                        <li><a href="/0/pages/course-wrapup.html">Course Wrapup</a></li>
+                                        <li><a href="/0/pages/final-projects.html">Final Projects</a></li>
+                                        <li><a href="/0/pages/final-survey.html">Final Survey</a></li>
+                                        <li><a href="/0/pages/github.html">Getting Started with Github</a></li>
+                                        <li><a href="/0/pages/irc.html">IRC</a></li>
+                                        <li><a href="/0/pages/problem-set-3-zhtta-server-benchmarking.html">Problem Set 3 - Zhtta Server - Benchmarking</a></li>
+                                        <li><a href="/0/pages/project.html">Project</a></li>
+                                        <li><a href="/0/pages/project-ideas.html">Project Ideas</a></li>
+                                        <li><a href="/0/pages/ps1.html">Problem Set 1 - zhttpto Web Server</a></li>
+                                        <li><a href="/0/pages/ps1-comments-comments.html">Comments on PS1 Comments</a></li>
+                                        <li><a href="/0/pages/ps1-reference.html">Problem Set 1 Reference Solution</a></li>
+                                        <li><a href="/0/pages/ps2.html">Problem Set 2 - The Good Auld Shell</a></li>
+                                        <li><a href="/0/pages/ps3.html">Problem Set 3 - Zhtta Server</a></li>
+                                        <li><a href="/0/pages/removed.html">Page Removed</a></li>
+                                        <li><a href="/0/pages/schedule.html">Schedule</a></li>
+                                        <li><a href="/0/pages/spring2014.html">Enrolling for Spring 2014</a></li>
+                                        <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                        <li><a href="/0/pages/using-materials.html">Using Materials</a></li>
+                                        <li><a href="/0/pages/using-rust-for-an-undergraduate-os-course.html">Using Rust for an Undergraduate OS Course</a></li>
+                                        <li><a href="/0/pages/virtualbox.html">VirtualBox</a></li>
+                                        <li><a href="/0/pages/working-on-github-in-cs4414.html">Working on Github in cs4414</a></li>
+                                </section>
+              <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>

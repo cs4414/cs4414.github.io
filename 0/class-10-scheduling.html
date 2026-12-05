@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Class 10: Scheduling
+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="David Evans">
+    <link rel="icon" type="image/png" href="/static/images/logo.png" />  
+    <link href='//fonts.googleapis.com/css?family=Open+Sans:400italic,400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Le styles -->
+    <link rel="stylesheet" href="/0/theme/css/bootstrap.min.css" type="text/css" />
+    <style type="text/css">
+      body {
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+      .sidebar-nav {
+        padding: 9px 0;
+      }
+      .tag-1 {
+        font-size: 13pt;
+      }
+      .tag-2 {
+        font-size: 10pt;
+      }
+      .tag-2 {
+        font-size: 8pt;
+      }
+      .tag-4 {
+        font-size: 6pt;
+     }
+     .about {
+        font-size: 8pt;
+        font-color: "gray";
+     }
+    </style>
+    <link href="/0/theme/css/bootstrap-responsive.min.css" rel="stylesheet">
+        <link href="/0/theme/css/font-awesome.css" rel="stylesheet">
+
+    <link href="/0/theme/css/pygments.css" rel="stylesheet">
+
+    <!-- Le HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Le fav and touch icons -->
+    <link rel="shortcut icon" href="/0/theme/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/0/theme/images/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/0/theme/images/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/0/theme/images/apple-touch-icon-114x114.png">
+
+    <link href="/0/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="cs4414: Operating Systems / Fall 2013 ATOM Feed" />
+    
+  </head>
+
+  <body>
+
+    <div class="navbar navbar-fixed-top">
+      <div class="navbar-inner">
+        <div class="container-fluid">
+          <a class="brand" href="/0/index.html">cs4414: Operating Systems / Fall 2013 </a>
+          <div class="nav-collapse">
+            <ul class="nav">
+                                <li><a href="/0/pages/syllabus.html">Syllabus</a></li>
+                                <li><a href="/0/pages/ps1.html">PS1</a></li>
+                                <li><a href="/0/pages/ps2.html">PS2</a></li>
+                                <li><a href="/0/pages/ps3.html">PS3</a></li>
+                                <li><a href="/0/pages/final-projects.html">Project</a></li>
+                                <li><a href="/0/pages/course-wrapup.html">Wrapup</a></li>
+                            
+                          <ul class="nav pull-right">
+                                <li><a href="/0/archives.html"><i class="icon-th-list"></i>Archives</a></li>
+                          </ul>
+
+            </ul>
+            <!--<p class="navbar-text pull-right">Logged in as <a href="#">username</a></p>-->
+          </div><!--/.nav-collapse -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <section id="content">
+        <article>
+                <header>
+<div class="phighlight">This is the archived Fall 2013 version of the course.<br>For the most recent version,
+  see <a href="/class-10-scheduling.html">/class-10-scheduling.html</a>.</div>
+                        <h1>
+                                <a href=""
+                                        rel="bookmark"
+                                        title="Permalink to Class 10: Scheduling">
+                                        Class 10: Scheduling
+                                </a>
+                                                        </h1>
+
+                </header>
+                <div class="entry-content">
+                <div class="well">
+                        <footer class="post-info">
+<span class="quietlabel">Posted </span>
+<abbr class="published" title="2013-10-01T00:00:00">
+    Tue 01 October 2013
+</abbr>
+<span class="quietlabel">by</span>
+<a href="/0/author/david-evans.html">David Evans</a>
+<!--
+<span class="label">Category</span>
+<a href="/0/category/classes.html"><i class="icon-folder-open"></i>Classes</a>.
+-->
+
+
+<span class="quietlabel">&nbsp;&nbsp;&nbsp;&nbsp;Tags:</span>
+	<a href="/0/tag/scheduling.html">scheduling</a>
+	<a href="/0/tag/processes.html">processes</a>
+	<a href="/0/tag/kernel-timer.html">kernel timer</a>
+	<a href="/0/tag/priority.html">priority</a>
+	<a href="/0/tag/round-robin.html">round-robin</a>
+</footer><!-- /.post-info -->                </div>
+                <p><center>
+<iframe src="//www.slideshare.net/slideshow/embed_code/26751090"
+width="476" height="400" frameborder="0" marginwidth="0"
+marginheight="0" scrolling="no"></iframe>
+</center></p>
+<h2>Action Items</h2>
+<div class="startaction"></div>
+
+<p>For your PS2 demo, your team should be ready with your shell running on
+one of your laptops at the appointed demo time.  If your demo is
+scheduled with Dave, you should come to my office, Rice 507.  Thursday
+and Friday morning demos with Weilin will be held in Rice 514.  Friday
+afternoon demos with Purnam will be in Rice 204.</p>
+<p>The midterm exam will be posted on Thursday, 10 October and due on
+Monday, 14 October.  It will be open resources (except for other humans)
+and untimed.  You should not be surprised if questions from the notes
+appear on the midterm.  It is fine (and encouraged!) to discuss those
+questions in the course forum before the midterm is posted (but not
+during the midterm).</p>
+<div class="endaction"></div>
+
+<h1>Scheduling</h1>
+<p>What are the two main decisions the supervisor needs to make on each
+kernel timer interrupt?</p>
+<div class="gap">
+</div>
+
+<p>Max Ehrmann's <a href="//en.wikipedia.org/wiki/Desiderata">"Desiderata"</a>:</p>
+<blockquote>
+<p>Go placidly amid the noise and haste, and remember what peace there
+  may be in silence. As far as possible without surrender be on good
+  terms with all persons. Speak your truth quietly and clearly; and
+  listen to others, even the dull and the ignorant; they too have their
+  story. Avoid loud and aggressive persons, they are vexations to the
+  spirit... Exercise caution in your business affairs; for the world is
+  full of trickery... And whether or not it is clear to you, no doubt the
+  universe is unfolding as it should... whatever your labors and
+  aspirations, in the noisy confusion of life keep peace with your
+  soul. With all its sham, drudgery, and broken dreams, it is still a
+  beautiful world. Be cheerful. Strive to be happy.</p>
+</blockquote>
+<p>Why is there a fundamental tradeoff between <em>maximizing resource
+utilization</em> and <em>fairness</em> in scheduling?</p>
+<div class="gap">
+</div>
+
+<h2>Scheduling Strategies</h2>
+<p><strong>First Come, First Served</strong> (FIFO): processes run to completion, in the
+  order they are started.</p>
+<p><strong>Round-Robin</strong>: each process gets to run for a given time slice (or
+  until it finishes or is blocked).</p>
+<p>What are the advantages and disadvantages of Round-Robin scheduling
+compred to First Come, First Served?</p>
+<div class="gap">
+</div>
+
+<p><strong>Pre-emptive Priority Scheduling</strong>: each process is assigned a priority
+  (in Unix, <em>higher</em> priority is indicated by a <em>lower</em> priority
+  value) and the scheduler always runs the highest priority process that
+  is ready.  If there are multiple equally-high ready to run processes,
+  they are scheduled using round-robin scheduling.</p>
+<p>What can go wrong with pre-emptive priority scheduling?
+<div class="gap"></p>
+</div>
+
+<h2>Kernel Timer Interrupts</h2>
+<p>Wil Thomason has won the kernel timer interrupt challenge!  </p>
+<p>His code is here: <a href="https://github.com/wbthomason/rustKernelTimer">https://github.com/wbthomason/rustKernelTimer</a></p>
+<p>See the slides for updates on remaining and new challenge problems.</p>
+                </div><!-- /.entry-content -->
+                        </article>
+</section>
+      <hr>
+
+      <footer>
+	<div id="footer">
+        <address id="about">
+          <a href="//www.cs.virginia.edu">University of Virginia Computer Science</a><br>
+          <a href="/">cs4414: Operating Systems</a>, Fall 2013<br>      
+	  <p align="right"><font color="grey" size="-2"> Site built using <a href="//pelican.notmyidea.org/">Pelican</a>.  Theme uses <a href="//twitter.github.com/bootstrap/">Bootstrap</a>,
+                   and <a href="//fortawesome.github.com/Font-Awesome/">Font-Awesome</a>.</p>
+        </address><!-- /#about -->
+	</div>
+      </footer>
+
+    </div><!--/.fluid-container-->
+
+
+    
+<script type="text/javascript">
+
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-3775212-1']);
+_gaq.push(['_setDomainName', 'rust-class.org']);
+_gaq.push(['_setAllowLinker', true]);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript';
+  ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 
+  '//www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0];
+  s.parentNode.insertBefore(ga, s);
+})();
+
+</script>
+        
+    <!-- Le javascript -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="/0/theme/js/jquery-1.7.2.min.js"></script>
+    <script src="/0/theme/js/bootstrap.min.js"></script>
+  </body>
+</html>
