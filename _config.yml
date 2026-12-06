@@ -1,2 +1,5 @@
 exclude:
   - 0/static/classes
+
+optional_front_matter:
+  enabled: false
